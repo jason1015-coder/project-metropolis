@@ -45,52 +45,39 @@ export interface Building {
 }
 
 /**
- * The footprint the city has at its base district count, in world units,
- * centred on the origin. It is a reference size, not a cap: `cityBounds` grows
- * the footprint as districts are added.
+ * The frame the scene starts at, before a layout arrives. The real extent is
+ * measured by `layoutCity` from the blocks it places.
  */
 export const CITY_BOUNDS: Rect = { x: 0, z: 0, w: 34, d: 23 }
 
-/** The district count the base footprint was laid out for. */
-const BASE_DISTRICTS = 13
-/** The city keeps the proportions of its base blocks as it grows. */
+/** The city keeps roughly these proportions as districts are added. */
 const CITY_ASPECT = CITY_BOUNDS.w / CITY_BOUNDS.d
-/** Ground given to each district, so a block keeps its size as the city grows. */
-const AREA_PER_DISTRICT = (CITY_BOUNDS.w * CITY_BOUNDS.d) / BASE_DISTRICTS
 
-/**
- * The city has no fixed size. Every district is given the same plot, so each
- * project added to the layout extends the metropolis outward instead of packing
- * the existing blocks tighter.
- */
-export function cityBounds(districtCount: number): Rect {
-  const count = Math.max(1, districtCount)
-  const w = Math.sqrt(count * AREA_PER_DISTRICT * CITY_ASPECT)
-  return { x: 0, z: 0, w, d: w / CITY_ASPECT }
-}
-
-/** The width of the streets that run between the blocks. */
+/** The widest a street between two blocks gets; the paving is padded by it. */
 export const ROAD_WIDTH = 0.9
 
-/** Pavement between a building and the kerb: buildings front straight onto the streets. */
-const FRONTAGE = 0.05
+/**
+ * Every building stands on exactly the same base area. A block's lots stretch
+ * with its shape instead of staying square, so a district still fills its whole
+ * plot and the city stays one connected street wall like the first version.
+ */
+const CELL_SIZE = 0.62
+/** The share of a block left standing after the street allowance is taken. */
+const BLOCK_SCALE = 0.88
+/** The share of each lot a building covers, leaving the little lanes. */
+const BUILDING_INSET = 0.86
+/** The base every file stands on: identical across the whole map. */
+export const BASE_AREA = CELL_SIZE * BUILDING_INSET * (CELL_SIZE * BUILDING_INSET)
+const CELL_AREA = CELL_SIZE * CELL_SIZE
 /** Lines of code that reach full height. Bigger files are clamped, not scaled. */
 const TALLEST_LINES = 900
 /** Tall enough to read as a downtown canyon, low enough to keep roofs chunky. */
 const MAX_HEIGHT = 6.8
-const MAX_FOOTPRINT = 1.35
 /**
  * A district keeps its biggest files as buildings. Without a ceiling the largest
- * repositories would fill a block with needles a few pixels wide instead of the
- * solid street wall a downtown block is made of.
+ * repositories would make one district many times the size of the rest.
  */
 const MAX_BUILDINGS = 300
-/**
- * The little streets that separate one file's building from the next. The width
- * is fixed rather than a fraction of the plot, so every district reads as a
- * grid of lanes instead of a solid mass.
- */
-const LANE_WIDTH = 0.13
 
 export interface RoadNode {
   x: number
@@ -101,6 +88,8 @@ export interface RoadNode {
 export interface RoadSegment {
   from: number
   to: number
+  /** How wide the street is: the gap the two blocks leave between them. */
+  width: number
   fromNode: RoadNode
   toNode: RoadNode
 }
@@ -110,87 +99,229 @@ export interface RoadNetwork {
   segments: RoadSegment[]
 }
 
-/**
- * Lay the repositories out as blocks of one continuous city. The blocks share a
- * single street grid, so neighbouring districts are separated by a road rather
- * than by a gap of empty ground. The grid grows with the districts, so a new
- * project extends the city instead of crowding the blocks already there.
- */
-export function layoutCity(
-  repos: RepoSummary[],
-  bounds: Rect = cityBounds(repos.length),
-): { plots: Plot[]; roadNetwork: RoadNetwork } {
-  if (repos.length === 0) return { plots: [], roadNetwork: { nodes: [], segments: [] } }
-
-  const weighted = repos
-    .map((repo) => ({ repo, weight: weightOf(repo) }))
-    .sort((a, b) => b.weight - a.weight || a.repo.name.localeCompare(b.repo.name))
-
-  const count = weighted.length
-  const aspect = bounds.w / bounds.d
-  const cols = Math.max(1, Math.min(count, Math.round(Math.sqrt(count * aspect))))
-  const rows = Math.ceil(count / cols)
-
-  const cells = weighted.map((entry, index) => ({
-    ...entry,
-    row: Math.floor(index / cols),
-    col: index % cols,
-  }))
-
-  // Wider columns and deeper rows for the blocks that hold the bigger districts,
-  // so the city keeps the "area = repository size" feel without breaking the grid.
-  const colWeights = new Array<number>(cols).fill(0)
-  const rowWeights = new Array<number>(rows).fill(0)
-  for (const cell of cells) {
-    colWeights[cell.col] += cell.weight
-    rowWeights[cell.row] += cell.weight
-  }
-  for (let i = 0; i < cols; i += 1) if (colWeights[i] === 0) colWeights[i] = 1
-  for (let j = 0; j < rows; j += 1) if (rowWeights[j] === 0) rowWeights[j] = 1
-
-  const xs = axis(bounds.x - bounds.w / 2, bounds.w, colWeights)
-  const zs = axis(bounds.z - bounds.d / 2, bounds.d, rowWeights)
-
-  const plots = cells.map((cell, index) => {
-    const cellW = xs[cell.col + 1] - xs[cell.col]
-    const cellD = zs[cell.row + 1] - zs[cell.row]
-    return {
-      repo: cell.repo,
-      rect: {
-        x: (xs[cell.col] + xs[cell.col + 1]) / 2,
-        z: (zs[cell.row] + zs[cell.row + 1]) / 2,
-        w: Math.max(0, cellW - ROAD_WIDTH),
-        d: Math.max(0, cellD - ROAD_WIDTH),
-      },
-      index,
-    }
-  })
-
-  return { plots, roadNetwork: buildRoadNetwork(xs, zs) }
+export interface CityPlan {
+  plots: Plot[]
+  roadNetwork: RoadNetwork
+  /** The measured extent of the placed blocks, centred on the origin. */
+  bounds: Rect
 }
 
-/** One continuous street grid: a road on every block boundary. */
-function buildRoadNetwork(xs: number[], zs: number[]): RoadNetwork {
-  const nodes: RoadNode[] = []
-  const indexOf = (col: number, row: number) => row * xs.length + col
+/** One district block, sized to the lots its files need. */
+interface BlockPlan {
+  repo: RepoSummary
+  /** Files that become buildings, after the district ceiling. */
+  count: number
+  cols: number
+  rows: number
+  /** Ground the block and its streets take, in world area. */
+  area: number
+}
 
-  for (let row = 0; row < zs.length; row += 1) {
-    for (let col = 0; col < xs.length; col += 1) {
-      nodes.push({ x: xs[col], z: zs[row], isIntersection: true })
-    }
+/**
+ * Lay the repositories out as blocks of one continuous city. Blocks are packed
+ * by the ground their files need, so every block touches its neighbours and the
+ * city reads as one model instead of a tray of separate models.
+ */
+export function layoutCity(repos: RepoSummary[]): CityPlan {
+  if (repos.length === 0) {
+    return { plots: [], roadNetwork: { nodes: [], segments: [] }, bounds: { ...CITY_BOUNDS } }
   }
 
-  const segments: RoadSegment[] = []
-  for (let row = 0; row < zs.length; row += 1) {
-    for (let col = 0; col < xs.length; col += 1) {
-      const from = indexOf(col, row)
-      if (col + 1 < xs.length) {
-        const to = indexOf(col + 1, row)
-        segments.push({ from, to, fromNode: nodes[from], toNode: nodes[to] })
+  const blocks: BlockPlan[] = repos
+    .map((repo) => {
+      const count = Math.max(1, Math.min(repo.fileCount ?? 1, MAX_BUILDINGS))
+      const { cols, rows } = gridShape(count)
+      return {
+        repo,
+        count,
+        cols,
+        rows,
+        area: (cols * rows * CELL_AREA) / (BLOCK_SCALE * BLOCK_SCALE),
       }
-      if (row + 1 < zs.length) {
-        const to = indexOf(col, row + 1)
-        segments.push({ from, to, fromNode: nodes[from], toNode: nodes[to] })
+    })
+    .sort((a, b) => b.area - a.area || a.repo.name.localeCompare(b.repo.name))
+
+  const total = blocks.reduce((sum, block) => sum + block.area, 0)
+  const width = Math.sqrt(total * CITY_ASPECT)
+  const bounds: Rect = { x: 0, z: 0, w: width, d: total / width }
+
+  // The blocks tile the city: the treemap leaves no lot empty and no block
+  // floating in a plaza, so the streets stay continuous from edge to edge.
+  const placed = treemap(
+    blocks.map((block) => block.area),
+    bounds,
+  )
+
+  const plots = blocks.map((block, index) => ({
+    repo: block.repo,
+    rect: {
+      x: placed[index].x,
+      z: placed[index].z,
+      w: placed[index].w * BLOCK_SCALE,
+      d: placed[index].d * BLOCK_SCALE,
+    },
+    index,
+  }))
+
+  return { plots, roadNetwork: streetsBetween(plots), bounds }
+}
+
+/**
+ * The columns and rows a district's files need. The pair closest to square
+ * wins, but a shape that divides the files exactly is worth more: an empty lot
+ * inside a block would read as a hole in the city.
+ */
+function gridShape(count: number): { cols: number; rows: number } {
+  let best = { cols: Math.max(1, Math.ceil(Math.sqrt(count))), rows: 0, score: Infinity }
+  const target = Math.sqrt(count)
+
+  for (let cols = 1; cols <= count; cols += 1) {
+    const rows = Math.ceil(count / cols)
+    const aspect = Math.max(cols / rows, rows / cols)
+    if (aspect > 2.4) continue
+    const empty = cols * rows - count
+    const score = empty * 4 + Math.abs(cols - target) / target
+    if (score < best.score) best = { cols, rows, score }
+  }
+
+  return { cols: best.cols, rows: Math.max(1, best.rows) }
+}
+
+/**
+ * Lay areas out inside a rectangle with the squarified treemap method: every
+ * block gets the ground its files need and the rectangles stay as close to
+ * square as their counts allow, so no area is left over between blocks.
+ */
+function treemap(areas: number[], rect: Rect): Rect[] {
+  const placed: Rect[] = []
+  let x = rect.x - rect.w / 2
+  let z = rect.z - rect.d / 2
+  let w = rect.w
+  let d = rect.d
+  let index = 0
+
+  while (index < areas.length) {
+    const vertical = w >= d
+    const side = vertical ? d : w
+    const row: number[] = []
+    let rowArea = 0
+
+    // Grow the row while it keeps the blocks squarer than adding one more.
+    while (index + row.length < areas.length) {
+      const area = areas[index + row.length]
+      if (row.length === 0) {
+        row.push(area)
+        rowArea += area
+        continue
+      }
+      if (worst(row, side) < worst([...row, area], side)) break
+      row.push(area)
+      rowArea += area
+    }
+
+    const thickness = rowArea / side
+    if (vertical) {
+      let cursor = z
+      for (const area of row) {
+        const depth = area / thickness
+        placed.push({ x: x + thickness / 2, z: cursor + depth / 2, w: thickness, d: depth })
+        cursor += depth
+      }
+      x += thickness
+      w -= thickness
+    } else {
+      let cursor = x
+      for (const area of row) {
+        const width = area / thickness
+        placed.push({ x: cursor + width / 2, z: z + thickness / 2, w: width, d: thickness })
+        cursor += width
+      }
+      z += thickness
+      d -= thickness
+    }
+
+    index += row.length
+  }
+
+  return placed
+}
+
+/** Squarified treemap's aspect-ratio score: lower is better. */
+function worst(row: number[], side: number): number {
+  let sum = 0
+  let largest = 0
+  let smallest = Infinity
+  for (const area of row) {
+    sum += area
+    largest = Math.max(largest, area)
+    smallest = Math.min(smallest, area)
+  }
+  if (sum <= 0 || side <= 0) return Infinity
+  return Math.max((side * side * largest) / (sum * sum), (sum * sum) / (side * side * smallest))
+}
+
+/**
+ * The streets between the blocks: wherever two plots face each other, the gap
+ * between them becomes a road. Because the blocks tile the city, every street
+ * is a real gap, wide around the big districts and narrow between the small.
+ */
+function streetsBetween(plots: Plot[]): RoadNetwork {
+  const nodes: RoadNode[] = []
+  const segments: RoadSegment[] = []
+  // Only blocks that actually face each other across the street allowance are
+  // joined; blocks on opposite sides of the city are not one long road.
+  const MAX_STREET = 2
+
+  const node = (x: number, z: number): RoadNode => {
+    const created = { x, z, isIntersection: true }
+    nodes.push(created)
+    return created
+  }
+
+  const add = (i: number, j: number, fromNode: RoadNode, toNode: RoadNode, width: number, corridor: Rect) => {
+    if (width <= 0.02) return
+    // A street may not cut through a third block: if another plot sits in the
+    // corridor between these two, they are not neighbours after all.
+    for (let k = 0; k < plots.length; k += 1) {
+      if (k === i || k === j) continue
+      const other = plots[k].rect
+      const overlapX = Math.min(corridor.x + corridor.w / 2, other.x + other.w / 2) - Math.max(corridor.x - corridor.w / 2, other.x - other.w / 2)
+      const overlapZ = Math.min(corridor.z + corridor.d / 2, other.z + other.d / 2) - Math.max(corridor.z - corridor.d / 2, other.z - other.d / 2)
+      if (overlapX > 0.01 && overlapZ > 0.01) return
+    }
+    segments.push({ from: nodes.indexOf(fromNode), to: nodes.indexOf(toNode), width, fromNode, toNode })
+  }
+
+  for (let i = 0; i < plots.length; i += 1) {
+    for (let j = i + 1; j < plots.length; j += 1) {
+      const a = plots[i].rect
+      const b = plots[j].rect
+
+      const overlapZ = Math.min(a.z + a.d / 2, b.z + b.d / 2) - Math.max(a.z - a.d / 2, b.z - b.d / 2)
+      const overlapX = Math.min(a.x + a.w / 2, b.x + b.w / 2) - Math.max(a.x - a.w / 2, b.x - b.w / 2)
+
+      if (overlapZ > 0.02) {
+        const left = a.x <= b.x ? a : b
+        const right = a.x <= b.x ? b : a
+        const gap = right.x - right.w / 2 - (left.x + left.w / 2)
+        if (gap > 0.02 && gap < MAX_STREET) {
+          const x = (left.x + left.w / 2 + (right.x - right.w / 2)) / 2
+          const from = Math.max(a.z - a.d / 2, b.z - b.d / 2)
+          const to = Math.min(a.z + a.d / 2, b.z + b.d / 2)
+          add(i, j, node(x, from), node(x, to), gap, { x, z: (from + to) / 2, w: gap, d: to - from })
+        }
+      }
+
+      if (overlapX > 0.02) {
+        const near = a.z <= b.z ? a : b
+        const far = a.z <= b.z ? b : a
+        const gap = far.z - far.d / 2 - (near.z + near.d / 2)
+        if (gap > 0.02 && gap < MAX_STREET) {
+          const z = (near.z + near.d / 2 + (far.z - far.d / 2)) / 2
+          const from = Math.max(a.x - a.w / 2, b.x - b.w / 2)
+          const to = Math.min(a.x + a.w / 2, b.x + b.w / 2)
+          add(i, j, node(from, z), node(to, z), gap, { x: (from + to) / 2, z, w: to - from, d: gap })
+        }
       }
     }
   }
@@ -198,95 +329,76 @@ function buildRoadNetwork(xs: number[], zs: number[]): RoadNetwork {
   return { nodes, segments }
 }
 
-/** Split a span into cell boundaries proportionally to the cell weights. */
-function axis(start: number, total: number, weights: number[]): number[] {
-  const sum = weights.reduce((accumulator, weight) => accumulator + weight, 0) || 1
-  const boundaries = [start]
-  let cursor = start
-  for (const weight of weights) {
-    cursor += (total * weight) / sum
-    boundaries.push(cursor)
-  }
-  return boundaries
-}
-
-function weightOf(repo: RepoSummary): number {
-  return repo.fileCount && repo.fileCount > 0
-    ? 1 + Math.sqrt(repo.fileCount)
-    : 1 + Math.log1p(Math.max(0, repo.sizeKb))
-}
-
-interface BlockGrid {
-  area: Rect
+interface DistrictGrid {
   cols: number
   rows: number
+  x: number
+  z: number
+  /** One lot: the block divided by its columns and rows. */
   cellW: number
   cellD: number
-  laneW: number
-  laneD: number
 }
 
-/** The plot grid of one district: its cells, and the lanes between them. */
-function blockGrid(files: CityFile[], district: Rect): BlockGrid | null {
-  if (files.length === 0) return null
-  const area = shrink(district, FRONTAGE)
-  if (area.w <= 0 || area.d <= 0) return null
-
+/** The lot grid of one district, filling the block it was given. */
+function districtGrid(files: CityFile[], district: Rect): DistrictGrid | null {
   const count = Math.min(files.length, MAX_BUILDINGS)
-  const aspect = area.w / area.d
-  const cols = Math.max(1, Math.min(48, Math.round(Math.sqrt(count * aspect))))
-  const rows = Math.ceil(count / cols)
-  const cellW = area.w / cols
-  const cellD = area.d / rows
-
-  // Narrow cells keep a lane that still fits, so a dense district never prints
-  // buildings on top of each other.
+  if (count === 0) return null
+  const { cols, rows } = gridShape(count)
   return {
-    area,
     cols,
     rows,
-    cellW,
-    cellD,
-    laneW: Math.min(LANE_WIDTH, cellW * 0.45),
-    laneD: Math.min(LANE_WIDTH, cellD * 0.45),
+    x: district.x,
+    z: district.z,
+    cellW: district.w / cols,
+    cellD: district.d / rows,
   }
 }
 
 /**
- * The little roads inside one district: a lane on every plot boundary, so each
- * file's building is separated from its neighbours by street.
+ * The little roads inside one district: a lane in every gap between two lots,
+ * so each file's building is separated from its neighbours by street.
  */
 export function layoutLanes(files: CityFile[], district: Rect): Rect[] {
-  const grid = blockGrid(files, district)
+  const grid = districtGrid(files, district)
   if (!grid) return []
 
   const lanes: Rect[] = []
-  const left = grid.area.x - grid.area.w / 2
-  const top = grid.area.z - grid.area.d / 2
+  const laneW = grid.cellW * (1 - BUILDING_INSET)
+  const laneD = grid.cellD * (1 - BUILDING_INSET)
+  const left = grid.x - district.w / 2
+  const top = grid.z - district.d / 2
 
   for (let col = 1; col < grid.cols; col += 1) {
-    lanes.push({ x: left + grid.cellW * col, z: grid.area.z, w: grid.laneW, d: grid.area.d })
+    lanes.push({ x: left + grid.cellW * col, z: grid.z, w: laneW, d: district.d })
   }
   for (let row = 1; row < grid.rows; row += 1) {
-    lanes.push({ x: grid.area.x, z: top + grid.cellD * row, w: grid.area.w, d: grid.laneD })
+    lanes.push({ x: grid.x, z: top + grid.cellD * row, w: district.w, d: laneD })
   }
   return lanes
 }
 
 export function layoutBuildings(files: CityFile[], district: Rect): Building[] {
-  const grid = blockGrid(files, district)
+  const grid = districtGrid(files, district)
   if (!grid) return []
-  const { area, cols, rows, cellW, cellD, laneW, laneD } = grid
 
-  // Street frontage first: a block lines its own roads before the middle of the
-  // block is filled in, so every district meets the streets with buildings.
+  const left = grid.x - district.w / 2
+  const top = grid.z - district.d / 2
+
+  // A district's lots fill whole rows; the last row holds the remainder, so a
+  // block never leaves an empty hole in its middle. Street frontage first: a
+  // block lines its own roads before the middle is filled in.
+  const count = Math.min(files.length, MAX_BUILDINGS)
+  const filledRows = Math.floor(count / grid.cols)
+  const lastRowCells = count - filledRows * grid.cols
   const cells: { x: number; z: number; edge: number }[] = []
-  for (let row = 0; row < rows; row += 1) {
-    for (let col = 0; col < cols; col += 1) {
+
+  for (let row = 0; row < grid.rows; row += 1) {
+    const rowCells = row < filledRows ? grid.cols : row === filledRows ? lastRowCells : 0
+    for (let col = 0; col < rowCells; col += 1) {
       cells.push({
-        x: area.x - area.w / 2 + cellW * (col + 0.5),
-        z: area.z - area.d / 2 + cellD * (row + 0.5),
-        edge: Math.min(col, cols - 1 - col, row, rows - 1 - row),
+        x: left + grid.cellW * (col + 0.5),
+        z: top + grid.cellD * (row + 0.5),
+        edge: Math.min(col, grid.cols - 1 - col, row, grid.rows - 1 - row),
       })
     }
   }
@@ -294,33 +406,27 @@ export function layoutBuildings(files: CityFile[], district: Rect): Building[] {
 
   const ordered = [...files].sort((a, b) => b.lines - a.lines || b.bytes - a.bytes)
 
-  return ordered.slice(0, cells.length).map((file, index) => {
-    const plot = cells[index]
+  return ordered.slice(0, Math.min(ordered.length, cells.length)).map((file, index) => {
+    const lot = cells[index]
     // Style is hashed from the file path, so it survives reloads and deploys.
     const seed = hashPath(file.path)
     // Most of the block is mid-rise and a handful of files break the skyline,
     // the way a downtown does.
     const height = Math.min(heightFor(file.lines) * (0.6 + unit(seed, 1) * 1.35), MAX_HEIGHT * 1.18)
 
-    // Blocks are packed tight, the way a real downtown is: every plot fills its
-    // cell down to a thin alley, and the tall towers keep only a little more air
-    // than the low-rise around them.
-    const tall = height / (0.4 + MAX_HEIGHT)
-    const setback = 1 - 0.05 * tall * unit(seed, 2)
-    const w = clamp((cellW - laneW) * setback * (0.94 + unit(seed, 3) * 0.06), 0.06, MAX_FOOTPRINT)
-    const d = clamp((cellD - laneD) * setback * (0.94 + unit(seed, 4) * 0.06), 0.06, MAX_FOOTPRINT)
-
     return {
       file,
-      x: plot.x + (unit(seed, 12) - 0.5) * laneW * 0.25,
-      z: plot.z + (unit(seed, 13) - 0.5) * laneD * 0.25,
-      w,
-      d,
+      x: lot.x,
+      z: lot.z,
+      // Every file gets the same base area; only the lot's shape changes, so a
+      // building stretches with its block instead of shrinking in it.
+      w: grid.cellW * BUILDING_INSET,
+      d: grid.cellD * BUILDING_INSET,
       h: height,
       color: file.color,
       seed,
       shade: -0.07 + unit(seed, 5) * 0.14,
-      detail: detailFor(seed, w, d, height),
+      detail: detailFor(seed, grid.cellW * BUILDING_INSET, grid.cellD * BUILDING_INSET, height),
     }
   })
 }
@@ -384,21 +490,8 @@ function unit(seed: number, salt: number): number {
   return (value >>> 0) / 4294967296
 }
 
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value))
-}
-
 export function heightFor(lines: number): number {
   const normalised = Math.min(1, Math.log1p(Math.max(0, lines)) / Math.log1p(TALLEST_LINES))
   // A steep curve keeps the average block mid-rise and lets the big files tower.
   return 0.4 + Math.pow(normalised, 2.8) * MAX_HEIGHT
-}
-
-function shrink(rect: Rect, amount: number): Rect {
-  return {
-    x: rect.x,
-    z: rect.z,
-    w: Math.max(0, rect.w - amount * 2),
-    d: Math.max(0, rect.d - amount * 2),
-  }
 }

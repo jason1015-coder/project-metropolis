@@ -7,7 +7,6 @@ import * as THREE from 'three'
 
 import {
   CITY_BOUNDS,
-  cityBounds,
   layoutBuildings,
   layoutCity,
   layoutLanes,
@@ -279,17 +278,16 @@ export class CityScene {
   setLayout(layout: CityLayout): void {
     this.clearCity()
 
-    // One plot per project: the footprint is derived from the district count,
-    // so the city extends outward whenever a project is added rather than
-    // packing its blocks tighter into a fixed tray.
-    this.bounds = cityBounds(layout.repos.length)
+    // One plot per project, sized to that district's own files, so the city
+    // extends outward whenever a project is added rather than packing the
+    // blocks already there tighter into a fixed tray.
+    const { plots, roadNetwork, bounds } = layoutCity(layout.repos)
+    this.bounds = bounds
     this.fitCityExtent()
     this.maxDistance = Math.max(ZOOM_MAX, this.fitDistance() * 1.6)
     this.distance = this.fitDistance()
     this.target.set(0, 1.9, 0)
     this.fog.density = BASE_FOG_DENSITY * Math.min(1, Math.sqrt(13 / Math.max(1, layout.repos.length)))
-
-    const { plots, roadNetwork } = layoutCity(layout.repos, this.bounds)
     for (const plot of plots) this.addNode(plot)
     this.buildRoads(roadNetwork)
 
@@ -522,7 +520,7 @@ export class CityScene {
 
   private buildRoads(roadNetwork: RoadNetwork): void {
     const roadMaterial = new THREE.MeshStandardMaterial({ color: '#39424d', roughness: 0.94, metalness: 0.02 })
-    const roadGeometry = new THREE.PlaneGeometry(ROAD_WIDTH, 1)
+    const roadGeometry = new THREE.PlaneGeometry(1, 1)
     roadGeometry.rotateX(-Math.PI / 2)
 
     const marks: THREE.Matrix4[] = []
@@ -537,9 +535,12 @@ export class CityScene {
       if (length < 0.01) continue
 
       const angle = Math.atan2(dx, dz)
+      // Streets follow the gap the blocks leave between them, so they never
+      // run under a building.
+      const width = Math.max(0.06, segment.width)
       const mesh = new THREE.Mesh(roadGeometry, roadMaterial)
       // Reach into each junction so the grid reads as one continuous surface.
-      mesh.scale.set(1, 1, length + ROAD_WIDTH)
+      mesh.scale.set(width, 1, length + width)
       mesh.position.set((from.x + to.x) / 2, GROUND_Y + 0.02, (from.z + to.z) / 2)
       mesh.rotation.y = angle
       mesh.receiveShadow = true
@@ -550,6 +551,7 @@ export class CityScene {
         const t = travelled / length
         dummy.position.set(from.x + dx * t, GROUND_Y + 0.031, from.z + dz * t)
         dummy.rotation.set(0, angle, 0)
+        dummy.scale.setScalar(Math.min(1, width / ROAD_WIDTH))
         dummy.updateMatrix()
         marks.push(dummy.matrix.clone())
       }

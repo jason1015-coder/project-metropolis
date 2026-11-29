@@ -2,7 +2,7 @@
 
 A 3D sand table visualization of your GitHub repositories, built with Three.js and React.
 
-Every repository is a district in one continuous city and every text file in it is a building — height represents lines of code, footprint represents file size. Districts are mapped by glowing floating boundaries rather than raised plinths, so the whole metropolis reads as a single model instead of a shelf of separate dioramas.
+Every repository is a district in one continuous city and every text file in it is a building — height represents lines of code, and every building stands on the same base area, so the whole map shares one scale. Districts are mapped by glowing floating boundaries rather than raised plinths, so the whole metropolis reads as a single model instead of a shelf of separate dioramas.
 
 ## Features
 

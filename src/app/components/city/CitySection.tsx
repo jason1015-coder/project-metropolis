@@ -133,7 +133,7 @@ export function CitySection() {
         <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-2xl text-pretty text-[16.5px] leading-relaxed text-muted">
             One continuous city: every repository is a district, its biggest files become its buildings, and the streets run between them.
-            Height is lines of code, footprint is file size, and a scheduled GitHub Action surveys every repository on the
+            Height is lines of code, every building stands on the same base area, and a scheduled GitHub Action surveys every repository on the
             account to write {LAYOUT_FILE}. Districts are mapped by glowing floating boundaries, not by plinths. Drag to
             walk the streets (WASD, Shift to hurry), hold ⌘ or Ctrl and scroll to lean in, and hover a building to light up its
             line map: imports in green, importers in pink, the same type in cyan, the same name in amber, and the rest of its

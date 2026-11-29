@@ -94,7 +94,7 @@ function Home() {
             </p>
             <p className="mt-4 text-pretty text-[16.5px] leading-relaxed text-muted sm:text-[17.5px]">
               Every repository is a district in one continuous city, every text file a building, and roads run between the blocks.
-              Height is lines of code, footprint is file size, surveyed by a scheduled GitHub Action.
+              Height is lines of code, every building stands on the same base area, surveyed by a scheduled GitHub Action.
               Drag to walk around, scroll to lean in, hover a tower to inspect it, and follow its links to neighbouring files.
               Refreshes whenever the survey runs.
             </p>
