@@ -10,9 +10,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-11-28T20:24:32Z
+updated 2026-11-29T19:43:36Z
 districts 14
-buildings 2722
+buildings 2719
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,9 +402,9 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 131
+  size 64
   branch main
-  pushed 2026-11-28T05:07:41Z
+  pushed 2026-11-29T16:18:00Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
@@ -5126,52 +5126,50 @@ district particle-game
 district press
   description 
   language Rust
-  stars 0
+  stars 1
   forks 0
-  size 20765
+  size 20913
   branch master
-  pushed 2026-11-28T16:12:09Z
+  pushed 2026-11-29T19:43:36Z
   fork false
   url https://github.com/jason1015-coder/press
-  files 168
-  lines 5902
-  file 88 2497 .github/workflows/build-example.yml
+  files 165
+  lines 8030
+  file 130 4314 .github/workflows/build-compiler-rho.yml
+  file 127 4214 .github/workflows/build-example.yml
   file 109 2897 .github/workflows/build.yml
-  file 296 12402 .github/workflows/release.yml
   file 50 1111 .github/workflows/test.yml
-  file 9 98 .gitignore
-  file 12 271 .idea/.gitignore
-  file 8 262 .idea/modules.xml
-  file 12 502 .idea/press.iml
-  file 6 167 .idea/vcs.xml
-  file 50 2017 build.rs
-  file 25 436 Cargo.toml
+  file 18 176 .gitignore
+  file 77 3002 build.rs
+  file 26 451 Cargo.toml
   file 17 625 dist-workspace.toml
-  file 1 12 example/.gitignore
-  file 40 1824 example/pressSRC/main.pressl
-  file 114 3710 example/README.md
-  file 11 147 example/rho.list
+  file 5 50 example/.gitignore
+  file 99 3744 example/pressSRC/main.pressl
+  file 84 3674 example/README.md
+  file 11 145 example/rho.list
   file 21 1072 LICENSE
-  file 233 7601 README.md
-  file 725 37174 src/codegen.rs
+  file 289 13763 README.md
+  file 1603 61457 src/codegen.rs
     import crate::expr
-  file 330 10409 src/ecosystem.rs
-  file 326 12178 src/eval.rs
+  file 334 10434 src/ecosystem.rs
+  file 288 10907 src/eval.rs
     import crate::expr
     import crate::parser::Environment
-  file 214 6056 src/expr.rs
-  file 12 407 src/lib.rs
+  file 236 6760 src/expr.rs
+  file 12 417 src/lib.rs
     import self::codegen
     import self::eval
     import self::expr
     import self::parser
-  file 168 6081 src/main.rs
-  file 822 26432 src/parser.rs
+  file 203 7424 src/main.rs
+  file 1007 33212 src/parser.rs
     import crate::expr
-  file 8 362 src/probe_main.rs
-  file 8 361 src/probe.rs
-  file 495 16854 src/rho.rs
+  file 8 361 src/probe_main.rs
+  file 8 360 src/probe.rs
+  file 1034 30777 src/pybridge.rs
+  file 482 16509 src/rho.rs
     import self::ecosystem
+    import self::pybridge
   file 1 1268 target_test/.rustc_info.json
   file 3 177 target_test/CACHEDIR.TAG
   file 1 16 target_test/debug/.fingerprint/anyhow-5bf65a4fff67c9b7/build-script-build-script-build
@@ -5309,22 +5307,22 @@ district press
   file 54 17643 target_test/debug/deps/syn-8568f1bc40bfdc70.d
   file 8 1031 target_test/debug/deps/unicode_ident-81bfb0f85f6a8742.d
   file 9 1317 target_test/debug/deps/zmij-017fa04e9bfbd0ce.d
-  file 179 5280 tests/codegen_test.rs
-  file 759 22174 tests/parser_eval_test.rs
-  file 235 5591 tests/repl_test.rs
+  file 267 7774 tests/codegen_test.rs
+  file 740 21775 tests/parser_eval_test.rs
+  file 226 5574 tests/repl_test.rs
 
 district project-metropolis
   description my project/work displayed as a city
   language TypeScript
   stars 1
   forks 0
-  size 284
+  size 317
   branch main
-  pushed 2026-11-28T20:24:32Z
+  pushed 2026-11-29T19:11:38Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 26
-  lines 11441
+  lines 11536
   file 15 859 .github/FUNDING.yml
   file 62 1936 .github/workflows/city-layout.yml
   file 63 1285 .github/workflows/deploy.yml
@@ -5334,16 +5332,16 @@ district project-metropolis
   file 1 647 package.json
   file 7044 271807 public/city-layout.txt
   file 12 484 public/favicon.svg
-  file 57 3030 README.md
+  file 57 3082 README.md
   file 372 13514 scripts/survey-city.mjs
-  file 147 5825 src/app/App.tsx
+  file 147 5846 src/app/App.tsx
     import ./components/city/CitySection
     import ./components/Preloader
-  file 384 19142 src/app/components/city/CitySection.tsx
+  file 384 19163 src/app/components/city/CitySection.tsx
     import ../../lib/cityData
     import ../motion
     import ./scene
-  file 1589 56142 src/app/components/city/scene.ts
+  file 1591 56308 src/app/components/city/scene.ts
     import ../../lib/cityLayout
     import ../../lib/cityData
     import ../../lib/fileLinks
@@ -5355,7 +5353,7 @@ district project-metropolis
     import ../lib/cx
   file 49 1919 src/app/components/Preloader.tsx
   file 309 9849 src/app/lib/cityData.ts
-  file 404 12954 src/app/lib/cityLayout.ts
+  file 497 16205 src/app/lib/cityLayout.ts
     import ./cityData
   file 3 124 src/app/lib/cx.ts
   file 181 5625 src/app/lib/fileLinks.ts
