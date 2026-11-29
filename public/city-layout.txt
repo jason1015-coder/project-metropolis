@@ -10,7 +10,7 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-11-28T16:12:09Z
+updated 2026-11-28T20:24:32Z
 districts 14
 buildings 2722
 
@@ -5318,13 +5318,13 @@ district project-metropolis
   language TypeScript
   stars 1
   forks 0
-  size 281
+  size 284
   branch main
-  pushed 2026-11-28T08:10:38Z
+  pushed 2026-11-28T20:24:32Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 26
-  lines 11251
+  lines 11441
   file 15 859 .github/FUNDING.yml
   file 62 1936 .github/workflows/city-layout.yml
   file 63 1285 .github/workflows/deploy.yml
@@ -5332,7 +5332,7 @@ district project-metropolis
   file 7 60 .gitignore
   file 19 759 index.html
   file 1 647 package.json
-  file 6854 258222 public/city-layout.txt
+  file 7044 271807 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 3030 README.md
   file 372 13514 scripts/survey-city.mjs
