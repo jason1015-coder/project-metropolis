@@ -10,7 +10,7 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-11-30T08:47:00Z
+updated 2026-12-01T12:54:42Z
 districts 14
 buildings 2719
 
@@ -444,9 +444,9 @@ district nanocoder
   language TypeScript
   stars 0
   forks 0
-  size 44110
+  size 44099
   branch main
-  pushed 2026-11-26T05:54:49Z
+  pushed 2026-12-01T12:54:42Z
   fork true
   url https://github.com/jason1015-coder/nanocoder
   files 899
@@ -5316,9 +5316,9 @@ district project-metropolis
   language TypeScript
   stars 1
   forks 0
-  size 317
+  size 318
   branch main
-  pushed 2026-11-30T08:47:00Z
+  pushed 2026-12-01T02:46:29Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 26
