@@ -10,9 +10,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-01T12:54:42Z
+updated 2026-12-02T19:30:03Z
 districts 14
-buildings 2719
+buildings 2771
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -5128,48 +5128,105 @@ district press
   language Rust
   stars 1
   forks 0
-  size 20913
+  size 21075
   branch master
-  pushed 2026-11-29T19:43:36Z
+  pushed 2026-12-02T19:30:03Z
   fork false
   url https://github.com/jason1015-coder/press
-  files 165
-  lines 8030
+  files 217
+  lines 14900
   file 130 4314 .github/workflows/build-compiler-rho.yml
-  file 127 4214 .github/workflows/build-example.yml
-  file 109 2897 .github/workflows/build.yml
-  file 50 1111 .github/workflows/test.yml
-  file 18 176 .gitignore
+  file 127 4217 .github/workflows/build-example.yml
+  file 120 3404 .github/workflows/build.yml
+  file 97 3531 .github/workflows/test.yml
+  file 32 428 .gitignore
+  file 249 12835 BENCH.md
+  file 9 285 bench/c/fannkuch.c
+  file 8 169 bench/c/inc.c
+  file 24 609 bench/c/nbody.c
+  file 17 465 bench/c/seq_arr.c
+  file 8 185 bench/c/seq.c
+  file 6 103 bench/c/startup.c
+  file 20 728 bench/compile_helper.rs
+  file 3 158 bench/fixtures/fannkuch.pressl
+  file 3 151 bench/fixtures/inc.pressl
+  file 6 518 bench/fixtures/nbody.pressl
+  file 8 535 bench/fixtures/seq_arr.pressl
+  file 3 143 bench/fixtures/seq.pressl
+  file 2 56 bench/fixtures/startup.pressl
+  file 117 3436 bench/run.sh
   file 77 3002 build.rs
-  file 26 451 Cargo.toml
+  file 32 509 Cargo.toml
   file 17 625 dist-workspace.toml
-  file 5 50 example/.gitignore
-  file 99 3744 example/pressSRC/main.pressl
-  file 84 3674 example/README.md
-  file 11 145 example/rho.list
+  file 3 54 ecosystems/c.toml
+  file 3 61 ecosystems/cpp.toml
+  file 4 68 ecosystems/csharp.toml
+  file 2 31 ecosystems/custom.toml
+  file 3 43 ecosystems/f.toml
+  file 4 68 ecosystems/fsharp.toml
+  file 5 83 ecosystems/go.toml
+  file 10 385 ecosystems/java.toml
+  file 12 424 ecosystems/javascript.toml
+  file 10 396 ecosystems/kotlin.toml
+  file 12 381 ecosystems/lua.toml
+  file 4 70 ecosystems/php.toml
+  file 5 180 ecosystems/python-binary.toml
+  file 5 173 ecosystems/python-wheel.toml
+  file 16 607 ecosystems/python.toml
+  file 12 412 ecosystems/ruby.toml
+  file 5 98 ecosystems/rust.toml
+  file 10 387 ecosystems/scala.toml
+  file 4 68 ecosystems/swift.toml
+  file 5 149 ecosystems/typescript.toml
+  file 8 278 ecosystems/wasm.toml
+  file 8 258 ecosystems/worker.toml
+  file 7 69 example/.gitignore
+  file 40 1851 example/pressSRC/main.pressl
+  file 82 3349 example/README.md
   file 21 1072 LICENSE
-  file 289 13763 README.md
-  file 1603 61457 src/codegen.rs
+  file 358 14138 README.md
+  file 104 3074 runtime/press_shim.h
+  file 369 13525 shims/jvm/press_shim_java.cpp
+  file 244 7779 shims/lua/press_shim_lua.cpp
+  file 275 9770 shims/node/press_shim_node.cpp
+  file 533 14837 shims/python/press_shim_python.cpp
+  file 262 8629 shims/ruby/press_shim_ruby.cpp
+  file 303 10851 shims/wasm/press_shim_wasm.cpp
+  file 520 16659 shims/worker/press_shim_worker.cpp
+  file 225 7603 src/abi.rs
+    import crate::ecosystem
+  file 65 2214 src/bench_bin.rs
+  file 3145 133214 src/codegen.rs
     import crate::expr
-  file 334 10434 src/ecosystem.rs
-  file 288 10907 src/eval.rs
+    import crate::value
+  file 345 12887 src/ecosystem.rs
+  file 523 20387 src/eval.rs
     import crate::expr
     import crate::parser::Environment
-  file 236 6760 src/expr.rs
-  file 12 417 src/lib.rs
+    import crate::value
+  file 263 7821 src/expr.rs
+  file 17 497 src/lib.rs
+    import self::abi
     import self::codegen
+    import self::ecosystem
     import self::eval
     import self::expr
     import self::parser
-  file 203 7424 src/main.rs
-  file 1007 33212 src/parser.rs
+    import self::resolve
+    import self::rho_scan
+    import self::value
+  file 185 6769 src/main.rs
+  file 1124 37261 src/parser.rs
     import crate::expr
   file 8 361 src/probe_main.rs
   file 8 360 src/probe.rs
-  file 1034 30777 src/pybridge.rs
-  file 482 16509 src/rho.rs
-    import self::ecosystem
-    import self::pybridge
+  file 416 15061 src/resolve.rs
+    import crate::expr::Expr
+  file 150 4872 src/rho_scan.rs
+    import crate::ecosystem::RhoEntry
+    import crate::expr::Expr
+  file 794 28363 src/rho.rs
+  file 152 4464 src/value.rs
   file 1 1268 target_test/.rustc_info.json
   file 3 177 target_test/CACHEDIR.TAG
   file 1 16 target_test/debug/.fingerprint/anyhow-5bf65a4fff67c9b7/build-script-build-script-build
@@ -5307,18 +5364,22 @@ district press
   file 54 17643 target_test/debug/deps/syn-8568f1bc40bfdc70.d
   file 8 1031 target_test/debug/deps/unicode_ident-81bfb0f85f6a8742.d
   file 9 1317 target_test/debug/deps/zmij-017fa04e9bfbd0ce.d
-  file 267 7774 tests/codegen_test.rs
-  file 740 21775 tests/parser_eval_test.rs
-  file 226 5574 tests/repl_test.rs
+  file 482 15415 tests/codegen_test.rs
+  file 255 9160 tests/import_all_languages_test.rs
+  file 783 23462 tests/parser_eval_test.rs
+  file 228 5702 tests/repl_test.rs
+  file 240 8774 tests/resolve_test.rs
+  file 71 1691 tests/rho_test.rs
+  file 519 17369 tests/shim_test.rs
 
 district project-metropolis
   description my project/work displayed as a city
   language TypeScript
   stars 1
   forks 0
-  size 318
+  size 319
   branch main
-  pushed 2026-12-01T02:46:29Z
+  pushed 2026-12-02T03:12:00Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 26
