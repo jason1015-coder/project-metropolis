@@ -10,9 +10,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-02T19:30:03Z
+updated 2026-12-04T06:21:52Z
 districts 14
-buildings 2771
+buildings 2774
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -5128,18 +5128,18 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21075
+  size 21130
   branch master
-  pushed 2026-12-02T19:30:03Z
+  pushed 2026-12-04T06:21:52Z
   fork false
   url https://github.com/jason1015-coder/press
-  files 217
-  lines 14900
-  file 130 4314 .github/workflows/build-compiler-rho.yml
-  file 127 4217 .github/workflows/build-example.yml
+  files 220
+  lines 16092
+  file 126 4335 .github/workflows/build-compiler-rho.yml
+  file 126 4515 .github/workflows/build-example.yml
   file 120 3404 .github/workflows/build.yml
-  file 97 3531 .github/workflows/test.yml
-  file 32 428 .gitignore
+  file 86 3108 .github/workflows/test.yml
+  file 31 418 .gitignore
   file 249 12835 BENCH.md
   file 9 285 bench/c/fannkuch.c
   file 8 169 bench/c/inc.c
@@ -5156,7 +5156,7 @@ district press
   file 2 56 bench/fixtures/startup.pressl
   file 117 3436 bench/run.sh
   file 77 3002 build.rs
-  file 32 509 Cargo.toml
+  file 34 546 Cargo.toml
   file 17 625 dist-workspace.toml
   file 3 54 ecosystems/c.toml
   file 3 61 ecosystems/cpp.toml
@@ -5182,9 +5182,11 @@ district press
   file 8 258 ecosystems/worker.toml
   file 7 69 example/.gitignore
   file 40 1851 example/pressSRC/main.pressl
-  file 82 3349 example/README.md
+  file 81 3233 example/README.md
   file 21 1072 LICENSE
-  file 358 14138 README.md
+  file 270 8476 llvm.sh
+  file 369 15481 README.md
+  file 11 147 rho.list
   file 104 3074 runtime/press_shim.h
   file 369 13525 shims/jvm/press_shim_java.cpp
   file 244 7779 shims/lua/press_shim_lua.cpp
@@ -5192,14 +5194,14 @@ district press
   file 533 14837 shims/python/press_shim_python.cpp
   file 262 8629 shims/ruby/press_shim_ruby.cpp
   file 303 10851 shims/wasm/press_shim_wasm.cpp
-  file 520 16659 shims/worker/press_shim_worker.cpp
+  file 525 16796 shims/worker/press_shim_worker.cpp
   file 225 7603 src/abi.rs
     import crate::ecosystem
   file 65 2214 src/bench_bin.rs
   file 3145 133214 src/codegen.rs
     import crate::expr
     import crate::value
-  file 345 12887 src/ecosystem.rs
+  file 356 13440 src/ecosystem.rs
   file 523 20387 src/eval.rs
     import crate::expr
     import crate::parser::Environment
@@ -5225,7 +5227,9 @@ district press
   file 150 4872 src/rho_scan.rs
     import crate::ecosystem::RhoEntry
     import crate::expr::Expr
-  file 794 28363 src/rho.rs
+  file 770 24229 src/rho_ui.rs
+  file 924 32458 src/rho.rs
+    import self::rho_ui
   file 152 4464 src/value.rs
   file 1 1268 target_test/.rustc_info.json
   file 3 177 target_test/CACHEDIR.TAG
@@ -5377,13 +5381,13 @@ district project-metropolis
   language TypeScript
   stars 1
   forks 0
-  size 319
+  size 321
   branch main
-  pushed 2026-12-02T03:12:00Z
+  pushed 2026-12-03T07:56:41Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 26
-  lines 11534
+  lines 11595
   file 15 859 .github/FUNDING.yml
   file 62 1936 .github/workflows/city-layout.yml
   file 63 1285 .github/workflows/deploy.yml
@@ -5391,7 +5395,7 @@ district project-metropolis
   file 7 60 .gitignore
   file 19 759 index.html
   file 1 647 package.json
-  file 7042 271762 public/city-layout.txt
+  file 7103 273923 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 3082 README.md
   file 372 13514 scripts/survey-city.mjs
