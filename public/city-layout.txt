@@ -10,7 +10,7 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-04T06:21:52Z
+updated 2026-12-04T12:07:45Z
 districts 14
 buildings 2774
 
@@ -444,9 +444,9 @@ district nanocoder
   language TypeScript
   stars 0
   forks 0
-  size 44099
+  size 44082
   branch main
-  pushed 2026-12-01T12:54:42Z
+  pushed 2026-12-04T12:07:45Z
   fork true
   url https://github.com/jason1015-coder/nanocoder
   files 899
@@ -5381,13 +5381,13 @@ district project-metropolis
   language TypeScript
   stars 1
   forks 0
-  size 321
+  size 322
   branch main
-  pushed 2026-12-03T07:56:41Z
+  pushed 2026-12-04T08:05:50Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 26
-  lines 11595
+  lines 11599
   file 15 859 .github/FUNDING.yml
   file 62 1936 .github/workflows/city-layout.yml
   file 63 1285 .github/workflows/deploy.yml
@@ -5395,7 +5395,7 @@ district project-metropolis
   file 7 60 .gitignore
   file 19 759 index.html
   file 1 647 package.json
-  file 7103 273923 public/city-layout.txt
+  file 7107 274025 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 3082 README.md
   file 372 13514 scripts/survey-city.mjs
