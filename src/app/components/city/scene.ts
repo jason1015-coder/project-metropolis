@@ -646,11 +646,13 @@ export class CityScene {
       phase: index * 0.7,
     }
     pick.userData.node = node
-    this.nodes.set(repo.name, node)
+    this.nodes.set(repo.url, node)
   }
 
   private applyDistrict(data: DistrictData): void {
-    const node = this.nodes.get(data.repo)
+    const node =
+      (data.url ? this.nodes.get(data.url) : undefined) ??
+      [...this.nodes.values()].find((candidate) => candidate.repo.name === data.repo)
     if (!node) return
 
     node.data = data
@@ -821,7 +823,7 @@ export class CityScene {
         for (const specifier of file.imports) {
           const target = resolveImport(file.path, specifier, (path) => node.byPath.has(path))
           if (!target || target === file.path) continue
-          const key = `${node.repo.name}:${target}`
+          const key = `${node.repo.url}:${target}`
           if (seen.has(key)) continue
           seen.add(key)
           // `used by` is the same edges read backwards.
@@ -1056,7 +1058,7 @@ export class CityScene {
       if (index !== undefined) {
         const entry = this.pickList[index]
         if (entry) {
-          this.setHover(entry.node, entry.file, entry.building, `${entry.node.repo.name}:${entry.file.path}`)
+          this.setHover(entry.node, entry.file, entry.building, `${entry.node.repo.url}:${entry.file.path}`)
           return
         }
       }
@@ -1068,7 +1070,7 @@ export class CityScene {
     if (hits.length > 0) {
       const node = hits[0].object.userData.node as DistrictNode | undefined
       if (node) {
-        this.setHover(node, null, null, `repo:${node.repo.name}`)
+        this.setHover(node, null, null, `repo:${node.repo.url}`)
         return
       }
     }
@@ -1505,7 +1507,7 @@ function push(map: Map<string, FileEntry[]>, key: string, entry: FileEntry): voi
 }
 
 function linkKey(node: DistrictNode, file: CityFile): string {
-  return `${node.repo.name}:${file.path}`
+  return `${node.repo.url}:${file.path}`
 }
 
 /** Files of other districts first: the far reach is what makes the map a map. */

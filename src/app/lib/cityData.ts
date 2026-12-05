@@ -34,6 +34,7 @@ export interface CityFile {
 
 export interface DistrictData {
   repo: string
+  url?: string
   files: CityFile[]
   lines: number
   bytes: number
@@ -195,6 +196,7 @@ export function parseCityLayout(text: string): CityLayout {
     repos.push(repo)
     districts.push({
       repo: repo.name,
+      url: repo.url,
       files,
       lines: files.reduce((sum, file) => sum + file.lines, 0),
       bytes: files.reduce((sum, file) => sum + file.bytes, 0),
