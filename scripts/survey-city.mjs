@@ -99,11 +99,16 @@ function webUrl(repo) {
   const api = String(repo.url ?? '')
   const match = api.match(/^https?:\/\/api\.github\.com\/repos\/([^/]+)\/([^/?#]+)\/?$/i)
   if (match) return `https://github.com/${match[1]}/${match[2]}`
-  return api || `https://github.com/${OWNER}/${repo.name}`
+  return api || `https://github.com/${repo.owner ?? OWNER}/${repo.name}`
 }
 
 function normalise(repo) {
+  const owner =
+    (typeof repo.owner === 'string' ? repo.owner : repo.owner?.login) ||
+    (repo.full_name ? String(repo.full_name).split('/')[0] : '') ||
+    OWNER
   return {
+    owner,
     name: repo.name,
     description: String(repo.description ?? '').replace(/\s+/g, ' ').trim(),
     language: repo.language ?? null,
@@ -133,6 +138,45 @@ async function listRepos() {
   return rows.filter((repo) => !repo.archived && !repo.disabled).map(normalise)
 }
 
+async function listContributedRepos() {
+  // Repositories the account has written in via merged pull requests, even when
+  // they are owned by someone else (organisations, forks of others, ...).
+  const found = new Map()
+  let page = 1
+  while (page <= 10) {
+    let json
+    try {
+      json = await api(
+        `/search/issues?q=${encodeURIComponent(`author:${OWNER} type:pr is:merged`)}&per_page=100&page=${page}`,
+      )
+    } catch (error) {
+      process.stderr.write(`  ! merged-pr search failed: ${error.message}\n`)
+      break
+    }
+    const items = Array.isArray(json?.items) ? json.items : []
+    for (const item of items) {
+      const match = String(item?.repository_url ?? '').match(/\/repos\/([^/]+)\/([^/?#]+)\/?$/)
+      if (!match) continue
+      const owner = match[1]
+      const name = match[2]
+      const fullName = `${owner}/${name}`
+      if (found.has(fullName)) continue
+      try {
+        const repo = await api(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`)
+        if (repo?.archived || repo?.disabled) continue
+        const normalised = normalise(repo)
+        normalised.owner = owner
+        found.set(fullName, normalised)
+      } catch (error) {
+        process.stderr.write(`  ! ${fullName}: ${error.message}\n`)
+      }
+    }
+    if (items.length < 100) break
+    page += 1
+  }
+  return [...found.values()]
+}
+
 function isModelled(entry) {
   const path = entry.path
   if (SKIP_DIRECTORY.test(path) || SKIP_FILE.test(path)) return false
@@ -147,7 +191,7 @@ function isModelled(entry) {
 
 async function cdnTree(repo) {
   try {
-    const response = await request(`${CDN_LIST}/${OWNER}/${repo.name}@${encodeURIComponent(repo.branch)}`)
+    const response = await request(`${CDN_LIST}/${repo.owner ?? OWNER}/${repo.name}@${encodeURIComponent(repo.branch)}`)
     if (!response.ok) return null
     const json = await response.json()
     const entries = []
@@ -168,7 +212,7 @@ async function cdnTree(repo) {
 async function listFiles(repo) {
   try {
     const tree = await api(
-      `/repos/${encodeURIComponent(OWNER)}/${encodeURIComponent(repo.name)}/git/trees/${encodeURIComponent(repo.branch)}?recursive=1`,
+      `/repos/${encodeURIComponent(repo.owner ?? OWNER)}/${encodeURIComponent(repo.name)}/git/trees/${encodeURIComponent(repo.branch)}?recursive=1`,
     )
     return (tree.tree ?? []).filter((entry) => entry.type === 'blob').map((entry) => ({ path: entry.path, size: entry.size ?? 0 }))
   } catch (error) {
@@ -185,9 +229,10 @@ function encodePath(path) {
 async function readText(repo, path) {
   const encoded = encodePath(path)
   const branch = encodeURIComponent(repo.branch)
+  const owner = repo.owner ?? OWNER
   const urls = [
-    `${RAW}/${OWNER}/${repo.name}/${branch}/${encoded}`,
-    `${CDN}/${OWNER}/${repo.name}@${branch}/${encoded}`,
+    `${RAW}/${owner}/${repo.name}/${branch}/${encoded}`,
+    `${CDN}/${owner}/${repo.name}@${branch}/${encoded}`,
   ]
   for (const url of urls) {
     try {
@@ -350,7 +395,13 @@ function render(surveyed) {
 }
 
 async function main() {
-  const repos = await listRepos()
+  const owned = await listRepos()
+  const contributed = seedPath ? [] : await listContributedRepos()
+  const byKey = new Map()
+  for (const repo of [...owned, ...contributed]) {
+    byKey.set(`${repo.owner}/${repo.name}`, repo)
+  }
+  const repos = [...byKey.values()]
   if (repos.length === 0) throw new Error(`No public repositories found for ${OWNER}.`)
   repos.sort((a, b) => a.name.localeCompare(b.name))
 
