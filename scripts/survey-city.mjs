@@ -129,12 +129,14 @@ async function listRepos() {
   }
 
   const rows = []
+  // Public repositories owned by the account (works anonymously or with a token).
   for (let page = 1; page <= 10; page += 1) {
     const batch = await api(`/users/${encodeURIComponent(OWNER)}/repos?per_page=100&sort=updated&page=${page}`)
     if (!Array.isArray(batch) || batch.length === 0) break
     rows.push(...batch)
     if (batch.length < 100) break
   }
+
   return rows.filter((repo) => !repo.archived && !repo.disabled).map(normalise)
 }
 
