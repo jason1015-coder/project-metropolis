@@ -10,31 +10,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-05T05:23:58Z
-districts 18
-buildings 4156
-
-district audio-pitch-converter
-  description a simple chrome extension to convert all pitches to others
-  language JavaScript
-  stars 2
-  forks 0
-  size 37
-  branch main
-  pushed 2026-11-19T19:49:20Z
-  fork false
-  url https://github.com/jason1015-coder/audio-pitch-converter
-  files 9
-  lines 1374
-  file 15 859 .github/FUNDING.yml
-  file 36 1225 .github/workflows/notify-tamagotchi.yml
-  file 37 1209 background.js
-  file 265 11009 content.js
-  file 635 33216 LICENSE
-  file 43 956 manifest.json
-  file 183 8903 popup.html
-  file 126 5042 popup.js
-  file 34 1156 README.md
+updated 2026-12-05T11:21:17Z
+districts 15
+buildings 4172
 
 district docs
   description Documentation for Nano Collective projects.
@@ -775,29 +753,6 @@ district jason1015-coder
   file 81 3477 README.md
   file 210 10695 scripts/tamagotchi.mjs
   file 55 4604 tamagotchi.svg
-
-district manager-ext
-  description 
-  language JavaScript
-  stars 1
-  forks 0
-  size 12
-  branch main
-  pushed 2026-11-19T19:49:20Z
-  fork false
-  url https://github.com/jason1015-coder/manager-ext
-  files 10
-  lines 546
-  file 15 937 .github/FUNDING.yml
-  file 36 1225 .github/workflows/notify-tamagotchi.yml
-  file 21 1072 LICENSE
-  file 201 3139 manager.css
-  file 40 1399 manager.html
-  file 149 5336 manager.js
-  file 12 379 manifest.json
-  file 15 487 popup.html
-  file 11 405 popup.js
-  file 46 1887 README.md
 
 district nanocoder
   description An open coding agent for your terminal, built by a community collective rather than a company. Bring your own model, keep your code on your machine, and owe nothing to anyone.
@@ -10756,9 +10711,9 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21130
+  size 21228
   branch master
-  pushed 2026-12-04T06:21:52Z
+  pushed 2026-12-05T09:38:20Z
   fork false
   url https://github.com/jason1015-coder/press
   files 227
@@ -11013,18 +10968,86 @@ district press
   file 71 1691 tests/rho_test.rs
   file 519 17369 tests/shim_test.rs
 
+district press-test
+  description Pong per supported press language, built with latest compiler+rho binaries
+  language Shell
+  stars 0
+  forks 0
+  size 29
+  branch main
+  pushed 2026-12-05T10:43:46Z
+  fork false
+  url https://github.com/jason1015-coder/press-test
+  files 55
+  lines 2064
+  file 209 8785 .github/workflows/test.yml
+  file 31 544 .gitignore
+  file 16 137 pong/c/.gitignore
+  file 26 1411 pong/c/pressSRC/main.pressl
+  file 16 137 pong/cpp/.gitignore
+  file 26 1437 pong/cpp/pressSRC/main.pressl
+  file 16 137 pong/csharp/.gitignore
+  file 26 1482 pong/csharp/pressSRC/main.pressl
+  file 16 137 pong/custom/.gitignore
+  file 26 1485 pong/custom/pressSRC/main.pressl
+  file 16 137 pong/f/.gitignore
+  file 26 1411 pong/f/pressSRC/main.pressl
+  file 16 137 pong/fsharp/.gitignore
+  file 26 1471 pong/fsharp/pressSRC/main.pressl
+  file 16 137 pong/go/.gitignore
+  file 26 1446 pong/go/pressSRC/main.pressl
+  file 16 137 pong/java/.gitignore
+  file 26 1457 pong/java/pressSRC/main.pressl
+  file 16 137 pong/javascript/.gitignore
+  file 26 1530 pong/javascript/pressSRC/main.pressl
+  file 16 137 pong/kotlin/.gitignore
+  file 26 1477 pong/kotlin/pressSRC/main.pressl
+  file 16 137 pong/lua/.gitignore
+  file 26 1437 pong/lua/pressSRC/main.pressl
+  file 16 137 pong/php/.gitignore
+  file 26 1440 pong/php/pressSRC/main.pressl
+  file 16 137 pong/python-binary/.gitignore
+  file 26 1585 pong/python-binary/pressSRC/main.pressl
+  file 16 137 pong/python-wheel/.gitignore
+  file 26 1560 pong/python-wheel/pressSRC/main.pressl
+  file 16 137 pong/python/.gitignore
+  file 26 1478 pong/python/pressSRC/main.pressl
+  file 16 137 pong/ruby/.gitignore
+  file 26 1450 pong/ruby/pressSRC/main.pressl
+  file 16 137 pong/rust/.gitignore
+  file 26 1450 pong/rust/pressSRC/main.pressl
+  file 16 137 pong/scala/.gitignore
+  file 26 1466 pong/scala/pressSRC/main.pressl
+  file 16 137 pong/swift/.gitignore
+  file 26 1463 pong/swift/pressSRC/main.pressl
+  file 16 137 pong/typescript/.gitignore
+  file 26 1530 pong/typescript/pressSRC/main.pressl
+  file 16 137 pong/wasm/.gitignore
+  file 26 1464 pong/wasm/pressSRC/main.pressl
+  file 16 137 pong/worker/.gitignore
+  file 26 1498 pong/worker/pressSRC/main.pressl
+  file 16 137 pressui-demo/.gitignore
+  file 33 2379 pressui-demo/pressSRC/main.pressl
+  file 145 6389 README.md
+  file 52 1441 scripts/build-all.sh
+  file 197 8757 scripts/fetch-press-binaries.sh
+  file 44 1307 scripts/run-all.sh
+  file 64 2928 scripts/vendor-press-sources.sh
+  file 24 503 tests/graphics_libs.json
+  file 325 12182 tests/test_all.py
+
 district project-metropolis
   description my project/work displayed as a city
   language TypeScript
   stars 1
   forks 0
-  size 322
+  size 323
   branch main
-  pushed 2026-12-04T21:02:30Z
+  pushed 2026-12-05T11:21:17Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 26
-  lines 11599
+  lines 17491
   file 15 859 .github/FUNDING.yml
   file 62 1936 .github/workflows/city-layout.yml
   file 63 1285 .github/workflows/deploy.yml
@@ -11032,10 +11055,10 @@ district project-metropolis
   file 7 60 .gitignore
   file 19 759 index.html
   file 1 647 package.json
-  file 7107 274025 public/city-layout.txt
+  file 12944 485692 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 3082 README.md
-  file 372 13514 scripts/survey-city.mjs
+  file 423 15378 scripts/survey-city.mjs
   file 147 5846 src/app/App.tsx
     import ./components/city/CitySection
     import ./components/Preloader
@@ -11043,7 +11066,7 @@ district project-metropolis
     import ../../lib/cityData
     import ../motion
     import ./scene
-  file 1591 56308 src/app/components/city/scene.ts
+  file 1593 56422 src/app/components/city/scene.ts
     import ../../lib/cityLayout
     import ../../lib/cityData
     import ../../lib/fileLinks
@@ -11054,7 +11077,7 @@ district project-metropolis
   file 72 2777 src/app/components/motion.tsx
     import ../lib/cx
   file 49 1919 src/app/components/Preloader.tsx
-  file 309 9849 src/app/lib/cityData.ts
+  file 311 9885 src/app/lib/cityData.ts
   file 497 16205 src/app/lib/cityLayout.ts
     import ./cityData
   file 3 124 src/app/lib/cx.ts
@@ -11065,30 +11088,6 @@ district project-metropolis
   file 152 3900 src/styles.css
   file 1 454 tsconfig.json
   file 15 522 vite.config.ts
-
-district quick-note-ext
-  description 
-  language JavaScript
-  stars 2
-  forks 1
-  size 27
-  branch main
-  pushed 2026-11-19T19:49:21Z
-  fork false
-  url https://github.com/jason1015-coder/quick-note-ext
-  files 11
-  lines 1141
-  file 16 860 .github/FUNDING.yml
-  file 36 1225 .github/workflows/notify-tamagotchi.yml
-  file 11 458 background.js
-  file 212 5135 content.css
-  file 220 8612 content.js
-  file 21 1081 LICENSE
-  file 31 736 manifest.json
-  file 212 5427 popup.css
-  file 68 2378 popup.html
-  file 194 5944 popup.js
-  file 120 3853 README.md
 
 district scipturalite
   description lite version of scriptura - https://github.com/jason1015-coder/scriptura
@@ -12846,28 +12845,6 @@ district up-for-grabs.net
     import ../../javascripts/tag-builder
   file 35 1060 tests/src/sampleProjects.js
   file 19 465 vitest.config.ts
-
-district weather-ext
-  description chromium browser extension for weather
-  language JavaScript
-  stars 2
-  forks 0
-  size 147
-  branch main
-  pushed 2026-11-19T19:49:20Z
-  fork false
-  url https://github.com/jason1015-coder/weather-ext
-  files 9
-  lines 1001
-  file 15 859 .github/FUNDING.yml
-  file 36 1225 .github/workflows/notify-tamagotchi.yml
-  file 11 423 background.js
-  file 7 1061 LICENSE
-  file 32 893 manifest.json
-  file 248 9388 popup.css
-  file 124 5093 popup.html
-  file 484 18451 popup.js
-  file 44 2388 README.md
 
 district website
   description My personal website — profile, selected work and contact.
