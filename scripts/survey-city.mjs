@@ -137,6 +137,33 @@ async function listRepos() {
     if (batch.length < 100) break
   }
 
+  // When authenticated, also discover public repositories the account can write
+  // to that are not listed under the personal account: repositories in the
+  // account's own organisations (and collaborated repos). Private repositories
+  // are excluded per scope.
+  if (TOKEN) {
+    for (let page = 1; page <= 10; page += 1) {
+      let batch
+      try {
+        batch = await api(
+          `/user/repos?per_page=100&affiliation=owner,collaborator,organization_member&sort=updated&page=${page}`,
+        )
+      } catch (error) {
+        process.stderr.write(`  ! /user/repos failed: ${error.message}\n`)
+        break
+      }
+      if (!Array.isArray(batch) || batch.length === 0) break
+      for (const repo of batch) {
+        if (repo?.private === true) continue
+        if (repo?.archived || repo?.disabled) continue
+        const permissions = repo?.permissions ?? null
+        if (permissions && permissions.push !== true && permissions.admin !== true) continue
+        rows.push(repo)
+      }
+      if (batch.length < 100) break
+    }
+  }
+
   return rows.filter((repo) => !repo.archived && !repo.disabled).map(normalise)
 }
 
@@ -166,6 +193,8 @@ async function listContributedRepos() {
       try {
         const repo = await api(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`)
         if (repo?.archived || repo?.disabled) continue
+        // Only public repositories belong in the city.
+        if (repo?.private === true) continue
         const normalised = normalise(repo)
         normalised.owner = owner
         found.set(fullName, normalised)
