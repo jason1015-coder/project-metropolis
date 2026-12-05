@@ -137,37 +137,6 @@ async function listRepos() {
     if (batch.length < 100) break
   }
 
-  // When authenticated, also discover repositories the account can write to that
-  // are not publicly listed under the account: private repos, repositories where
-  // the account is a collaborator, and organisation repositories it has push
-  // access to. This is what makes the city cover "every repo ever written in"
-  // across all users/organisations, not just the publicly owned ones. Requires a
-  // personal access token with `repo` scope; the default workflow token only sees
-  // the repository it runs in.
-  if (TOKEN) {
-    for (let page = 1; page <= 10; page += 1) {
-      let batch
-      try {
-        batch = await api(
-          `/user/repos?per_page=100&affiliation=owner,collaborator,organization_member&sort=updated&page=${page}`,
-        )
-      } catch (error) {
-        process.stderr.write(`  ! /user/repos failed: ${error.message}\n`)
-        break
-      }
-      if (!Array.isArray(batch) || batch.length === 0) break
-      for (const repo of batch) {
-        // Only keep repositories the account can actually write to (push access),
-        // so read-only organisation repositories the account merely belongs to do
-        // not flood the city. Owned/collaborator repos always carry push access.
-        const permissions = repo?.permissions ?? null
-        if (permissions && permissions.push !== true && permissions.admin !== true) continue
-        rows.push(repo)
-      }
-      if (batch.length < 100) break
-    }
-  }
-
   return rows.filter((repo) => !repo.archived && !repo.disabled).map(normalise)
 }
 
