@@ -134,9 +134,9 @@ export function CitySection() {
 
         <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <p className="max-w-2xl text-pretty text-[16.5px] leading-relaxed text-muted">
-            One continuous city: every repository is a district, its biggest files become its buildings, and the streets run between them.
-            Height is lines of code, every building stands on the same base area, and a scheduled GitHub Action surveys every repository on the
-            account to write {LAYOUT_FILE}. Districts are mapped by glowing floating boundaries, not by plinths. Drag to
+            One continuous city: every repository grows its own district, its biggest files become its buildings, and the streets run between them.
+            Height is lines of code, each district claims whatever ground its files need, and the city's ragged outline is simply whatever the
+            repositories add up to. A scheduled GitHub Action surveys every repository on the account to write {LAYOUT_FILE}. Districts are mapped by glowing floating boundaries, not by plinths. Drag to
             walk the streets (WASD, Shift to hurry), hold ⌘ or Ctrl and scroll to lean in, and hover a building to light up its
             line map: imports in green, importers in pink, the same type in cyan, the same name in amber, and the rest of its
             district in violet, each one a link to the file on GitHub.
@@ -441,6 +441,24 @@ function TravelMinimap({ travel }: { travel: TravelState }) {
         {travel.districts.map((district) => {
           const label = district.owner ? `${district.owner}/${district.name}` : district.name
           const here = label === travel.nearby
+          const fill = district.accent
+          const fillOpacity = here ? 0.5 : 0.18
+          const strokeOpacity = here ? 0.9 : 0.4
+          // The minimap draws the district's real, grown outline rather than a
+          // box around it, so the map matches the city you are walking.
+          if (district.outline.length >= 3) {
+            return (
+              <polygon
+                key={label}
+                points={district.outline.map((point) => `${point.x},${point.z}`).join(' ')}
+                fill={fill}
+                fillOpacity={fillOpacity}
+                stroke={fill}
+                strokeOpacity={strokeOpacity}
+                strokeWidth={0.12}
+              />
+            )
+          }
           return (
             <rect
               key={label}
@@ -448,10 +466,10 @@ function TravelMinimap({ travel }: { travel: TravelState }) {
               y={district.z - district.d / 2}
               width={district.w}
               height={district.d}
-              fill={district.accent}
-              fillOpacity={here ? 0.5 : 0.18}
-              stroke={district.accent}
-              strokeOpacity={here ? 0.9 : 0.4}
+              fill={fill}
+              fillOpacity={fillOpacity}
+              stroke={fill}
+              strokeOpacity={strokeOpacity}
               strokeWidth={0.12}
             />
           )

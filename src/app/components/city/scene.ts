@@ -9,9 +9,9 @@ import {
   CITY_BOUNDS,
   layoutBuildings,
   layoutCity,
-  layoutLanes,
   ROAD_WIDTH,
   type Building,
+  type Edge,
   type Plot,
   type Rect,
   type RoadNetwork,
@@ -131,6 +131,8 @@ export interface TravelDistrict {
   z: number
   w: number
   d: number
+  /** The district's real border, so the minimap shows its shape, not a box. */
+  outline: { x: number; z: number }[]
   accent: string
 }
 
@@ -162,8 +164,6 @@ interface DistrictNode {
   /** Every surveyed file in this district, by path, for resolving imports. */
   byPath: Map<string, CityFile>
   layout: Building[]
-  /** The little roads between this district's buildings. */
-  lanes: Rect[]
   label: THREE.Mesh
   labelTexture: THREE.CanvasTexture
   boundary: THREE.Group
@@ -195,7 +195,7 @@ export class CityScene {
   private bounds: Rect = { ...CITY_BOUNDS }
   private keyLight!: THREE.DirectionalLight
   private groundMesh!: THREE.Mesh
-  private pavingMesh!: THREE.Mesh
+  private pavingMesh: THREE.InstancedMesh | null = null
   private glowMesh!: THREE.Mesh
   private petShadow!: THREE.Mesh
   private maxDistance = ZOOM_MAX
@@ -221,7 +221,6 @@ export class CityScene {
   private linkTarget = 0
   private roadMarks: THREE.InstancedMesh | null = null
   private roadCount = 0
-  private laneMesh: THREE.InstancedMesh | null = null
   private rise = 1
   /**
    * Render distance, in world units: only districts within this radius of the
@@ -352,11 +351,13 @@ export class CityScene {
         z: plot.rect.z,
         w: plot.rect.w,
         d: plot.rect.d,
+        outline: plot.outline,
         accent: accentFor(plot.repo.name),
       })
     }
 
     for (const plot of plots) this.addNode(plot)
+    this.rebuildPaving(plots)
     this.buildRoads(roadNetwork)
 
     for (const district of layout.districts) this.applyDistrict(district)
@@ -366,12 +367,20 @@ export class CityScene {
     this.colliders.length = 0
     for (const node of this.nodes.values()) {
       for (const building of node.layout) {
-        this.colliders.push({ x: building.x, z: building.z, w: building.w, d: building.d })
+        // A building can be several boxes pushed together, so every box is its
+        // own collider and the walker follows the real, stepped facade.
+        for (const part of building.parts) {
+          this.colliders.push({
+            x: building.x + part.dx,
+            z: building.z + part.dz,
+            w: part.w,
+            d: part.d,
+          })
+        }
       }
     }
 
     this.buildLinkIndex()
-    this.rebuildLanes()
     this.rebuildCity()
 
     if (this.travelMode) {
@@ -531,18 +540,6 @@ export class CityScene {
     this.scene.add(ground)
     this.groundMesh = ground
 
-    // One shared pavement under every district: the city is a single surface,
-    // not a tray of separate blocks.
-    const paving = new THREE.Mesh(
-      new THREE.PlaneGeometry(1, 1),
-      new THREE.MeshStandardMaterial({ color: '#2b333c', roughness: 0.94, metalness: 0.03 }),
-    )
-    paving.rotation.x = -Math.PI / 2
-    paving.position.set(CITY_BOUNDS.x, GROUND_Y + 0.006, CITY_BOUNDS.z)
-    paving.receiveShadow = true
-    this.scene.add(paving)
-    this.pavingMesh = paving
-
     const glow = new THREE.Mesh(
       new THREE.PlaneGeometry(1, 1),
       new THREE.MeshBasicMaterial({
@@ -584,9 +581,6 @@ export class CityScene {
 
     const groundSpan = Math.max(240, Math.max(w, d) * 3)
     this.groundMesh.scale.set(groundSpan, groundSpan, 1)
-
-    this.pavingMesh.scale.set(w + ROAD_WIDTH, d + ROAD_WIDTH, 1)
-    this.pavingMesh.position.set(x, GROUND_Y + 0.006, z)
 
     this.glowMesh.scale.set(w * 1.9, d * 2.1, 1)
     this.glowMesh.position.set(x, GROUND_Y + 0.004, z)
@@ -666,7 +660,7 @@ export class CityScene {
     this.roadCount = 0
 
     this.disposeCityMeshes()
-    this.disposeLanes()
+    this.disposePaving()
     this.highlight.visible = false
   }
 
@@ -731,7 +725,7 @@ export class CityScene {
     // own rooftops, so the boundary reads as a hovering outline rather than as a
     // plinth the buildings stand on.
     const boundary = new THREE.Group()
-    boundary.position.set(rect.x, BOUNDARY_Y, rect.z)
+    boundary.position.set(0, BOUNDARY_Y, 0)
     // Unmarked until the cursor lands on one of this district's buildings.
     boundary.visible = false
 
@@ -752,7 +746,9 @@ export class CityScene {
       depthWrite: false,
       toneMapped: false,
     })
-    boundary.add(frameMesh(rect.w, rect.d, 0.34, boundaryMaterial, edgeMaterial))
+    // Follow every exposed lot edge, so a district's floating frame traces its
+    // real, ragged outline instead of a rectangle around it.
+    boundary.add(boundaryFrame(plot.edges, 0.3, boundaryMaterial, edgeMaterial))
 
     this.scene.add(boundary)
 
@@ -779,7 +775,7 @@ export class CityScene {
     label.rotation.x = -Math.PI / 2
     // The name rides with the glowing boundary, floating over the street that
     // fronts the district, so the dense blocks never cover it.
-    label.position.set(0, 0.02, rect.d / 2 + 0.45)
+    label.position.set(rect.x, 0.02, rect.z + rect.d / 2 + 0.5)
     boundary.add(label)
 
     const node: DistrictNode = {
@@ -789,7 +785,6 @@ export class CityScene {
       files: [],
       byPath: new Map(),
       layout: [],
-      lanes: [],
       label,
       labelTexture,
       boundary,
@@ -818,8 +813,7 @@ export class CityScene {
     node.data = data
     node.files = data.files
     node.byPath = new Map(data.files.map((file) => [file.path, file]))
-    node.layout = layoutBuildings(data.files, node.plot.rect)
-    node.lanes = layoutLanes(data.files, node.plot.rect)
+    node.layout = layoutBuildings(data.files, node.plot.cells)
 
     // Float the boundary clear of the tallest tower in this district, so the
     // outline hovers over the city instead of being lost among the rooftops.
@@ -854,8 +848,12 @@ export class CityScene {
     node.built = true
 
     const entries: CityBuilding[] = node.layout.map((building) => ({ node, file: building.file, building }))
-    node.pickList = entries
     for (const entry of entries) this.buildings.set(linkKey(entry.node, entry.file), entry)
+
+    // Each building is one or more boxes, so the instanced pass draws every box
+    // and the pick list repeats the building once per box it owns.
+    const parts = entries.flatMap((entry) => entry.building.parts.map((part) => ({ entry, part })))
+    node.pickList = parts.map(({ entry }) => entry)
 
     const matrix = new THREE.Matrix4()
     const quaternion = new THREE.Quaternion()
@@ -866,14 +864,14 @@ export class CityScene {
     const geometry = new THREE.BoxGeometry(1, 1, 1)
     geometry.translate(0, 0.5, 0)
     const material = new THREE.MeshStandardMaterial({ roughness: 0.58, metalness: 0.1 })
-    const mesh = new THREE.InstancedMesh(geometry, material, entries.length)
+    const mesh = new THREE.InstancedMesh(geometry, material, parts.length)
     mesh.castShadow = true
     mesh.receiveShadow = true
 
-    entries.forEach((entry, index) => {
+    parts.forEach(({ entry, part }, index) => {
       const { building } = entry
-      position.set(building.x, BUILDING_BASE, building.z)
-      scale.set(building.w, building.h, building.d)
+      position.set(building.x + part.dx, BUILDING_BASE, building.z + part.dz)
+      scale.set(part.w, part.h, part.d)
       matrix.compose(position, quaternion, scale)
       mesh.setMatrixAt(index, matrix)
       mesh.setColorAt(index, facadeColour(building, colour))
@@ -1016,43 +1014,46 @@ export class CityScene {
     this.travelPitch = -0.04
   }
 
-  /** One instanced mesh for every little road between every pair of buildings. */
-  private rebuildLanes(): void {
-    this.disposeLanes()
+  /**
+   * Pave only the lots the city actually claimed, so its edge stops where the
+   * districts do instead of ending on a rectangle of concrete.
+   */
+  private rebuildPaving(plots: Plot[]): void {
+    this.disposePaving()
 
-    const lanes: Rect[] = []
-    for (const node of this.nodes.values()) lanes.push(...node.lanes)
-    if (lanes.length === 0) return
+    const cells: Rect[] = []
+    for (const plot of plots) cells.push(...plot.cells)
+    if (cells.length === 0) return
 
     const geometry = new THREE.PlaneGeometry(1, 1)
     geometry.rotateX(-Math.PI / 2)
-    const material = new THREE.MeshStandardMaterial({ color: '#39424d', roughness: 0.95, metalness: 0.02 })
-    const mesh = new THREE.InstancedMesh(geometry, material, lanes.length)
+    const material = new THREE.MeshStandardMaterial({ color: '#2b333c', roughness: 0.94, metalness: 0.03 })
+    const mesh = new THREE.InstancedMesh(geometry, material, cells.length)
     mesh.receiveShadow = true
 
     const matrix = new THREE.Matrix4()
     const quaternion = new THREE.Quaternion()
     const position = new THREE.Vector3()
     const scale = new THREE.Vector3()
-    lanes.forEach((lane, index) => {
-      position.set(lane.x, GROUND_Y + 0.014, lane.z)
-      scale.set(lane.w, 1, lane.d)
+    cells.forEach((cell, index) => {
+      position.set(cell.x, GROUND_Y + 0.006, cell.z)
+      scale.set(cell.w, 1, cell.d)
       matrix.compose(position, quaternion, scale)
       mesh.setMatrixAt(index, matrix)
     })
     mesh.instanceMatrix.needsUpdate = true
     mesh.computeBoundingSphere()
 
-    this.laneMesh = mesh
+    this.pavingMesh = mesh
     this.scene.add(mesh)
   }
 
-  private disposeLanes(): void {
-    if (!this.laneMesh) return
-    this.laneMesh.removeFromParent()
-    this.laneMesh.geometry.dispose()
-    ;(this.laneMesh.material as THREE.Material).dispose()
-    this.laneMesh = null
+  private disposePaving(): void {
+    if (!this.pavingMesh) return
+    this.pavingMesh.removeFromParent()
+    this.pavingMesh.geometry.dispose()
+    ;(this.pavingMesh.material as THREE.Material).dispose()
+    this.pavingMesh = null
   }
 
   private disposeCityMeshes(): void {
@@ -1788,40 +1789,61 @@ export class CityScene {
 }
 
 /**
- * A glowing floating frame: a soft flat ribbon with a raised light bar along it,
- * so the district boundary is legible from above and from the side.
+ * A glowing floating frame that follows every exposed edge of a district: a soft
+ * flat ribbon with a raised light bar along it, so a ragged border reads from
+ * above and from the side without being squared off.
  */
-function frameMesh(
-  w: number,
-  d: number,
+function boundaryFrame(
+  edges: Edge[],
   band: number,
   bandMaterial: THREE.Material,
   barMaterial: THREE.Material,
 ): THREE.Group {
   const group = new THREE.Group()
-  const halfW = Math.max(0.05, w / 2)
-  const halfD = Math.max(0.05, d / 2)
+  const positions: number[] = []
+  const matrices: THREE.Matrix4[] = []
+  const dummy = new THREE.Object3D()
+  const half = band / 2
 
-  const strip = (width: number, depth: number, x: number, z: number) => {
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), bandMaterial)
-    mesh.rotation.x = -Math.PI / 2
-    mesh.position.set(x, 0, z)
-    group.add(mesh)
-  }
-  strip(w, band, 0, -halfD)
-  strip(w, band, 0, halfD)
-  strip(band, d, -halfW, 0)
-  strip(band, d, halfW, 0)
+  for (const edge of edges) {
+    const { a, b } = edge
+    const dx = b.x - a.x
+    const dz = b.z - a.z
+    const length = Math.hypot(dx, dz)
+    if (length < 0.001) continue
 
-  const bar = (width: number, depth: number, x: number, z: number) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, 0.09, depth), barMaterial)
-    mesh.position.set(x, 0, z)
-    group.add(mesh)
+    const nx = (-dz / length) * half
+    const nz = (dx / length) * half
+    positions.push(
+      a.x + nx, 0, a.z + nz,
+      b.x + nx, 0, b.z + nz,
+      b.x - nx, 0, b.z - nz,
+      a.x + nx, 0, a.z + nz,
+      b.x - nx, 0, b.z - nz,
+      a.x - nx, 0, a.z - nz,
+    )
+
+    dummy.position.set((a.x + b.x) / 2, 0, (a.z + b.z) / 2)
+    dummy.rotation.set(0, -Math.atan2(dz, dx), 0)
+    dummy.scale.set(length, 0.09, 0.1)
+    dummy.updateMatrix()
+    matrices.push(dummy.matrix.clone())
   }
-  bar(w, 0.1, 0, -halfD)
-  bar(w, 0.1, 0, halfD)
-  bar(0.1, d, -halfW, 0)
-  bar(0.1, d, halfW, 0)
+
+  if (positions.length > 0) {
+    const geometry = new THREE.BufferGeometry()
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+    const ribbon = new THREE.Mesh(geometry, bandMaterial)
+    group.add(ribbon)
+  }
+
+  if (matrices.length > 0) {
+    const barGeometry = new THREE.BoxGeometry(1, 1, 1)
+    const bars = new THREE.InstancedMesh(barGeometry, barMaterial, matrices.length)
+    matrices.forEach((matrix, index) => bars.setMatrixAt(index, matrix))
+    bars.instanceMatrix.needsUpdate = true
+    group.add(bars)
+  }
 
   return group
 }
