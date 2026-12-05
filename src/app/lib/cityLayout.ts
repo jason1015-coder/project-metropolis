@@ -17,7 +17,7 @@ export interface Plot {
   index: number
 }
 
-export type DetailKind = 'setback' | 'spire' | 'tank'
+export type DetailKind = 'setback' | 'spire' | 'tank' | 'crown'
 
 /** The extra mass on a roof that gives a building its silhouette. */
 export interface BuildingDetail {
@@ -27,6 +27,8 @@ export interface BuildingDetail {
   h: number
   dx: number
   dz: number
+  /** Height above the building's own roof, so tiers can stack. */
+  dy: number
 }
 
 export interface Building {
@@ -41,7 +43,7 @@ export interface Building {
   seed: number
   /** Small lightness shift so neighbouring facades are not identical. */
   shade: number
-  detail: BuildingDetail | null
+  details: BuildingDetail[]
 }
 
 /**
@@ -65,7 +67,13 @@ const CELL_SIZE = 0.62
 /** The share of a block left standing after the street allowance is taken. */
 const BLOCK_SCALE = 0.88
 /** The share of each lot a building covers, leaving the little lanes. */
-const BUILDING_INSET = 0.86
+const BUILDING_INSET = 0.72
+/**
+ * Buildings shrink inside their lot by a random factor in [MIN_BUILD, 1]. The
+ * street grid is sized for the smallest of those, so every gap between two
+ * buildings is paved road no matter how the footprints land.
+ */
+const MIN_BUILD = 0.78
 /** The base every file stands on: identical across the whole map. */
 export const BASE_AREA = CELL_SIZE * BUILDING_INSET * (CELL_SIZE * BUILDING_INSET)
 const CELL_AREA = CELL_SIZE * CELL_SIZE
@@ -363,15 +371,20 @@ export function layoutLanes(files: CityFile[], district: Rect): Rect[] {
   if (!grid) return []
 
   const lanes: Rect[] = []
-  const laneW = grid.cellW * (1 - BUILDING_INSET)
-  const laneD = grid.cellD * (1 - BUILDING_INSET)
+  // The lane reaches all the way to the smallest possible building edge, so a
+  // road runs between every pair of buildings (the overlap with larger
+  // buildings is hidden underneath them).
+  const laneW = grid.cellW * (1 - MIN_BUILD * BUILDING_INSET)
+  const laneD = grid.cellD * (1 - MIN_BUILD * BUILDING_INSET)
   const left = grid.x - district.w / 2
   const top = grid.z - district.d / 2
 
-  for (let col = 1; col < grid.cols; col += 1) {
+  // Include the perimeter, so the outermost buildings have a street on their
+  // outside edge too and neighbouring districts meet across pavement.
+  for (let col = 0; col <= grid.cols; col += 1) {
     lanes.push({ x: left + grid.cellW * col, z: grid.z, w: laneW, d: district.d })
   }
-  for (let row = 1; row < grid.rows; row += 1) {
+  for (let row = 0; row <= grid.rows; row += 1) {
     lanes.push({ x: grid.x, z: top + grid.cellD * row, w: district.w, d: laneD })
   }
   return lanes
@@ -414,59 +427,72 @@ export function layoutBuildings(files: CityFile[], district: Rect): Building[] {
     // the way a downtown does.
     const height = Math.min(heightFor(file.lines) * (0.6 + unit(seed, 1) * 1.35), MAX_HEIGHT * 1.18)
 
+    // Each building draws its own footprint from its lot, so the city reads as
+    // a field of differently shaped towers instead of one repeated cube.
+    const spread = 1 - MIN_BUILD
+    const footprintW = grid.cellW * BUILDING_INSET * (MIN_BUILD + unit(seed, 12) * spread)
+    const footprintD = grid.cellD * BUILDING_INSET * (MIN_BUILD + unit(seed, 13) * spread)
+
     return {
       file,
       x: lot.x,
       z: lot.z,
-      // Every file gets the same base area; only the lot's shape changes, so a
-      // building stretches with its block instead of shrinking in it.
-      w: grid.cellW * BUILDING_INSET,
-      d: grid.cellD * BUILDING_INSET,
+      w: footprintW,
+      d: footprintD,
       h: height,
       color: file.color,
       seed,
-      shade: -0.07 + unit(seed, 5) * 0.14,
-      detail: detailFor(seed, grid.cellW * BUILDING_INSET, grid.cellD * BUILDING_INSET, height),
+      shade: -0.1 + unit(seed, 5) * 0.2,
+      details: detailFor(seed, footprintW, footprintD, height),
     }
   })
 }
 
-/** Roof massing: a stepped setback, a mast, or a plant box on one corner. */
-function detailFor(seed: number, w: number, d: number, h: number): BuildingDetail | null {
+/**
+ * Roof massing: one to three stacked boxes, each hashed from the file path, so
+ * every tower gets its own silhouette. A spire ends the stack; the others step
+ * inward and can sit slightly off-centre like real plant rooms and setbacks.
+ */
+function detailFor(seed: number, w: number, d: number, h: number): BuildingDetail[] {
   const pick = unit(seed, 6)
-  if (pick < 0.42) return null
+  if (pick < 0.16) return []
 
-  if (pick < 0.66) {
-    return {
-      kind: 'setback',
-      w: w * (0.5 + unit(seed, 7) * 0.2),
-      d: d * (0.5 + unit(seed, 7) * 0.2),
-      h: Math.max(0.12, h * (0.1 + unit(seed, 8) * 0.1)),
-      dx: 0,
-      dz: 0,
+  const tiers = pick < 0.5 ? 1 : pick < 0.82 ? 2 : 3
+  const kinds: DetailKind[] = ['setback', 'crown', 'tank', 'spire']
+  const details: BuildingDetail[] = []
+  let top = 0
+  let baseW = w
+  let baseD = d
+
+  for (let index = 0; index < tiers; index += 1) {
+    const kind = kinds[Math.floor(unit(seed, 40 + index) * kinds.length) % kinds.length]
+    const tierW = Math.max(0.05, baseW * (0.4 + unit(seed, 50 + index) * 0.4))
+    const tierD = Math.max(0.05, baseD * (0.4 + unit(seed, 60 + index) * 0.4))
+    const tierH = Math.max(0.1, h * (0.06 + unit(seed, 70 + index) * 0.14))
+    const dx = (baseW - tierW) * (unit(seed, 80 + index) * 2 - 1) * 0.35
+    const dz = (baseD - tierD) * (unit(seed, 90 + index) * 2 - 1) * 0.35
+
+    if (kind === 'spire') {
+      // A thin mast breaks the skyline; nothing stacks on top of a mast.
+      details.push({
+        kind,
+        w: Math.max(0.05, Math.min(tierW, baseW) * 0.28),
+        d: Math.max(0.05, Math.min(tierD, baseD) * 0.28),
+        h: Math.max(0.35, h * (0.26 + unit(seed, 100 + index) * 0.32)),
+        dx: 0,
+        dz: 0,
+        dy: top,
+      })
+      break
     }
+
+    details.push({ kind, w: tierW, d: tierD, h: tierH, dx, dz, dy: top })
+    top += tierH
+    baseW = tierW
+    baseD = tierD
   }
 
-  if (pick < 0.85) {
-    return {
-      kind: 'spire',
-      w: Math.min(0.16, w * 0.3),
-      d: Math.min(0.16, d * 0.3),
-      h: Math.max(0.3, h * (0.22 + unit(seed, 9) * 0.25)),
-      dx: 0,
-      dz: 0,
-    }
-  }
-
-  const size = Math.min(w, d) * 0.44
-  return {
-    kind: 'tank',
-    w: size,
-    d: size,
-    h: Math.max(0.1, h * 0.09),
-    dx: (w / 2 - size / 2 - 0.03) * (unit(seed, 10) > 0.5 ? 1 : -1),
-    dz: (d / 2 - size / 2 - 0.03) * (unit(seed, 11) > 0.5 ? 1 : -1),
-  }
+  return details
 }
 
 /** Stable FNV-1a hash: the same file path always yields the same style. */

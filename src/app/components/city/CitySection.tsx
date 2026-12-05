@@ -3,11 +3,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { CITY_OWNER, LAYOUT_FILE, loadCityLayout, type CityLayout } from '../../lib/cityData'
 import { Lines, Reveal } from '../motion'
-import { CityScene, type CityStats, type HoverEvent } from './scene'
+import { CityScene, type CityStats, type HoverEvent, type TravelState } from './scene'
 
 type Status = 'loading' | 'live' | 'error'
 
-const EMPTY_STATS: CityStats = { districts: 0, buildings: 0, lines: 0, bytes: 0, roads: 0 }
+const EMPTY_STATS: CityStats = { districts: 0, buildings: 0, rendered: 0, lines: 0, bytes: 0, roads: 0 }
 
 export function CitySection() {
   const stageRef = useRef<HTMLDivElement>(null)
@@ -22,11 +22,13 @@ export function CitySection() {
   const [stats, setStats] = useState<CityStats>(EMPTY_STATS)
   const [attempt, setAttempt] = useState(0)
   const [mapMode, setMapMode] = useState(false)
+  const [travelMode, setTravelMode] = useState(false)
+  const [travel, setTravel] = useState<TravelState | null>(null)
 
   useEffect(() => {
     const element = canvasRef.current
     if (!element) return
-    const scene = new CityScene(element, { onHover: setHover, onStats: setStats })
+    const scene = new CityScene(element, { onHover: setHover, onStats: setStats, onTravel: setTravel })
     sceneRef.current = scene
     if (layoutRef.current) scene.setLayout(layoutRef.current)
     return () => {
@@ -156,36 +158,70 @@ export function CitySection() {
         <div className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex max-w-[1400px] flex-wrap items-start justify-between gap-3 px-5 py-4 sm:px-8 sm:py-5">
           <p className="mono flex items-center gap-2 text-[10.5px] uppercase tracking-[0.16em] text-faint">
             <span className={`round size-1.5 rounded-full ${status === 'error' ? 'bg-danger' : 'bg-accent'} ${status === 'loading' ? 'animate-pulse' : ''}`} />
-            continuous city / {status === 'error' ? 'no layout' : status === 'loading' ? 'loading' : 'ready'}
+            continuous city /{' '}
+            {status === 'error'
+              ? 'no layout'
+              : status === 'loading'
+                ? 'loading'
+                : `ready · ${stats.rendered}/${stats.districts} in range`}
           </p>
           <div className="flex items-center gap-3">
             <p className="mono hidden shrink-0 whitespace-nowrap text-[10px] uppercase tracking-[0.14em] text-faint sm:block">
-              {mapMode ? 'drag to pan · ⌘/ctrl + scroll' : 'WASD · drag · ⌘/ctrl + scroll'}
+              {travelMode
+                ? 'WASD to walk · drag to look · dbl-click to reset'
+                : mapMode
+                  ? 'drag to pan · ⌘/ctrl + scroll'
+                  : 'WASD · drag · ⌘/ctrl + scroll'}
             </p>
             <div className="pointer-events-auto flex shrink-0 items-center gap-0.5 rounded-full border border-line-strong/70 bg-bg/70 p-0.5 backdrop-blur">
               {[
-                { label: '3D', next: false },
-                { label: '2D map', next: true },
-              ].map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  aria-pressed={mapMode === item.next}
-                  onClick={() => {
-                    if (mapMode === item.next) return
-                    setMapMode(item.next)
-                    sceneRef.current?.setMapMode(item.next)
-                  }}
-                  className={`mono rounded-full px-2.5 py-1 text-[9.5px] uppercase tracking-[0.14em] transition-colors ${
-                    mapMode === item.next ? 'bg-accent/15 text-accent' : 'text-faint hover:text-fg'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+                { label: '3D', mode: '3d' as const },
+                { label: '2D map', mode: 'map' as const },
+                { label: 'Travel', mode: 'travel' as const },
+              ].map((item) => {
+                const active = travelMode
+                  ? item.mode === 'travel'
+                  : item.mode === 'map'
+                    ? mapMode
+                    : !mapMode
+                return (
+                  <button
+                    key={item.label}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      if (item.mode === 'travel') {
+                        const next = !travelMode
+                        setTravelMode(next)
+                        setMapMode(false)
+                        sceneRef.current?.setMapMode(false)
+                        sceneRef.current?.setTravelMode(next)
+                        if (!next) setTravel(null)
+                        return
+                      }
+                      if (travelMode) {
+                        setTravelMode(false)
+                        setTravel(null)
+                        sceneRef.current?.setTravelMode(false)
+                      }
+                      const next = item.mode === 'map'
+                      if (mapMode === next) return
+                      setMapMode(next)
+                      sceneRef.current?.setMapMode(next)
+                    }}
+                    className={`mono rounded-full px-2.5 py-1 text-[9.5px] uppercase tracking-[0.14em] transition-colors ${
+                      active ? 'bg-accent/15 text-accent' : 'text-faint hover:text-fg'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                )
+              })}
             </div>
           </div>
         </div>
+
+        {travelMode && travel && <TravelMinimap travel={travel} />}
 
         {status === 'loading' && (
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
@@ -234,7 +270,9 @@ export function CitySection() {
                 {hover.payload.kind === 'file' ? (
                   <>
                     <div className="min-w-0">
-                      <p className="mono text-[10px] uppercase tracking-[0.14em] text-faint">{hover.payload.subtitle}</p>
+                      <p className="mono text-[10px] uppercase tracking-[0.14em] text-faint">
+                        {hover.payload.owner ? `${hover.payload.owner}/${hover.payload.subtitle}` : hover.payload.subtitle}
+                      </p>
                       <p className="mono mt-1.5 break-all text-[13px] leading-snug text-fg">{hover.payload.title}</p>
                       <dl className="mt-3 flex flex-wrap items-start gap-x-8 gap-y-3 border-t border-line pt-3">
                         <div>
@@ -304,6 +342,11 @@ export function CitySection() {
                   <div className="min-w-0 lg:col-span-2">
                     <p className="mono text-[10px] uppercase tracking-[0.14em] text-faint">district</p>
                     <p className="font-display mt-1 text-[22px] leading-tight">{hover.payload.title}</p>
+                    {hover.payload.owner && (
+                      <p className="mono mt-1 text-[11px] uppercase tracking-[0.12em] text-accent">
+                        {hover.payload.owner}/{hover.payload.title}
+                      </p>
+                    )}
                     <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-muted">{hover.payload.subtitle}</p>
                     <dl className="mt-3 flex flex-wrap items-start gap-x-8 gap-y-3 border-t border-line pt-3">
                       <div>
@@ -362,6 +405,79 @@ export function CitySection() {
         </p>
       </div>
     </section>
+  )
+}
+
+function TravelMinimap({ travel }: { travel: TravelState }) {
+  const pad = 2
+  const x = travel.bounds.x - travel.bounds.w / 2 - pad
+  const z = travel.bounds.z - travel.bounds.d / 2 - pad
+  const w = travel.bounds.w + pad * 2
+  const d = travel.bounds.d + pad * 2
+  const hx = Math.sin(travel.yaw)
+  const hz = Math.cos(travel.yaw)
+  const reach = Math.max(1.8, Math.min(w, d) * 0.06)
+
+  return (
+    <div className="pointer-events-none absolute bottom-4 left-4 z-10 w-[212px] rounded-[12px] border border-line-strong/70 bg-bg/80 p-2.5 backdrop-blur">
+      <div className="mono flex items-center justify-between text-[9px] uppercase tracking-[0.14em] text-faint">
+        <span>minimap</span>
+        <span className="text-accent">travel</span>
+      </div>
+      <svg
+        viewBox={`${x} ${z} ${w} ${d}`}
+        className="mt-1.5 h-[138px] w-full"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <rect
+          x={x + pad}
+          y={z + pad}
+          width={w - pad * 2}
+          height={d - pad * 2}
+          fill="rgba(255,255,255,0.02)"
+          stroke="rgba(255,255,255,0.16)"
+          strokeWidth={0.2}
+        />
+        {travel.districts.map((district) => {
+          const label = district.owner ? `${district.owner}/${district.name}` : district.name
+          const here = label === travel.nearby
+          return (
+            <rect
+              key={label}
+              x={district.x - district.w / 2}
+              y={district.z - district.d / 2}
+              width={district.w}
+              height={district.d}
+              fill={district.accent}
+              fillOpacity={here ? 0.5 : 0.18}
+              stroke={district.accent}
+              strokeOpacity={here ? 0.9 : 0.4}
+              strokeWidth={0.12}
+            />
+          )
+        })}
+        <line
+          x1={travel.x}
+          y1={travel.z}
+          x2={travel.x + hx * reach}
+          y2={travel.z + hz * reach}
+          stroke="#ffe94a"
+          strokeWidth={0.28}
+          strokeLinecap="round"
+        />
+        <circle
+          cx={travel.x}
+          cy={travel.z}
+          r={Math.max(0.45, reach * 0.28)}
+          fill="#ffe94a"
+          stroke="#1a1d1a"
+          strokeWidth={0.1}
+        />
+      </svg>
+      <p className="mono mt-1 truncate text-[9px] uppercase tracking-[0.12em] text-muted">
+        {travel.nearby || 'between districts'}
+      </p>
+    </div>
   )
 }
 

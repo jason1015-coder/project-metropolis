@@ -122,19 +122,31 @@ export function makeContactShadow(): THREE.CanvasTexture {
   return finish(canvas)
 }
 
-export function makeDistrictLabel(name: string, detail: string): THREE.CanvasTexture {
+/** The aspect every district-label plane uses for the texture drawn below. */
+export const DISTRICT_LABEL_ASPECT = 176 / 1024
+
+export function makeDistrictLabel(name: string, detail: string, owner = ''): THREE.CanvasTexture {
   const { canvas, ctx } = surface(1024, 176)
   ctx.clearRect(0, 0, 1024, 176)
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
 
-  ctx.fillStyle = 'rgba(233,242,237,0.88)'
-  ctx.font = '600 54px ui-monospace, SFMono-Regular, Menlo, monospace'
-  ctx.fillText(name.toUpperCase(), 512, 62, 960)
+  // The short repository name is the headline; the owning account or
+  // organisation sits directly under it, so a same-named repo never leaves
+  // doubt about who it belongs to.
+  ctx.fillStyle = 'rgba(233,242,237,0.9)'
+  ctx.font = '600 48px ui-monospace, SFMono-Regular, Menlo, monospace'
+  ctx.fillText(name.toUpperCase(), 512, 50, 960)
+
+  if (owner) {
+    ctx.fillStyle = 'rgba(126,196,255,0.82)'
+    ctx.font = '500 26px ui-monospace, SFMono-Regular, Menlo, monospace'
+    ctx.fillText(`${owner}/${name}`, 512, 102, 960)
+  }
 
   ctx.fillStyle = 'rgba(178,194,187,0.62)'
-  ctx.font = '400 34px ui-monospace, SFMono-Regular, Menlo, monospace'
-  ctx.fillText(detail, 512, 124, 960)
+  ctx.font = '400 24px ui-monospace, SFMono-Regular, Menlo, monospace'
+  ctx.fillText(detail, 512, 145, 960)
 
   return finish(canvas)
 }

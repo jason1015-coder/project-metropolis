@@ -92,6 +92,8 @@ export interface HoverPayload {
   stars?: number
   language?: string
   color?: string
+  /** Account or organisation that owns the repository. */
+  owner?: string
   url: string
   hint: string
   links?: LinkGroup[]
@@ -105,7 +107,10 @@ export interface HoverEvent {
 
 export interface CityStats {
   districts: number
+  /** Every building the layout plans, whether or not it is currently drawn. */
   buildings: number
+  /** Districts currently built and drawn inside the render distance. */
+  rendered: number
   lines: number
   bytes: number
   roads: number
@@ -114,6 +119,30 @@ export interface CityStats {
 export interface CityCallbacks {
   onHover: (event: HoverEvent | null) => void
   onStats: (stats: CityStats) => void
+  /** First-person travel position, for the minimap. Null once travel ends. */
+  onTravel?: (state: TravelState | null) => void
+}
+
+/** One district on the travel minimap. */
+export interface TravelDistrict {
+  name: string
+  owner: string
+  x: number
+  z: number
+  w: number
+  d: number
+  accent: string
+}
+
+export interface TravelState {
+  x: number
+  z: number
+  /** Heading in radians: 0 faces +z, PI faces -z. */
+  yaw: number
+  bounds: Rect
+  districts: TravelDistrict[]
+  /** owner/name of the district the walker stands in, if any. */
+  nearby: string
 }
 
 interface FileEntry {
@@ -144,6 +173,11 @@ interface DistrictNode {
   boundaryBase: number
   /** 0..1 fade, so a district is only marked while one of its files is hovered. */
   glow: number
+  /** Built lazily, the first time the district comes within render distance. */
+  buildingMesh: THREE.InstancedMesh | null
+  detailMesh: THREE.InstancedMesh | null
+  pickList: CityBuilding[]
+  built: boolean
   pick: THREE.Mesh
   accent: string
   phase: number
@@ -187,11 +221,26 @@ export class CityScene {
   private linkTarget = 0
   private roadMarks: THREE.InstancedMesh | null = null
   private roadCount = 0
-  private buildingMesh: THREE.InstancedMesh | null = null
-  private detailMesh: THREE.InstancedMesh | null = null
   private laneMesh: THREE.InstancedMesh | null = null
-  private pickList: CityBuilding[] = []
   private rise = 1
+  /**
+   * Render distance, in world units: only districts within this radius of the
+   * camera's focus are built and drawn, and districts beyond the unload radius
+   * give their meshes back. A growing city therefore stays as cheap to draw as
+   * a small one.
+   */
+  private renderDistance = 90
+  private unloadDistance = 150
+  private renderedDistricts = 0
+  /** First-person walk state. */
+  private travelMode = false
+  private travelYaw = Math.PI
+  private travelPitch = -0.04
+  private readonly player = new THREE.Vector3(0, 0, 0)
+  private travelEmit = 0
+  private readonly markers: TravelDistrict[] = []
+  /** Every building footprint, for first-person collision. */
+  private readonly colliders: Rect[] = []
   private readonly highlight: THREE.LineSegments
   private readonly pet: Tamagotchi
   private readonly observer: ResizeObserver
@@ -272,8 +321,9 @@ export class CityScene {
   }
 
   /**
-   * Build the whole metropolis at once: one grid of districts on a shared
-   * pavement, one instanced mesh for every building in the city.
+   * Lay the metropolis out: one grid of districts on a shared pavement. The
+   * buildings themselves are then built lazily, district by district, as they
+   * come within render distance.
    */
   setLayout(layout: CityLayout): void {
     this.clearCity()
@@ -288,13 +338,48 @@ export class CityScene {
     this.distance = this.fitDistance()
     this.target.set(0, 1.9, 0)
     this.fog.density = BASE_FOG_DENSITY * Math.min(1, Math.sqrt(13 / Math.max(1, layout.repos.length)))
+
+    // Render distance follows the city: a compact city shows every district,
+    // while a very large one only keeps the districts near the camera built.
+    this.renderDistance = Math.min(120, Math.max(70, this.fitDistance() * 0.5))
+    this.unloadDistance = this.renderDistance * 1.6
+    this.markers.length = 0
+    for (const plot of plots) {
+      this.markers.push({
+        name: plot.repo.name,
+        owner: plot.repo.owner ?? '',
+        x: plot.rect.x,
+        z: plot.rect.z,
+        w: plot.rect.w,
+        d: plot.rect.d,
+        accent: accentFor(plot.repo.name),
+      })
+    }
+
     for (const plot of plots) this.addNode(plot)
     this.buildRoads(roadNetwork)
 
     for (const district of layout.districts) this.applyDistrict(district)
+
+    // Collect every building footprint once, so first-person travel can keep
+    // the walker out of the buildings without walking the district tree.
+    this.colliders.length = 0
+    for (const node of this.nodes.values()) {
+      for (const building of node.layout) {
+        this.colliders.push({ x: building.x, z: building.z, w: building.w, d: building.d })
+      }
+    }
+
     this.buildLinkIndex()
     this.rebuildLanes()
     this.rebuildCity()
+
+    if (this.travelMode) {
+      // The city changed under the walker: put them back at the south entrance.
+      this.placeAtEntrance()
+      this.travelYaw = Math.PI
+      this.emitTravel(true)
+    }
 
     this.renderer.shadowMap.needsUpdate = true
     this.emitStats()
@@ -317,6 +402,10 @@ export class CityScene {
 
   /** Swap the walking camera for a flat plan view, and back. */
   setMapMode(on: boolean): void {
+    if (on && this.travelMode) {
+      this.travelMode = false
+      this.callbacks.onTravel?.(null)
+    }
     if (this.mapMode === on) return
     this.mapMode = on
     this.scene.fog = on ? null : this.fog
@@ -332,6 +421,69 @@ export class CityScene {
     this.mapZoom = 1
     this.resize()
     this.lastInput = performance.now()
+  }
+
+  /** Step the camera down to street level and walk the city in first person. */
+  setTravelMode(on: boolean): void {
+    if (this.travelMode === on) return
+
+    if (on && this.mapMode) {
+      this.mapMode = false
+      this.scene.fog = this.fog
+      this.renderer.shadowMap.enabled = true
+      this.pet.group.visible = true
+      this.resize()
+    }
+
+    this.travelMode = on
+    this.pressed.clear()
+    this.hoverPinned = false
+    this.clearHover()
+    this.lastInput = performance.now()
+
+    if (on) {
+      // Arrive at the south edge of the city, facing the skyline.
+      this.placeAtEntrance()
+      this.travelYaw = Math.PI
+      this.travelPitch = -0.04
+      this.updateVisibility(true)
+    }
+
+    this.renderer.shadowMap.needsUpdate = true
+    this.emitTravel(true)
+  }
+
+  /** Tell the page where the walker is, for the minimap. */
+  private emitTravel(force = false): void {
+    const emit = this.callbacks.onTravel
+    if (!emit) return
+    if (!this.travelMode) {
+      if (force) emit(null)
+      return
+    }
+    const now = performance.now()
+    if (!force && now - this.travelEmit < 90) return
+    this.travelEmit = now
+
+    let nearby = ''
+    for (const marker of this.markers) {
+      if (
+        Math.abs(this.player.x - marker.x) <= marker.w / 2 &&
+        Math.abs(this.player.z - marker.z) <= marker.d / 2
+      ) {
+        nearby = marker.owner ? `${marker.owner}/${marker.name}` : marker.name
+        break
+      }
+    }
+
+    emit({
+      x: this.player.x,
+      z: this.player.z,
+      yaw: this.travelYaw,
+      bounds: { ...this.bounds },
+      districts: this.markers,
+      nearby,
+    })
   }
 
   private get view(): THREE.Camera {
@@ -614,7 +766,11 @@ export class CityScene {
     pick.position.set(rect.x, GROUND_Y + 0.012, rect.z)
     this.scene.add(pick)
 
-    const labelTexture = makeDistrictLabel(repo.name, `${repo.language ?? 'repository'} · ${formatKb(repo.sizeKb)}`)
+    const labelTexture = makeDistrictLabel(
+      repo.name,
+      `${repo.language ?? 'repository'} · ${formatKb(repo.sizeKb)}`,
+      repo.owner ?? '',
+    )
     const labelWidth = Math.min(rect.w * 0.8, 3.2)
     const label = new THREE.Mesh(
       new THREE.PlaneGeometry(labelWidth, labelWidth * (176 / 1024)),
@@ -641,6 +797,10 @@ export class CityScene {
       edgeMaterial,
       boundaryBase: BOUNDARY_Y,
       glow: 0,
+      buildingMesh: null,
+      detailMesh: null,
+      pickList: [],
+      built: false,
       pick,
       accent,
       phase: index * 0.7,
@@ -671,6 +831,7 @@ export class CityScene {
     const labelTexture = makeDistrictLabel(
       node.repo.name,
       `${node.layout.length} buildings · ${data.lines.toLocaleString('en-GB')} lines`,
+      node.repo.owner ?? '',
     )
     node.labelTexture.dispose()
     node.labelTexture = labelTexture
@@ -679,15 +840,22 @@ export class CityScene {
     labelMaterial.needsUpdate = true
   }
 
-  /** One instanced mesh for every building and one for every roof detail. */
+  /** Build the nearest districts now; the rest are built as the camera reaches them. */
   private rebuildCity(): void {
-    this.disposeCityMeshes()
+    for (const node of this.nodes.values()) this.unbuildNode(node)
+    this.buildings.clear()
+    this.rise = this.reducedMotion ? 1 : 0
+    this.updateVisibility(true)
+  }
 
-    const entries: CityBuilding[] = []
-    for (const node of this.nodes.values()) {
-      for (const building of node.layout) entries.push({ node, file: building.file, building })
-    }
-    if (entries.length === 0) return
+  /** Lazily add one district's instanced buildings the first time it is in range. */
+  private buildNode(node: DistrictNode): void {
+    if (node.built || node.layout.length === 0) return
+    node.built = true
+
+    const entries: CityBuilding[] = node.layout.map((building) => ({ node, file: building.file, building }))
+    node.pickList = entries
+    for (const entry of entries) this.buildings.set(linkKey(entry.node, entry.file), entry)
 
     const matrix = new THREE.Matrix4()
     const quaternion = new THREE.Quaternion()
@@ -713,16 +881,15 @@ export class CityScene {
     mesh.instanceMatrix.needsUpdate = true
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true
     mesh.computeBoundingSphere()
-
-    this.buildingMesh = mesh
-    this.pickList = entries
-    this.buildings.clear()
-    for (const entry of entries) this.buildings.set(linkKey(entry.node, entry.file), entry)
+    mesh.scale.y = Math.max(0.001, this.rise)
+    node.buildingMesh = mesh
     this.scene.add(mesh)
 
-    // Roof massing per file: setbacks, masts and plant boxes are one more
-    // instanced pass, so a city full of varied silhouettes stays cheap.
-    const detailed = entries.filter((entry) => entry.building.detail !== null)
+    // Roof massing per file: stacked setbacks, masts and plant boxes are one
+    // more instanced pass, so a city full of varied silhouettes stays cheap.
+    const detailed = entries.flatMap((entry) =>
+      entry.building.details.map((detail) => ({ entry, detail })),
+    )
     if (detailed.length > 0) {
       const detailGeometry = new THREE.BoxGeometry(1, 1, 1)
       detailGeometry.translate(0, 0.5, 0)
@@ -730,11 +897,13 @@ export class CityScene {
       const detailMesh = new THREE.InstancedMesh(detailGeometry, detailMaterial, detailed.length)
       detailMesh.castShadow = true
 
-      detailed.forEach((entry, index) => {
+      detailed.forEach(({ entry, detail }, index) => {
         const { building } = entry
-        const detail = building.detail
-        if (!detail) return
-        position.set(building.x + detail.dx, BUILDING_BASE + building.h, building.z + detail.dz)
+        position.set(
+          building.x + detail.dx,
+          BUILDING_BASE + building.h + detail.dy,
+          building.z + detail.dz,
+        )
         scale.set(detail.w, detail.h, detail.d)
         matrix.compose(position, quaternion, scale)
         detailMesh.setMatrixAt(index, matrix)
@@ -743,15 +912,108 @@ export class CityScene {
       detailMesh.instanceMatrix.needsUpdate = true
       if (detailMesh.instanceColor) detailMesh.instanceColor.needsUpdate = true
       detailMesh.computeBoundingSphere()
-
-      this.detailMesh = detailMesh
+      detailMesh.scale.y = Math.max(0.001, this.rise)
+      node.detailMesh = detailMesh
       this.scene.add(detailMesh)
     }
+  }
 
-    this.rise = this.reducedMotion ? 1 : 0
-    const start = Math.max(0.001, this.rise)
-    this.buildingMesh.scale.y = start
-    if (this.detailMesh) this.detailMesh.scale.y = start
+  /** Drop one district's meshes again when it falls out of range. */
+  private unbuildNode(node: DistrictNode): void {
+    for (const mesh of [node.buildingMesh, node.detailMesh]) {
+      if (!mesh) continue
+      mesh.removeFromParent()
+      mesh.geometry.dispose()
+      ;(mesh.material as THREE.Material).dispose()
+    }
+    node.buildingMesh = null
+    node.detailMesh = null
+    node.pickList = []
+    node.built = false
+    for (const building of node.layout) this.buildings.delete(linkKey(node, building.file))
+  }
+
+  /**
+   * Render distance: only districts near the camera's focus are built and drawn.
+   * A district is built when it comes in range and released once it is far
+   * enough behind, so the city can keep growing without the frame cost or the
+   * memory following it.
+   */
+  private updateVisibility(force = false): void {
+    const focusX = this.travelMode ? this.player.x : this.target.x
+    const focusZ = this.travelMode ? this.player.z : this.target.z
+    let rendered = 0
+    let changed = force
+
+    for (const node of this.nodes.values()) {
+      const rect = node.plot.rect
+      const radius = Math.hypot(rect.w, rect.d) / 2
+      const distance = Math.hypot(rect.x - focusX, rect.z - focusZ)
+      const near = distance <= this.renderDistance + radius
+
+      if (near) {
+        if (!node.built && node.layout.length > 0) {
+          this.buildNode(node)
+          changed = true
+        }
+        if (node.buildingMesh) node.buildingMesh.visible = true
+        if (node.detailMesh) node.detailMesh.visible = true
+        node.pick.visible = true
+        if (node.built) rendered += 1
+      } else {
+        if (node.buildingMesh) node.buildingMesh.visible = false
+        if (node.detailMesh) node.detailMesh.visible = false
+        node.pick.visible = false
+        if (node.built && distance > this.unloadDistance + radius) {
+          this.unbuildNode(node)
+          changed = true
+        }
+      }
+    }
+
+    const dirty = rendered !== this.renderedDistricts
+    this.renderedDistricts = rendered
+    if (changed || dirty) this.emitStats()
+  }
+
+  /** True if the walker would end up inside a building footprint. */
+  private collides(x: number, z: number): boolean {
+    // Small enough to walk the streets between blocks, large enough that the
+    // camera never ends up inside a facade.
+    const radius = 0.05
+    for (const rect of this.colliders) {
+      if (
+        Math.abs(x - rect.x) < rect.w / 2 + radius &&
+        Math.abs(z - rect.z) < rect.d / 2 + radius
+      ) {
+        return true
+      }
+    }
+    return false
+  }
+
+  /** Move the walker, sliding along a wall instead of passing through it. */
+  private movePlayer(dx: number, dz: number): void {
+    const x = this.player.x + dx
+    const z = this.player.z + dz
+    if (!this.collides(x, z)) {
+      this.player.x = x
+      this.player.z = z
+      return
+    }
+    // Try each axis alone, so walking into a facade slides along it.
+    if (!this.collides(x, this.player.z)) this.player.x = x
+    else if (!this.collides(this.player.x, z)) this.player.z = z
+  }
+
+  /** Stand the walker outside the south edge, clear of every building. */
+  private placeAtEntrance(): void {
+    this.player.set(this.bounds.x, 0, this.bounds.z + this.bounds.d / 2 + 1.6)
+    let z = this.player.z
+    for (let step = 0; step < 48 && this.collides(this.player.x, z); step += 1) z += 0.35
+    this.player.z = z
+    this.travelYaw = Math.PI
+    this.travelPitch = -0.04
   }
 
   /** One instanced mesh for every little road between every pair of buildings. */
@@ -794,15 +1056,8 @@ export class CityScene {
   }
 
   private disposeCityMeshes(): void {
-    for (const mesh of [this.buildingMesh, this.detailMesh]) {
-      if (!mesh) continue
-      mesh.removeFromParent()
-      mesh.geometry.dispose()
-      ;(mesh.material as THREE.Material).dispose()
-    }
-    this.buildingMesh = null
-    this.detailMesh = null
-    this.pickList = []
+    for (const node of this.nodes.values()) this.unbuildNode(node)
+    this.buildings.clear()
   }
 
   /**
@@ -834,6 +1089,7 @@ export class CityScene {
   }
 
   private removeNode(node: DistrictNode): void {
+    this.unbuildNode(node)
     for (const object of [node.label, node.boundary, node.pick]) {
       object.removeFromParent()
       object.traverse((child) => {
@@ -910,6 +1166,31 @@ export class CityScene {
     const strafe = Number(this.pressed.has('d')) - Number(this.pressed.has('a'))
     if (forward === 0 && strafe === 0) return
 
+    if (this.travelMode) {
+      // First person: walk along the view direction at street pace, staying
+      // inside the city and out of every building.
+      const pace = (this.pressed.has('shift') ? 9 : 4.4) * delta
+      const sin = Math.sin(this.travelYaw)
+      const cos = Math.cos(this.travelYaw)
+      const dx = (sin * forward + cos * strafe) * pace
+      const dz = (cos * forward - sin * strafe) * pace
+      const x = THREE.MathUtils.clamp(
+        this.player.x + dx,
+        this.bounds.x - this.bounds.w / 2 - 3,
+        this.bounds.x + this.bounds.w / 2 + 3,
+      )
+      const z = THREE.MathUtils.clamp(
+        this.player.z + dz,
+        this.bounds.z - this.bounds.d / 2 - 3,
+        this.bounds.z + this.bounds.d / 2 + 3,
+      )
+      this.movePlayer(x - this.player.x, z - this.player.z)
+      this.lastInput = performance.now()
+      this.emitTravel()
+      this.updateVisibility()
+      return
+    }
+
     if (this.mapMode) {
       const pace = this.mapHalfW * 0.9 * (this.pressed.has('shift') ? 2 : 1) * delta
       this.mapTarget.x = THREE.MathUtils.clamp(this.mapTarget.x + strafe * pace, -this.bounds.w / 2 - 4, this.bounds.w / 2 + 4)
@@ -957,6 +1238,12 @@ export class CityScene {
       const dy = event.clientY - this.lastPointer.y
       this.lastPointer = { x: event.clientX, y: event.clientY }
       this.dragDistance += Math.abs(dx) + Math.abs(dy)
+      if (this.travelMode) {
+        this.travelYaw -= dx * 0.005
+        this.travelPitch = THREE.MathUtils.clamp(this.travelPitch - dy * 0.004, -0.9, 1.1)
+        this.emitTravel()
+        return
+      }
       if (this.mapMode) {
         const scale = (this.mapHalfW * 2) / Math.max(1, rect.width)
         this.mapTarget.x = THREE.MathUtils.clamp(this.mapTarget.x - dx * scale, -this.bounds.w / 2 - 4, this.bounds.w / 2 + 4)
@@ -1024,6 +1311,13 @@ export class CityScene {
   }
 
   private resetCamera = () => {
+    if (this.travelMode) {
+      this.placeAtEntrance()
+      this.travelYaw = Math.PI
+      this.travelPitch = -0.04
+      this.emitTravel(true)
+      return
+    }
     if (this.mapMode) {
       this.mapTarget.set(0, 0)
       this.mapZoom = 1
@@ -1052,20 +1346,25 @@ export class CityScene {
     if (!this.pointerInside) return
     this.raycaster.setFromCamera(this.pointer, this.view)
 
-    if (this.buildingMesh) {
-      const hits = this.raycaster.intersectObject(this.buildingMesh, false)
-      const index = hits[0]?.instanceId
-      if (index !== undefined) {
-        const entry = this.pickList[index]
-        if (entry) {
-          this.setHover(entry.node, entry.file, entry.building, `${entry.node.repo.url}:${entry.file.path}`)
-          return
-        }
-      }
+    // Every built district has its own instanced mesh; take the nearest hit.
+    let closest: { distance: number; entry: CityBuilding } | null = null
+    for (const node of this.nodes.values()) {
+      if (!node.buildingMesh) continue
+      const hits = this.raycaster.intersectObject(node.buildingMesh, false)
+      const hit = hits[0]
+      if (!hit || hit.instanceId === undefined) continue
+      const entry = node.pickList[hit.instanceId]
+      if (!entry) continue
+      if (!closest || hit.distance < closest.distance) closest = { distance: hit.distance, entry }
+    }
+    if (closest) {
+      const { entry } = closest
+      this.setHover(entry.node, entry.file, entry.building, `${entry.node.repo.url}:${entry.file.path}`)
+      return
     }
 
     const picks: THREE.Mesh[] = []
-    for (const node of this.nodes.values()) picks.push(node.pick)
+    for (const node of this.nodes.values()) if (node.pick.visible) picks.push(node.pick)
     const hits = this.raycaster.intersectObjects(picks, false)
     if (hits.length > 0) {
       const node = hits[0].object.userData.node as DistrictNode | undefined
@@ -1084,7 +1383,7 @@ export class CityScene {
     this.hoveredFile = file
 
     if (building) {
-      const rise = this.buildingMesh?.scale.y ?? 1
+      const rise = node.buildingMesh?.scale.y ?? 1
       this.highlight.visible = true
       this.highlight.position.set(building.x, BUILDING_BASE + (building.h * rise) / 2, building.z)
       this.highlight.scale.set(building.w * 1.16, building.h * rise + 0.02, building.d * 1.16)
@@ -1111,6 +1410,7 @@ export class CityScene {
       kind: 'file',
       title: file.path,
       subtitle: node.repo.name,
+      owner: node.repo.owner,
       lines: file.lines,
       bytes: file.bytes,
       language: file.language,
@@ -1199,7 +1499,7 @@ export class CityScene {
     }
 
     this.disposeLinks()
-    const rise = this.buildingMesh?.scale.y ?? 1
+    const rise = node.buildingMesh?.scale.y ?? 1
     const from = new THREE.Vector3(
       source.building.x,
       BUILDING_BASE + source.building.h * rise + 0.04,
@@ -1324,6 +1624,7 @@ export class CityScene {
       kind: 'repo',
       title: node.repo.name,
       subtitle: node.repo.description || 'A repository with no description yet.',
+      owner: node.repo.owner,
       lines: data?.lines ?? 0,
       bytes: data?.bytes ?? 0,
       files: data?.totalFiles ?? 0,
@@ -1338,13 +1639,16 @@ export class CityScene {
   private emitStats(): void {
     let lines = 0
     let bytes = 0
+    let buildings = 0
     for (const node of this.nodes.values()) {
       lines += node.data?.lines ?? 0
       bytes += node.data?.bytes ?? 0
+      buildings += node.layout.length
     }
     this.callbacks.onStats({
       districts: this.nodes.size,
-      buildings: this.pickList.length,
+      buildings,
+      rendered: this.renderedDistricts,
       lines,
       bytes,
       roads: this.roadCount,
@@ -1373,6 +1677,26 @@ export class CityScene {
   }
 
   private updateCamera(): void {
+    // A street-level camera needs a much closer near plane than the orbit view,
+    // or a wall you stand next to is clipped away.
+    const near = this.travelMode ? 0.12 : 0.5
+    if (this.camera.near !== near) {
+      this.camera.near = near
+      this.camera.updateProjectionMatrix()
+    }
+    if (this.travelMode) {
+      // Street level: the eye sits just above the pavement and looks along the
+      // heading, so the city is experienced from inside the blocks.
+      const eye = GROUND_Y + 1.15
+      const level = Math.cos(this.travelPitch)
+      this.camera.position.set(this.player.x, eye, this.player.z)
+      this.camera.lookAt(
+        this.player.x + Math.sin(this.travelYaw) * level,
+        eye + Math.sin(this.travelPitch),
+        this.player.z + Math.cos(this.travelYaw) * level,
+      )
+      return
+    }
     if (this.mapMode) {
       this.mapCamera.position.set(this.mapTarget.x, 140, this.mapTarget.y + 0.001)
       this.mapCamera.lookAt(this.mapTarget.x, 0, this.mapTarget.y)
@@ -1397,17 +1721,28 @@ export class CityScene {
     const elapsed = this.clock.elapsedTime
     const now = performance.now()
 
-    if (!this.mapMode && !this.dragging && !this.hovered && !this.reducedMotion && now - this.lastInput > 3500) {
+    if (!this.mapMode && !this.travelMode && !this.dragging && !this.hovered && !this.reducedMotion && now - this.lastInput > 3500) {
       this.yaw += delta * 0.032
     }
     this.moveCamera(delta)
     this.updateCamera()
 
+    // Keep the minimap current, and load or release districts as the walker or
+    // the orbiting camera moves.
+    if (this.travelMode) {
+      this.emitTravel()
+      if (this.frame % 4 === 0) this.updateVisibility()
+    } else if (this.frame % 8 === 0) {
+      this.updateVisibility()
+    }
+
     if (this.rise < 1) {
       this.rise = Math.min(1, this.rise + delta * 1.5)
       const eased = 1 - Math.pow(1 - this.rise, 3)
-      if (this.buildingMesh) this.buildingMesh.scale.y = Math.max(0.001, eased)
-      if (this.detailMesh) this.detailMesh.scale.y = Math.max(0.001, eased)
+      for (const node of this.nodes.values()) {
+        if (node.buildingMesh) node.buildingMesh.scale.y = Math.max(0.001, eased)
+        if (node.detailMesh) node.detailMesh.scale.y = Math.max(0.001, eased)
+      }
       this.renderer.shadowMap.needsUpdate = true
     }
 

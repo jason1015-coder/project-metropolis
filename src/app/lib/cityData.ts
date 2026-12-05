@@ -9,6 +9,8 @@ export const LAYOUT_FILE = 'city-layout.txt'
 
 export interface RepoSummary {
   name: string
+  /** GitHub account or organisation that owns the repository. */
+  owner?: string
   description: string
   language: string | null
   stars: number
@@ -139,6 +141,18 @@ export function repositoryUrl(repo: RepoSummary): string {
   return webRepoUrl(repo.url)
 }
 
+/** The account or organisation in a repository's web URL, e.g. `Nano-Collective`. */
+export function repoOwner(url: string): string {
+  const match = webRepoUrl(url).match(/^https?:\/\/(?:www\.)?github\.com\/([^/?#]+)\//i)
+  return match ? match[1] : ''
+}
+
+/** `owner/name`, the full identity that disambiguates same-named repositories. */
+export function repoFullName(repo: RepoSummary): string {
+  const owner = repo.owner || repoOwner(repo.url)
+  return owner ? `${owner}/${repo.name}` : repo.name
+}
+
 function layoutUrl(): string {
   const env = (import.meta as unknown as { env?: { BASE_URL?: string } }).env
   const base = env?.BASE_URL ?? '/'
@@ -192,6 +206,7 @@ export function parseCityLayout(text: string): CityLayout {
     if (!pending) return
     const files = pending.files
     const repo = pending.repo
+    repo.owner = repo.owner || repoOwner(repo.url)
     repo.fileCount = files.length
     repos.push(repo)
     districts.push({
