@@ -22,8 +22,4 @@ concurrency:
 
 jobs:
   deploy:
-    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/deploy.yml@v1.0.0
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
+    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/deploy.yml@v1.0.1

@@ -25,7 +25,4 @@ concurrency:
 
 jobs:
   survey:
-    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/city-layout.yml@v1.0.0
-    permissions:
-      contents: write
-      actions: write
+    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/city-layout.yml@v1.0.1
