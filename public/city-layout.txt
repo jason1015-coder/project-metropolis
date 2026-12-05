@@ -10,9 +10,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-05T11:41:07Z
+updated 2026-12-05T14:02:42Z
 districts 15
-buildings 4172
+buildings 4157
 
 district docs
   description Documentation for Nano Collective projects.
@@ -382,7 +382,7 @@ district docs
   forks 5
   size 4100
   branch main
-  pushed 2026-12-04T05:08:33Z
+  pushed 2026-12-05T13:14:38Z
   fork false
   url https://github.com/Nano-Collective/docs
   files 179
@@ -740,19 +740,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 64
+  size 73
   branch main
-  pushed 2026-11-29T16:18:00Z
+  pushed 2026-12-05T12:09:03Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 461
+  lines 670
   file 15 859 .github/FUNDING.yml
-  file 50 1982 .github/tamagotchi-notifier.yml
-  file 50 1468 .github/workflows/tamagotchi.yml
-  file 81 3477 README.md
-  file 210 10695 scripts/tamagotchi.mjs
-  file 55 4604 tamagotchi.svg
+  file 52 1544 .github/workflows/tamagotchi.yml
+  file 91 3957 README.md
+  file 443 19923 scripts/tamagotchi.mjs
+  file 12 195 tamagotchi-state.json
+  file 57 4904 tamagotchi.svg
 
 district nanocoder
   description An open coding agent for your terminal, built by a community collective rather than a company. Bring your own model, keep your code on your machine, and owe nothing to anyone.
@@ -5429,11 +5429,11 @@ district nanocoder
   forks 479
   size 46822
   branch main
-  pushed 2026-12-05T05:23:58Z
+  pushed 2026-12-05T14:02:21Z
   fork false
   url https://github.com/Nano-Collective/nanocoder
   files 899
-  lines 401095
+  lines 402191
   file 316 7586 .devcontainer/README.md
   file 203 6926 .github/workflows/pr-checks.yml
   file 261 9603 .github/workflows/release.yml
@@ -5466,7 +5466,7 @@ district nanocoder
   file 191 7735 docs/configuration/providers/openrouter.md
   file 212 23819 docs/features/acp.md
   file 81 4515 docs/features/checkpointing.md
-  file 310 27410 docs/features/commands.md
+  file 311 27556 docs/features/commands.md
   file 218 10255 docs/features/context-compression.md
   file 308 10432 docs/features/custom-commands.md
   file 219 12781 docs/features/custom-tools.md
@@ -5479,14 +5479,14 @@ district nanocoder
   file 91 8502 docs/features/review.md
   file 124 9298 docs/features/semantic-memory.md
   file 141 9717 docs/features/session-management.md
-  file 471 19553 docs/features/skills.md
+  file 474 19757 docs/features/skills.md
   file 231 12446 docs/features/subagents.md
   file 103 8035 docs/features/tool-output-conventions.md
   file 188 11031 docs/features/tune.md
   file 111 6486 docs/features/verify.md
   file 101 6032 docs/features/voice-mode.md
   file 261 24462 docs/features/vscode-extension.md
-  file 283 20018 docs/getting-started/index.md
+  file 308 22018 docs/getting-started/index.md
   file 118 4367 docs/getting-started/uninstalling.md
   file 154 5536 flake.nix
   file 196 5520 package.json
@@ -5940,15 +5940,17 @@ district nanocoder
     import @/hooks/useUIState
     import @/hooks/useUserMessageQueue
     import @/hooks/useVSCodeServer
-  file 350 11222 source/app/components/app-container.spec.tsx
+  file 374 11863 source/app/components/app-container.spec.tsx
     import ../../test-utils/render-with-theme
     import ./app-container
-  file 176 5491 source/app/components/app-container.tsx
+    import ../../tools/tool-access
+  file 192 6112 source/app/components/app-container.tsx
     import @/components/welcome-message
     import @/config/index
     import @/hooks/useTerminalWidth
     import @/hooks/useTheme
     import @/tools/git/utils
+    import @/tools/tool-access
     import @/types/core
     import @/utils/fs/path
   file 374 12999 source/app/components/chat-history.spec.tsx
@@ -6251,7 +6253,7 @@ district nanocoder
     import ./spec
   file 265 7357 source/cli-completions/render.ts
     import ./spec
-  file 294 7385 source/cli-completions/spec.ts
+  file 308 7719 source/cli-completions/spec.ts
   file 443 11746 source/cli-harness.spec.ts
     import @/app/types
     import @/app/helpers
@@ -6262,7 +6264,7 @@ district nanocoder
   file 801 23748 source/cli.spec.ts
     import ./commands/review-cli.js
     import ./run-prompt-args.js
-  file 1406 53916 source/cli.tsx
+  file 1434 55230 source/cli.tsx
     import @/tools/runtime/schema-validate.js
     import ./run-prompt-args.js
     import @/config/project-dotenv
@@ -6283,6 +6285,7 @@ district nanocoder
     import @/utils/parse-context-limit
     import @/models/index
     import @/app/types
+    import @/tools/tool-access
     import ./add-directory-args.js
     import ./services/working-directories.js
     import ./plain/structured-output.js
@@ -7107,13 +7110,14 @@ district nanocoder
     import @/types/config
     import @/types/core
     import @/vscode/vscode-server
-  file 890 21293 source/components/status.spec.tsx
+  file 912 21909 source/components/status.spec.tsx
     import ../config/themes
     import ../test-utils/render-with-theme.js
+    import ../tools/tool-access
     import ./status
     import @/services/working-directories
     import @/services/session-cwd
-  file 401 11959 source/components/status.tsx
+  file 417 12528 source/components/status.tsx
     import @/components/ui/titled-box
     import @/config/index
     import @/config/themes
@@ -7121,6 +7125,7 @@ district nanocoder
     import @/hooks/useTerminalWidth
     import @/services/working-directories
     import @/tools/git/utils
+    import @/tools/tool-access
     import @/types/core
     import @/types/ui
     import @/types/utils
@@ -7782,9 +7787,9 @@ district nanocoder
   file 302 7995 source/daemon/ipc.ts
     import @/events/types
     import @/utils/error-formatter
-  file 315 9838 source/daemon/lockfile.spec.ts
+  file 340 10347 source/daemon/lockfile.spec.ts
     import ./lockfile
-  file 229 7982 source/daemon/lockfile.ts
+  file 235 8179 source/daemon/lockfile.ts
     import @/utils/fs/ensure-nanocoder-gitignore
   file 139 4144 source/events/backpressure.spec.ts
     import ./backpressure
@@ -7797,13 +7802,14 @@ district nanocoder
     import @/utils/error-formatter
     import @/utils/fs/glob-match
     import ./types
-  file 581 17286 source/events/sources/file-watcher.spec.ts
+  file 740 22439 source/events/sources/file-watcher.spec.ts
     import @/events/event-router
     import @/events/types
     import ./file-watcher
-  file 264 8490 source/events/sources/file-watcher.ts
+  file 287 9137 source/events/sources/file-watcher.ts
     import @/events/event-router
     import @/types/skills
+    import @/utils/fs/gitignore-loader
   file 580 18098 source/events/sources/github-checkrun.spec.ts
     import @/constants
     import @/events/event-router
@@ -8097,7 +8103,7 @@ district nanocoder
     import @/types/index
     import ./useAppInitialization
     import @/config/preferences
-  file 762 25462 source/hooks/useAppInitialization.tsx
+  file 792 26566 source/hooks/useAppInitialization.tsx
     import @/client-factory
     import @/commands
     import @/commands/lazy-registry
@@ -8122,6 +8128,7 @@ district nanocoder
     import @/subagents/subagent-executor
     import @/subagents/subagent-loader
     import @/tools/agent-tool
+    import @/tools/tool-access
     import @/tools/tool-manager
     import @/types/commands
     import @/types/core
@@ -8530,9 +8537,11 @@ district nanocoder
   file 177 4890 source/mcp/server-catalog.ts
     import @/types/index
     import @/utils/type-helpers
-  file 249 7581 source/mcp/tool-catalog.spec.ts
+  file 296 8848 source/mcp/tool-catalog.spec.ts
+    import @/tools/tool-access
     import ./tool-catalog
-  file 223 6756 source/mcp/tool-catalog.ts
+  file 237 7317 source/mcp/tool-catalog.ts
+    import @/tools/tool-access
     import @/types/mcp
   file 685 19003 source/mcp/transport-factory.spec.ts
     import ../types/mcp
@@ -8662,7 +8671,7 @@ district nanocoder
     import @/types/index
     import @/events/event-router
     import @/skills/bootstrap
-  file 2137 64540 source/plain/shell.spec.ts
+  file 2253 67665 source/plain/shell.spec.ts
     import @/config/index
     import @/config/trust/project-trust
     import @/services/lifecycle-hooks
@@ -8670,6 +8679,7 @@ district nanocoder
     import @/services/session-cwd
     import @/types/config
     import @/constants
+    import @/tools/tool-access
     import @/tools/tool-manager
     import @/types/core
     import @/components/message-queue
@@ -8677,7 +8687,7 @@ district nanocoder
     import ./conversation.js
     import @/session/session-manager
     import ./shell.js
-  file 676 19927 source/plain/shell.ts
+  file 719 21088 source/plain/shell.ts
     import @/artifacts/artifact-manager
     import @/config/index
     import @/config/preferences
@@ -8702,6 +8712,7 @@ district nanocoder
     import @/session/session-manager
     import @/session/title-generator
     import @/tools/runtime/schema-validate
+    import @/tools/tool-access
     import @/types/config
     import @/types/core
     import @/utils/error-formatter
@@ -8840,8 +8851,6 @@ district nanocoder
   file 666 18604 source/review/review-snapshot.ts
     import ./review-activity
     import ./review-tools
-  file 128 4098 source/review/review-test-helpers.ts
-    import ./review-tools
   file 230 7364 source/review/review-verify.ts
     import @/types/core
     import ./review-activity
@@ -8889,7 +8898,7 @@ district nanocoder
     import ./review-verify
   file 148 5389 source/run-prompt-args.spec.ts
     import ./run-prompt-args.js
-  file 201 6628 source/run-prompt-args.ts
+  file 203 6671 source/run-prompt-args.ts
   file 260 8719 source/run-stdin.cli-integration.spec.ts
   file 160 6092 source/schedule/cron.spec.ts
     import ./cron
@@ -9038,10 +9047,6 @@ district nanocoder
   file 175 5731 source/services/session-cwd.spec.ts
     import ./session-context.js
     import ./session-cwd.js
-  file 102 4095 source/services/session-cwd.ts
-    import @/services/session-context
-    import @/services/working-directories
-    import @/utils/fs/path-validation
   file 260 6524 source/services/subagent-events.spec.ts
     import ./subagent-events.js
   file 206 6059 source/services/subagent-events.ts
@@ -9349,7 +9354,7 @@ district nanocoder
     import @/tools/runtime/read-tracker
     import @/tools/runtime/tool-approval-queue.js
     import @/services/subagent-events.js
-  file 1265 40764 source/subagents/subagent-executor.ts
+  file 1274 41129 source/subagents/subagent-executor.ts
     import @/agent-loop/turn-engine
     import @/client-factory
     import @/config/index
@@ -9371,6 +9376,7 @@ district nanocoder
     import @/tools/runtime/tool-args-parser
     import @/tools/runtime/tool-validation
     import @/tools/runtime/truncate-tool-result
+    import @/tools/tool-access
     import @/tools/tool-manager
     import @/types/core
     import @/utils/error-formatter
@@ -9853,10 +9859,11 @@ district nanocoder
     import @/utils/error-formatter
     import @/utils/fs/path-validation
     import @/vscode/index
-  file 164 5104 source/tools/mcp/load-tool-schema.tsx
+  file 172 5479 source/tools/mcp/load-tool-schema.tsx
     import @/components/tool-message
     import @/config/index
     import @/hooks/useTheme
+    import @/tools/tool-access
     import @/tools/tool-manager
     import @/types/core
     import @/utils/type-helpers
@@ -9893,7 +9900,7 @@ district nanocoder
     import ../types/core
     import ./runtime/read-tracker.js
     import ./read-file
-  file 636 19407 source/tools/read-file.tsx
+  file 636 19391 source/tools/read-file.tsx
     import @/components/tool-message
     import @/constants
     import @/hooks/useTheme
@@ -9972,7 +9979,10 @@ district nanocoder
     import @/types/core
     import ./storage
     import ./types
-  file 2952 99568 source/tools/tool-manager.spec.ts
+  file 272 8689 source/tools/tool-access.spec.ts
+    import @/tools/tool-access
+  file 268 8142 source/tools/tool-access.ts
+  file 3065 103807 source/tools/tool-manager.spec.ts
     import @/types/index
     import @/mcp/mcp-client
     import @/components/message-queue
@@ -9980,6 +9990,7 @@ district nanocoder
     import @/types/core
     import @/utils/shutdown
     import ./approval-policy
+    import ./tool-access
     import ./tool-manager
     import ./tool-profiles
     import ../conversation/prompt-builder.js
@@ -9987,7 +9998,7 @@ district nanocoder
     import ../ai-sdk-client/tools/tool-prompt-formatter.js
     import @/ai-sdk-client/chat/prefix-tracker
     import ./mcp/load-tool-schema
-  file 1099 39594 source/tools/tool-manager.ts
+  file 1141 41087 source/tools/tool-manager.ts
     import @/config/index
     import @/config/nanocoder-tools-config
     import @/custom-tools/build-tool
@@ -9996,6 +10007,7 @@ district nanocoder
     import @/mcp/tool-catalog
     import @/tools/index
     import @/tools/mcp/load-tool-schema
+    import @/tools/tool-access
     import @/tools/tool-profiles
     import @/tools/tool-registry
     import @/types/config
@@ -11041,53 +11053,25 @@ district project-metropolis
   language TypeScript
   stars 1
   forks 0
-  size 323
+  size 293
   branch main
-  pushed 2026-12-05T11:41:07Z
+  pushed 2026-12-05T14:02:42Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
-  files 26
-  lines 17522
+  files 12
+  lines 13138
   file 15 859 .github/FUNDING.yml
-  file 62 1936 .github/workflows/city-layout.yml
-  file 63 1285 .github/workflows/deploy.yml
-  file 36 1225 .github/workflows/notify-tamagotchi.yml
+  file 28 854 .github/workflows/city-layout.yml
+  file 26 645 .github/workflows/deploy.yml
   file 7 60 .gitignore
-  file 19 759 index.html
-  file 1 647 package.json
-  file 12944 485692 public/city-layout.txt
+  file 19 726 index.html
+  file 25 641 package.json
+  file 12921 486068 public/city-layout.txt
   file 12 484 public/favicon.svg
-  file 57 3082 README.md
-  file 454 16614 scripts/survey-city.mjs
-  file 147 5846 src/app/App.tsx
-    import ./components/city/CitySection
-    import ./components/Preloader
-  file 384 19163 src/app/components/city/CitySection.tsx
-    import ../../lib/cityData
-    import ../motion
-    import ./scene
-  file 1593 56422 src/app/components/city/scene.ts
-    import ../../lib/cityLayout
-    import ../../lib/cityData
-    import ../../lib/fileLinks
-    import ./tamagotchi
-    import ./textures
-  file 271 9209 src/app/components/city/tamagotchi.ts
-  file 165 5338 src/app/components/city/textures.ts
-  file 72 2777 src/app/components/motion.tsx
-    import ../lib/cx
-  file 49 1919 src/app/components/Preloader.tsx
-  file 311 9885 src/app/lib/cityData.ts
-  file 497 16205 src/app/lib/cityLayout.ts
-    import ./cityData
-  file 3 124 src/app/lib/cx.ts
-  file 181 5625 src/app/lib/fileLinks.ts
-  file 11 236 src/main.tsx
-    import ./app/App
-    import ./styles.css
-  file 152 3900 src/styles.css
-  file 1 454 tsconfig.json
-  file 15 522 vite.config.ts
+  file 57 2858 README.md
+  file 3 100 src/main.tsx
+  file 22 609 tsconfig.json
+  file 3 105 vite.config.ts
 
 district scipturalite
   description lite version of scriptura - https://github.com/jason1015-coder/scriptura
@@ -12853,14 +12837,13 @@ district website
   forks 0
   size 1785
   branch main
-  pushed 2026-11-23T19:14:52Z
+  pushed 2026-12-05T12:11:28Z
   fork false
   url https://github.com/jason1015-coder/website
-  files 33
-  lines 3766
+  files 32
+  lines 3730
   file 15 859 .github/FUNDING.yml
   file 63 1381 .github/workflows/deploy.yml
-  file 36 1225 .github/workflows/notify-tamagotchi.yml
   file 8 85 .gitignore
   file 7 212 deploy.json
   file 19 734 index.html
