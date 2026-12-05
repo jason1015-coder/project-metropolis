@@ -2,6 +2,9 @@ name: Deploy to GitHub Pages
 
 # Thin caller: the build and deploy logic lives in metropolis-sdk as a
 # reusable workflow. Pin the SDK tag you depend on (see package.json).
+# No top-level concurrency here — GitHub rejects a caller that declares
+# one when calling a reusable workflow; the called workflow declares its
+# own concurrency group.
 
 on:
   push:
@@ -16,10 +19,8 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   deploy:
-    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/deploy.yml@v1.0.1
+    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/deploy.yml@v1.0.2
+
