@@ -1,11 +1,3 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { mountMetropolis } from 'metropolis-sdk'
 
-import { App } from './app/App'
-import './styles.css'
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+mountMetropolis(document.getElementById('root')!)
