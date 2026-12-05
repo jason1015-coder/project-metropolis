@@ -70,36 +70,6 @@ export function CitySection() {
   const fileCount = useMemo(() => districts.reduce((sum, district) => sum + district.files.length, 0), [districts])
   const surveyed = districts.length
 
-  useEffect(() => {
-    const scene = sceneRef.current
-    if (!scene) return
-    const progress = layout ? 1 : 0
-    if (hover) {
-      const { payload } = hover
-      scene.setPet({
-        mood: 'live',
-        headline: payload.title,
-        detail:
-          payload.kind === 'file'
-            ? `${payload.lines.toLocaleString('en-GB')} lines · ${payload.language ?? 'file'}`
-            : `${payload.shown ?? 0}/${payload.files ?? 0} files · ★ ${payload.stars ?? 0}`,
-        progress,
-      })
-      return
-    }
-    scene.setPet({
-      mood: status === 'error' ? 'error' : status === 'loading' ? 'loading' : 'live',
-      headline: status === 'error' ? 'offline' : status === 'loading' ? 'surveying' : `${stats.buildings} buildings`,
-      detail:
-        status === 'error'
-          ? `${LAYOUT_FILE} missing`
-          : status === 'loading'
-            ? `reading ${LAYOUT_FILE}…`
-            : `${stats.lines.toLocaleString('en-GB')} lines · ${surveyed} districts`,
-      progress,
-    })
-  }, [hover, status, stats, surveyed, layout])
-
   const legend = useMemo(() => {
     const counts = new Map<string, { count: number; color: string }>()
     for (const district of districts) {
@@ -148,7 +118,7 @@ export function CitySection() {
         <div
           ref={canvasRef}
           role="img"
-          aria-label="One continuous 3D city where each GitHub repository is a district marked by a glowing floating boundary, each file is a building, and streets run between the blocks, with a tamagotchi standing at the edge."
+          aria-label="One continuous 3D city where each GitHub repository is a district marked by a glowing floating boundary, each file is a building, and streets run between the blocks."
           className="relative h-[clamp(520px,84vh,880px)] w-full touch-none"
         />
 

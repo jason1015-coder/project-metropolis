@@ -24,8 +24,7 @@ import {
   type RepoSummary,
 } from '../../lib/cityData'
 import { basename, dirnameOf, extensionOf, resolveImport } from '../../lib/fileLinks'
-import { createTamagotchi, type PetMood, type Tamagotchi } from './tamagotchi'
-import { makeContactShadow, makeDistrictLabel, makeGlowTexture } from './textures'
+import { makeDistrictLabel, makeGlowTexture } from './textures'
 
 const GROUND_Y = 0
 /** Building bases sit on the pavement, not on a per-district plinth. */
@@ -197,7 +196,6 @@ export class CityScene {
   private groundMesh!: THREE.Mesh
   private pavingMesh: THREE.InstancedMesh | null = null
   private glowMesh!: THREE.Mesh
-  private petShadow!: THREE.Mesh
   private maxDistance = ZOOM_MAX
   private readonly mapTarget = new THREE.Vector2(0, 0)
   private mapMode = false
@@ -241,7 +239,6 @@ export class CityScene {
   /** Every building footprint, for first-person collision. */
   private readonly colliders: Rect[] = []
   private readonly highlight: THREE.LineSegments
-  private readonly pet: Tamagotchi
   private readonly observer: ResizeObserver
   private readonly reducedMotion: boolean
   private raf = 0
@@ -301,9 +298,6 @@ export class CityScene {
     this.highlight.visible = false
     this.scene.add(this.highlight)
 
-    this.pet = createTamagotchi()
-    this.pet.group.scale.setScalar(1.6)
-    this.scene.add(this.pet.group)
     this.fitCityExtent()
 
     // The line map floats over the city, so a hovered building's relationships
@@ -394,10 +388,6 @@ export class CityScene {
     this.emitStats()
   }
 
-  setPet(state: { mood: PetMood; headline: string; detail: string; progress: number }): void {
-    this.pet.setState(state)
-  }
-
   /** Keep a hovered building alive while the pointer is on the hover card. */
   pinHover(pinned: boolean): void {
     this.hoverPinned = pinned
@@ -421,8 +411,6 @@ export class CityScene {
     // Long shadows thrown from the side read as smears on a plan view.
     this.renderer.shadowMap.enabled = !on
     this.renderer.shadowMap.needsUpdate = true
-    // The pet is a little standing character; on a plan it is just a blob.
-    this.pet.group.visible = !on
     this.pressed.clear()
     this.hoverPinned = false
     this.clearHover()
@@ -440,7 +428,6 @@ export class CityScene {
       this.mapMode = false
       this.scene.fog = this.fog
       this.renderer.shadowMap.enabled = true
-      this.pet.group.visible = true
       this.resize()
     }
 
@@ -505,7 +492,6 @@ export class CityScene {
     window.clearTimeout(this.hoverTimer)
     this.detach()
     this.observer.disconnect()
-    this.pet.dispose()
     this.disposeLinks()
     this.scene.traverse((object) => {
       if (object instanceof THREE.Mesh || object instanceof THREE.LineSegments) {
@@ -555,26 +541,12 @@ export class CityScene {
     glow.position.set(0, GROUND_Y + 0.004, 0)
     this.scene.add(glow)
     this.glowMesh = glow
-
-    const petShadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(4.2, 3.2),
-      new THREE.MeshBasicMaterial({
-        map: makeContactShadow(),
-        transparent: true,
-        depthWrite: false,
-        opacity: 0.85,
-      }),
-    )
-    petShadow.rotation.x = -Math.PI / 2
-    petShadow.position.set(0, GROUND_Y + 0.008, 0)
-    this.scene.add(petShadow)
-    this.petShadow = petShadow
   }
 
   /**
    * Size everything that is not a building to the current footprint: the
-   * pavement, the shadow reach, the fog and the pet at the city's edge. Called
-   * on construction and again whenever a bigger city arrives.
+   * pavement, the shadow reach and the fog. Called on construction and again
+   * whenever a bigger city arrives.
    */
   private fitCityExtent(): void {
     const { x, z, w, d } = this.bounds
@@ -584,10 +556,6 @@ export class CityScene {
 
     this.glowMesh.scale.set(w * 1.9, d * 2.1, 1)
     this.glowMesh.position.set(x, GROUND_Y + 0.004, z)
-
-    // The pet waits just off the south edge, near the front-left corner.
-    this.pet.group.position.set(x - w / 2 + 9, GROUND_Y, z + d / 2 + 2.4)
-    this.petShadow.position.set(this.pet.group.position.x, GROUND_Y + 0.008, this.pet.group.position.z)
 
     // The key light's shadow camera has to cover the whole city, or the outer
     // districts lose their shadows as it grows.
@@ -1785,8 +1753,6 @@ export class CityScene {
       }
       if (this.linkFade < 0.01 && this.linkTarget === 0) this.disposeLinks()
     }
-
-    this.pet.update(elapsed, this.view)
 
     this.frame += 1
     if (this.frame % 3 === 0) this.pick()

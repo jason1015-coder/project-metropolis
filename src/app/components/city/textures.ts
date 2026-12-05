@@ -111,17 +111,6 @@ export function makeGlowTexture(): THREE.CanvasTexture {
   return finish(canvas)
 }
 
-export function makeContactShadow(): THREE.CanvasTexture {
-  const { canvas, ctx } = surface(128, 128)
-  const gradient = ctx.createRadialGradient(64, 64, 2, 64, 64, 62)
-  gradient.addColorStop(0, 'rgba(0,0,0,0.55)')
-  gradient.addColorStop(0.6, 'rgba(0,0,0,0.18)')
-  gradient.addColorStop(1, 'rgba(0,0,0,0)')
-  ctx.fillStyle = gradient
-  ctx.fillRect(0, 0, 128, 128)
-  return finish(canvas)
-}
-
 /** The aspect every district-label plane uses for the texture drawn below. */
 export const DISTRICT_LABEL_ASPECT = 176 / 1024
 
