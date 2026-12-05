@@ -228,8 +228,8 @@ export class CityScene {
    * give their meshes back. A growing city therefore stays as cheap to draw as
    * a small one.
    */
-  private renderDistance = 90
-  private unloadDistance = 150
+  private renderDistance = 70
+  private unloadDistance = 112
   private renderedDistricts = 0
   /** First-person walk state. */
   private travelMode = false
@@ -340,7 +340,7 @@ export class CityScene {
 
     // Render distance follows the city: a compact city shows every district,
     // while a very large one only keeps the districts near the camera built.
-    this.renderDistance = Math.min(120, Math.max(70, this.fitDistance() * 0.5))
+    this.renderDistance = Math.min(90, Math.max(45, this.fitDistance() * 0.38))
     this.unloadDistance = this.renderDistance * 1.6
     this.markers.length = 0
     for (const plot of plots) {
@@ -978,7 +978,7 @@ export class CityScene {
   private collides(x: number, z: number): boolean {
     // Small enough to walk the streets between blocks, large enough that the
     // camera never ends up inside a facade.
-    const radius = 0.05
+    const radius = 0.035
     for (const rect of this.colliders) {
       if (
         Math.abs(x - rect.x) < rect.w / 2 + radius &&
@@ -1170,7 +1170,9 @@ export class CityScene {
     if (this.travelMode) {
       // First person: walk along the view direction at street pace, staying
       // inside the city and out of every building.
-      const pace = (this.pressed.has('shift') ? 9 : 4.4) * delta
+      // A person on foot, not a tour bus: the slower pace makes the blocks and
+      // towers feel their real size overhead.
+      const pace = (this.pressed.has('shift') ? 6.2 : 3) * delta
       const sin = Math.sin(this.travelYaw)
       const cos = Math.cos(this.travelYaw)
       const dx = (sin * forward + cos * strafe) * pace
@@ -1679,16 +1681,21 @@ export class CityScene {
 
   private updateCamera(): void {
     // A street-level camera needs a much closer near plane than the orbit view,
-    // or a wall you stand next to is clipped away.
-    const near = this.travelMode ? 0.12 : 0.5
-    if (this.camera.near !== near) {
+    // or a wall you stand next to is clipped away. A narrower lens on foot
+    // compresses the perspective, so the towers loom over a walker who is only
+    // a fraction of their height.
+    const near = this.travelMode ? 0.06 : 0.5
+    const fov = this.travelMode ? 34 : 40
+    if (this.camera.near !== near || this.camera.fov !== fov) {
       this.camera.near = near
+      this.camera.fov = fov
       this.camera.updateProjectionMatrix()
     }
     if (this.travelMode) {
-      // Street level: the eye sits just above the pavement and looks along the
-      // heading, so the city is experienced from inside the blocks.
-      const eye = GROUND_Y + 1.15
+      // Street level: a small eye just above the pavement looks along the
+      // heading, so the city is experienced from inside the blocks and the
+      // buildings read many times taller than the person walking them.
+      const eye = GROUND_Y + 0.55
       const level = Math.cos(this.travelPitch)
       this.camera.position.set(this.player.x, eye, this.player.z)
       this.camera.lookAt(
