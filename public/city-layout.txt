@@ -10,9 +10,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-05T14:02:42Z
-districts 15
-buildings 4157
+updated 2026-12-05T20:09:34Z
+districts 17
+buildings 4226
 
 district docs
   description Documentation for Nano Collective projects.
@@ -380,7 +380,7 @@ district docs
   language TypeScript
   stars 5
   forks 5
-  size 4100
+  size 4103
   branch main
   pushed 2026-12-05T13:14:38Z
   fork false
@@ -753,6 +753,136 @@ district jason1015-coder
   file 443 19923 scripts/tamagotchi.mjs
   file 12 195 tamagotchi-state.json
   file 57 4904 tamagotchi.svg
+
+district metropolis-sdk
+  description 
+  language null
+  stars 0
+  forks 0
+  size 79
+  branch main
+  pushed 2026-12-05T17:03:05Z
+  fork true
+  url https://github.com/jason1015-coder/metropolis-sdk
+  files 33
+  lines 5503
+  file 87 2974 .github/workflows/city-layout.yml
+  file 72 1758 .github/workflows/deploy.yml
+  file 6 50 .gitignore
+  file 72 1918 package.json
+  file 86 3998 README.md
+  file 490 17685 scripts/survey-city.mjs
+  file 179 6945 src/App.tsx
+    import ./components/city/CitySection
+    import ./components/Preloader
+    import ./config
+    import ./lib/cityData
+  file 489 23174 src/components/city/CitySection.tsx
+    import ../../lib/cityData
+    import ../../config
+    import ../motion
+    import ./scene
+  file 1923 67635 src/components/city/scene.ts
+    import ../../lib/cityLayout
+    import ../../lib/cityData
+    import ../../lib/fileLinks
+    import ./textures
+  file 166 5454 src/components/city/textures.ts
+  file 72 2777 src/components/motion.tsx
+    import ../lib/cx
+  file 49 1919 src/components/Preloader.tsx
+  file 31 1284 src/config.ts
+  file 37 806 src/index.tsx
+    import ./App
+    import ./config
+    import ./lib/cityData
+    import ./styles.css
+  file 334 10959 src/lib/cityData.ts
+    import ../config
+  file 741 24497 src/lib/cityLayout.ts
+    import ./cityData
+  file 3 124 src/lib/cx.ts
+  file 181 5625 src/lib/fileLinks.ts
+  file 152 3900 src/styles.css
+  file 8 352 src/vite-config.d.ts
+  file 28 854 templates/project-metropolis/.github/workflows/city-layout.yml
+  file 26 645 templates/project-metropolis/.github/workflows/deploy.yml
+  file 7 60 templates/project-metropolis/.gitignore
+  file 19 726 templates/project-metropolis/index.html
+  file 25 641 templates/project-metropolis/package.json
+  file 12 484 templates/project-metropolis/public/favicon.svg
+  file 57 2858 templates/project-metropolis/README.md
+  file 3 100 templates/project-metropolis/src/main.tsx
+  file 22 609 templates/project-metropolis/tsconfig.json
+  file 3 105 templates/project-metropolis/vite.config.ts
+  file 69 2169 tools/scaffold.mjs
+  file 22 556 tsconfig.json
+  file 32 1243 vite-config.mjs
+
+district metropolis-sdk
+  description 
+  language TypeScript
+  stars 0
+  forks 1
+  size 80
+  branch main
+  pushed 2026-12-05T17:07:15Z
+  fork false
+  url https://github.com/jason1015-coder-web-tools/metropolis-sdk
+  files 33
+  lines 5508
+  file 87 2974 .github/workflows/city-layout.yml
+  file 72 1758 .github/workflows/deploy.yml
+  file 6 50 .gitignore
+  file 72 1918 package.json
+  file 86 3998 README.md
+  file 490 17685 scripts/survey-city.mjs
+  file 179 6945 src/App.tsx
+    import ./components/city/CitySection
+    import ./components/Preloader
+    import ./config
+    import ./lib/cityData
+  file 489 23174 src/components/city/CitySection.tsx
+    import ../../lib/cityData
+    import ../../config
+    import ../motion
+    import ./scene
+  file 1923 67635 src/components/city/scene.ts
+    import ../../lib/cityLayout
+    import ../../lib/cityData
+    import ../../lib/fileLinks
+    import ./textures
+  file 166 5454 src/components/city/textures.ts
+  file 72 2777 src/components/motion.tsx
+    import ../lib/cx
+  file 49 1919 src/components/Preloader.tsx
+  file 31 1284 src/config.ts
+  file 37 806 src/index.tsx
+    import ./App
+    import ./config
+    import ./lib/cityData
+    import ./styles.css
+  file 334 10959 src/lib/cityData.ts
+    import ../config
+  file 741 24497 src/lib/cityLayout.ts
+    import ./cityData
+  file 3 124 src/lib/cx.ts
+  file 181 5625 src/lib/fileLinks.ts
+  file 157 4106 src/styles.css
+  file 8 352 src/vite-config.d.ts
+  file 28 854 templates/project-metropolis/.github/workflows/city-layout.yml
+  file 26 645 templates/project-metropolis/.github/workflows/deploy.yml
+  file 7 60 templates/project-metropolis/.gitignore
+  file 19 726 templates/project-metropolis/index.html
+  file 25 641 templates/project-metropolis/package.json
+  file 12 484 templates/project-metropolis/public/favicon.svg
+  file 57 2858 templates/project-metropolis/README.md
+  file 3 100 templates/project-metropolis/src/main.tsx
+  file 22 609 templates/project-metropolis/tsconfig.json
+  file 3 105 templates/project-metropolis/vite.config.ts
+  file 69 2169 tools/scaffold.mjs
+  file 22 556 tsconfig.json
+  file 32 1243 vite-config.mjs
 
 district nanocoder
   description An open coding agent for your terminal, built by a community collective rather than a company. Bring your own model, keep your code on your machine, and owe nothing to anyone.
@@ -5427,13 +5557,13 @@ district nanocoder
   language TypeScript
   stars 2594
   forks 479
-  size 46822
+  size 47154
   branch main
-  pushed 2026-12-05T14:02:21Z
+  pushed 2026-12-05T20:09:34Z
   fork false
   url https://github.com/Nano-Collective/nanocoder
   files 899
-  lines 402191
+  lines 402514
   file 316 7586 .devcontainer/README.md
   file 203 6926 .github/workflows/pr-checks.yml
   file 261 9603 .github/workflows/release.yml
@@ -5456,7 +5586,7 @@ district nanocoder
     import ./measure
   file 1905 310531 CHANGELOG.md
   file 184 19434 CLAUDE.md
-  file 483 23529 CONTRIBUTING.md
+  file 485 23802 CONTRIBUTING.md
   file 299 29281 docs/battlemap.md
   file 814 52898 docs/configuration/index.md
   file 147 5245 docs/configuration/logging.md
@@ -9108,7 +9238,7 @@ district nanocoder
     import ./session-manager
     import ./title-client
     import ./title-generator
-  file 219 6617 source/session/resolve-session.spec.ts
+  file 254 7548 source/session/resolve-session.spec.ts
     import ./resolve-session.js
     import ./session-manager.js
   file 117 4288 source/session/resolve-session.ts
@@ -9143,12 +9273,12 @@ district nanocoder
     import @/utils/turn-context
   file 224 8027 source/session/session-manager-index.spec.ts
     import ./session-manager.js
-  file 1782 50856 source/session/session-manager.spec.ts
+  file 1891 53308 source/session/session-manager.spec.ts
     import @/artifacts/artifact-manager
     import @/config/index
     import @/utils/fs/atomic-write
     import ./session-manager.js
-  file 755 24071 source/session/session-manager.ts
+  file 758 24184 source/session/session-manager.ts
     import @/artifacts/artifact-manager
     import @/config/index
     import @/constants
@@ -9158,6 +9288,7 @@ district nanocoder
     import @/types/core
     import @/utils/fs/atomic-write
     import @/utils/fs/exclusive-file-lock
+    import @/utils/fs/path-validation
   file 118 4395 source/session/title-client.spec.ts
     import @/config/index
     import @/types/core
@@ -9766,11 +9897,11 @@ district nanocoder
     import @/types/core
     import @/utils/error-formatter
     import ./utils
-  file 419 11855 source/tools/git/git-log.spec.tsx
+  file 515 14494 source/tools/git/git-log.spec.tsx
     import ../../hooks/useTheme
     import ../../config/themes
     import ./git-log
-  file 239 6572 source/tools/git/git-log.tsx
+  file 252 7005 source/tools/git/git-log.tsx
     import @/hooks/useTerminalWidth
     import @/hooks/useTheme
     import @/types/core
@@ -9798,10 +9929,10 @@ district nanocoder
   file 129 4189 source/tools/git/log-utils.spec.ts
     import ./log-utils
   file 155 4503 source/tools/git/log-utils.ts
-  file 813 26190 source/tools/git/utils.spec.ts
+  file 876 27592 source/tools/git/utils.spec.ts
     import @/services/session-context
     import ./utils
-  file 1040 30025 source/tools/git/utils.ts
+  file 1042 30106 source/tools/git/utils.ts
     import @/constants
     import @/services/session-cwd
     import @/utils/logging
@@ -10723,15 +10854,15 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21228
+  size 21272
   branch master
-  pushed 2026-12-05T09:38:20Z
+  pushed 2026-12-05T18:51:11Z
   fork false
   url https://github.com/jason1015-coder/press
-  files 227
-  lines 18151
-  file 148 5330 .github/workflows/build-compiler-rho.yml
-  file 145 5255 .github/workflows/build-example.yml
+  files 229
+  lines 19293
+  file 148 5334 .github/workflows/build-compiler-rho.yml
+  file 145 5250 .github/workflows/build-example.yml
   file 127 3823 .github/workflows/build.yml
   file 86 3108 .github/workflows/test.yml
   file 31 418 .gitignore
@@ -10759,27 +10890,27 @@ district press
   file 2 31 ecosystems/custom.toml
   file 3 43 ecosystems/f.toml
   file 4 68 ecosystems/fsharp.toml
-  file 5 83 ecosystems/go.toml
+  file 5 176 ecosystems/go.toml
   file 10 385 ecosystems/java.toml
-  file 12 424 ecosystems/javascript.toml
+  file 12 413 ecosystems/javascript.toml
   file 10 396 ecosystems/kotlin.toml
-  file 12 381 ecosystems/lua.toml
+  file 12 377 ecosystems/lua.toml
   file 4 70 ecosystems/php.toml
-  file 5 180 ecosystems/python-binary.toml
-  file 5 173 ecosystems/python-wheel.toml
-  file 16 607 ecosystems/python.toml
-  file 12 412 ecosystems/ruby.toml
-  file 5 98 ecosystems/rust.toml
+  file 5 173 ecosystems/python-binary.toml
+  file 5 166 ecosystems/python-wheel.toml
+  file 16 600 ecosystems/python.toml
+  file 12 407 ecosystems/ruby.toml
+  file 5 205 ecosystems/rust.toml
   file 10 387 ecosystems/scala.toml
   file 4 68 ecosystems/swift.toml
-  file 5 149 ecosystems/typescript.toml
+  file 5 138 ecosystems/typescript.toml
   file 8 278 ecosystems/wasm.toml
   file 8 258 ecosystems/worker.toml
-  file 7 69 example/.gitignore
+  file 5 47 example/.gitignore
   file 40 1851 example/pressSRC/main.pressl
-  file 6 57 example/pressui/.gitignore
+  file 4 35 example/pressui/.gitignore
   file 23 1471 example/pressui/pressSRC/main.pressl
-  file 81 3233 example/README.md
+  file 81 3271 example/README.md
   file 21 1072 LICENSE
   file 270 8476 llvm.sh
   file 17 461 pressui/Cargo.toml
@@ -10788,14 +10919,14 @@ district press
     import crate::Rgba
   file 1179 36944 pressui/src/lib.rs
     import self::glass
-  file 425 18029 README.md
+  file 439 19845 README.md
   file 11 147 rho.list
   file 104 3074 runtime/press_shim.h
   file 369 13525 shims/jvm/press_shim_java.cpp
-  file 244 7779 shims/lua/press_shim_lua.cpp
-  file 275 9770 shims/node/press_shim_node.cpp
-  file 533 14837 shims/python/press_shim_python.cpp
-  file 262 8629 shims/ruby/press_shim_ruby.cpp
+  file 278 8924 shims/lua/press_shim_lua.cpp
+  file 299 10478 shims/node/press_shim_node.cpp
+  file 557 15553 shims/python/press_shim_python.cpp
+  file 288 9350 shims/ruby/press_shim_ruby.cpp
   file 303 10851 shims/wasm/press_shim_wasm.cpp
   file 525 16796 shims/worker/press_shim_worker.cpp
   file 251 8486 src/abi.rs
@@ -10804,16 +10935,18 @@ district press
   file 3246 137180 src/codegen.rs
     import crate::expr
     import crate::value
-  file 356 13440 src/ecosystem.rs
+  file 358 13645 src/ecosystem.rs
+  file 468 16753 src/environment.rs
   file 523 20387 src/eval.rs
     import crate::expr
     import crate::parser::Environment
     import crate::value
   file 263 7821 src/expr.rs
-  file 17 497 src/lib.rs
+  file 18 518 src/lib.rs
     import self::abi
     import self::codegen
     import self::ecosystem
+    import self::environment
     import self::eval
     import self::expr
     import self::parser
@@ -10830,8 +10963,8 @@ district press
   file 150 5687 src/rho_scan.rs
     import crate::ecosystem::RhoEntry
     import crate::expr::Expr
-  file 770 24229 src/rho_ui.rs
-  file 1011 36205 src/rho.rs
+  file 990 31903 src/rho_ui.rs
+  file 1241 45069 src/rho.rs
     import self::rho_ui
   file 152 4464 src/value.rs
   file 1 1268 target_test/.rustc_info.json
@@ -10972,27 +11105,28 @@ district press
   file 8 1031 target_test/debug/deps/unicode_ident-81bfb0f85f6a8742.d
   file 9 1317 target_test/debug/deps/zmij-017fa04e9bfbd0ce.d
   file 482 15415 tests/codegen_test.rs
+  file 66 1983 tests/environment_cli_test.rs
   file 255 9160 tests/import_all_languages_test.rs
   file 783 23462 tests/parser_eval_test.rs
   file 115 3925 tests/pressui_test.rs
   file 228 5702 tests/repl_test.rs
-  file 240 8774 tests/resolve_test.rs
+  file 263 9469 tests/resolve_test.rs
   file 71 1691 tests/rho_test.rs
-  file 519 17369 tests/shim_test.rs
+  file 533 17978 tests/shim_test.rs
 
 district press-test
   description Pong per supported press language, built with latest compiler+rho binaries
   language Shell
   stars 0
   forks 0
-  size 29
+  size 31
   branch main
-  pushed 2026-12-05T10:43:46Z
+  pushed 2026-12-05T19:11:23Z
   fork false
   url https://github.com/jason1015-coder/press-test
   files 55
-  lines 2064
-  file 209 8785 .github/workflows/test.yml
+  lines 2105
+  file 220 9410 .github/workflows/test.yml
   file 31 544 .gitignore
   file 16 137 pong/c/.gitignore
   file 26 1411 pong/c/pressSRC/main.pressl
@@ -11042,7 +11176,7 @@ district press-test
   file 33 2379 pressui-demo/pressSRC/main.pressl
   file 145 6389 README.md
   file 52 1441 scripts/build-all.sh
-  file 197 8757 scripts/fetch-press-binaries.sh
+  file 227 9989 scripts/fetch-press-binaries.sh
   file 44 1307 scripts/run-all.sh
   file 64 2928 scripts/vendor-press-sources.sh
   file 24 503 tests/graphics_libs.json
@@ -11050,26 +11184,28 @@ district press-test
 
 district project-metropolis
   description my project/work displayed as a city
-  language TypeScript
+  language HTML
   stars 1
   forks 0
-  size 293
+  size 304
   branch main
-  pushed 2026-12-05T14:02:42Z
+  pushed 2026-12-05T16:45:22Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
-  files 12
-  lines 13138
+  files 13
+  lines 13130
   file 15 859 .github/FUNDING.yml
   file 28 854 .github/workflows/city-layout.yml
   file 26 645 .github/workflows/deploy.yml
   file 7 60 .gitignore
   file 19 726 index.html
   file 25 641 package.json
-  file 12921 486068 public/city-layout.txt
+  file 12904 485361 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 2858 README.md
-  file 3 100 src/main.tsx
+  file 5 123 src/main.tsx
+    import ./styles.css
+  file 7 386 src/styles.css
   file 22 609 tsconfig.json
   file 3 105 vite.config.ts
 
