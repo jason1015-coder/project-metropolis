@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-06T08:10:17Z
-districts 31
-buildings 7373
+updated 2026-12-06T09:01:14Z
+districts 30
+buildings 7121
 
 district .github
   description Nano Collective organisation profile and community health files
@@ -1444,7 +1444,7 @@ district docs · Nano-Collective
   language TypeScript
   stars 5
   forks 5
-  size 4100
+  size 4103
   branch main
   pushed 2026-12-05T13:14:38Z
   fork false
@@ -2107,9 +2107,9 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 73
+  size 75
   branch main
-  pushed 2026-12-05T12:09:03Z
+  pushed 2026-12-06T08:02:29Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
@@ -2224,6 +2224,71 @@ district manager-ext
   file 46 1887 README.md
 
 district metropolis-sdk
+  description 
+  language null
+  stars 0
+  forks 0
+  size 79
+  branch main
+  pushed 2026-12-06T09:00:17Z
+  fork true
+  url https://github.com/jason1015-coder/metropolis-sdk
+  files 33
+  lines 5635
+  file 100 3675 .github/workflows/city-layout.yml
+  file 72 1758 .github/workflows/deploy.yml
+  file 6 50 .gitignore
+  file 72 1918 package.json
+  file 91 4440 README.md
+  file 599 21839 scripts/survey-city.mjs
+  file 179 6945 src/App.tsx
+    import ./components/city/CitySection
+    import ./components/Preloader
+    import ./config
+    import ./lib/cityData
+  file 489 23174 src/components/city/CitySection.tsx
+    import ../../lib/cityData
+    import ../../config
+    import ../motion
+    import ./scene
+  file 1923 67635 src/components/city/scene.ts
+    import ../../lib/cityLayout
+    import ../../lib/cityData
+    import ../../lib/fileLinks
+    import ./textures
+  file 166 5454 src/components/city/textures.ts
+  file 72 2777 src/components/motion.tsx
+    import ../lib/cx
+  file 49 1919 src/components/Preloader.tsx
+  file 31 1284 src/config.ts
+  file 37 806 src/index.tsx
+    import ./App
+    import ./config
+    import ./lib/cityData
+    import ./styles.css
+  file 334 10959 src/lib/cityData.ts
+    import ../config
+  file 741 24497 src/lib/cityLayout.ts
+    import ./cityData
+  file 3 124 src/lib/cx.ts
+  file 181 5625 src/lib/fileLinks.ts
+  file 157 4106 src/styles.css
+  file 8 352 src/vite-config.d.ts
+  file 28 854 templates/project-metropolis/.github/workflows/city-layout.yml
+  file 26 645 templates/project-metropolis/.github/workflows/deploy.yml
+  file 7 60 templates/project-metropolis/.gitignore
+  file 19 726 templates/project-metropolis/index.html
+  file 25 641 templates/project-metropolis/package.json
+  file 12 484 templates/project-metropolis/public/favicon.svg
+  file 57 2858 templates/project-metropolis/README.md
+  file 3 100 templates/project-metropolis/src/main.tsx
+  file 22 609 templates/project-metropolis/tsconfig.json
+  file 3 105 templates/project-metropolis/vite.config.ts
+  file 69 2169 tools/scaffold.mjs
+  file 22 556 tsconfig.json
+  file 32 1243 vite-config.mjs
+
+district metropolis-sdk · jason1015-coder-web-tools
   description 
   language TypeScript
   stars 0
@@ -6960,10 +7025,10 @@ district nanocoder · Nano-Collective
   description An open coding agent for your terminal, built by a community collective rather than a company. Bring your own model, keep your code on your machine, and owe nothing to anyone.
   language TypeScript
   stars 2594
-  forks 479
-  size 46822
+  forks 478
+  size 46953
   branch main
-  pushed 2026-12-05T14:02:21Z
+  pushed 2026-12-06T05:02:47Z
   fork false
   url https://github.com/Nano-Collective/nanocoder
   files 899
@@ -15476,363 +15541,28 @@ district particle-game
   file 1153 44409 index.html
   file 42 2045 README.md
 
-district press
-  description 
-  language Rust
-  stars 1
-  forks 0
-  size 21228
-  branch master
-  pushed 2026-12-05T09:38:20Z
-  fork false
-  url https://github.com/jason1015-coder/press
-  files 229
-  lines 19293
-  file 148 5334 .github/workflows/build-compiler-rho.yml
-  file 145 5250 .github/workflows/build-example.yml
-  file 127 3823 .github/workflows/build.yml
-  file 86 3108 .github/workflows/test.yml
-  file 31 418 .gitignore
-  file 249 12835 BENCH.md
-  file 9 285 bench/c/fannkuch.c
-  file 8 169 bench/c/inc.c
-  file 24 609 bench/c/nbody.c
-  file 17 465 bench/c/seq_arr.c
-  file 8 185 bench/c/seq.c
-  file 6 103 bench/c/startup.c
-  file 20 728 bench/compile_helper.rs
-  file 3 158 bench/fixtures/fannkuch.pressl
-  file 3 151 bench/fixtures/inc.pressl
-  file 6 518 bench/fixtures/nbody.pressl
-  file 8 535 bench/fixtures/seq_arr.pressl
-  file 3 143 bench/fixtures/seq.pressl
-  file 2 56 bench/fixtures/startup.pressl
-  file 117 3436 bench/run.sh
-  file 77 3002 build.rs
-  file 38 621 Cargo.toml
-  file 17 625 dist-workspace.toml
-  file 3 54 ecosystems/c.toml
-  file 3 61 ecosystems/cpp.toml
-  file 4 68 ecosystems/csharp.toml
-  file 2 31 ecosystems/custom.toml
-  file 3 43 ecosystems/f.toml
-  file 4 68 ecosystems/fsharp.toml
-  file 5 176 ecosystems/go.toml
-  file 10 385 ecosystems/java.toml
-  file 12 413 ecosystems/javascript.toml
-  file 10 396 ecosystems/kotlin.toml
-  file 12 377 ecosystems/lua.toml
-  file 4 70 ecosystems/php.toml
-  file 5 173 ecosystems/python-binary.toml
-  file 5 166 ecosystems/python-wheel.toml
-  file 16 600 ecosystems/python.toml
-  file 12 407 ecosystems/ruby.toml
-  file 5 205 ecosystems/rust.toml
-  file 10 387 ecosystems/scala.toml
-  file 4 68 ecosystems/swift.toml
-  file 5 138 ecosystems/typescript.toml
-  file 8 278 ecosystems/wasm.toml
-  file 8 258 ecosystems/worker.toml
-  file 5 47 example/.gitignore
-  file 40 1851 example/pressSRC/main.pressl
-  file 4 35 example/pressui/.gitignore
-  file 23 1471 example/pressui/pressSRC/main.pressl
-  file 81 3271 example/README.md
-  file 21 1072 LICENSE
-  file 270 8476 llvm.sh
-  file 17 461 pressui/Cargo.toml
-  file 129 4860 pressui/src/crystal.wgsl
-  file 192 6617 pressui/src/glass.rs
-    import crate::Rgba
-  file 1179 36944 pressui/src/lib.rs
-    import self::glass
-  file 439 19845 README.md
-  file 11 147 rho.list
-  file 104 3074 runtime/press_shim.h
-  file 369 13525 shims/jvm/press_shim_java.cpp
-  file 278 8924 shims/lua/press_shim_lua.cpp
-  file 299 10478 shims/node/press_shim_node.cpp
-  file 557 15553 shims/python/press_shim_python.cpp
-  file 288 9350 shims/ruby/press_shim_ruby.cpp
-  file 303 10851 shims/wasm/press_shim_wasm.cpp
-  file 525 16796 shims/worker/press_shim_worker.cpp
-  file 251 8486 src/abi.rs
-    import crate::ecosystem
-  file 65 2214 src/bench_bin.rs
-  file 3246 137180 src/codegen.rs
-    import crate::expr
-    import crate::value
-  file 358 13645 src/ecosystem.rs
-  file 468 16753 src/environment.rs
-  file 523 20387 src/eval.rs
-    import crate::expr
-    import crate::parser::Environment
-    import crate::value
-  file 263 7821 src/expr.rs
-  file 18 518 src/lib.rs
-    import self::abi
-    import self::codegen
-    import self::ecosystem
-    import self::environment
-    import self::eval
-    import self::expr
-    import self::parser
-    import self::resolve
-    import self::rho_scan
-    import self::value
-  file 185 6769 src/main.rs
-  file 1200 39735 src/parser.rs
-    import crate::expr
-  file 8 361 src/probe_main.rs
-  file 8 360 src/probe.rs
-  file 416 15061 src/resolve.rs
-    import crate::expr::Expr
-  file 150 5687 src/rho_scan.rs
-    import crate::ecosystem::RhoEntry
-    import crate::expr::Expr
-  file 990 31903 src/rho_ui.rs
-  file 1241 45069 src/rho.rs
-    import self::rho_ui
-  file 152 4464 src/value.rs
-  file 1 1268 target_test/.rustc_info.json
-  file 3 177 target_test/CACHEDIR.TAG
-  file 1 16 target_test/debug/.fingerprint/anyhow-5bf65a4fff67c9b7/build-script-build-script-build
-  file 1 422 target_test/debug/.fingerprint/anyhow-5bf65a4fff67c9b7/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/anyhow-5bf65a4fff67c9b7/invoked.timestamp
-  file 1 48 target_test/debug/.fingerprint/anyhow-5ef17d2bcc7db8a7/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/anyhow-5ef17d2bcc7db8a7/lib-anyhow
-  file 1 471 target_test/debug/.fingerprint/anyhow-5ef17d2bcc7db8a7/lib-anyhow.json
-  file 1 16 target_test/debug/.fingerprint/anyhow-84412d860286b563/run-build-script-build-script-build
-  file 1 392 target_test/debug/.fingerprint/anyhow-84412d860286b563/run-build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/bitflags-8a25d7f34d514d98/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/bitflags-8a25d7f34d514d98/lib-bitflags
-  file 1 437 target_test/debug/.fingerprint/bitflags-8a25d7f34d514d98/lib-bitflags.json
-  file 1 48 target_test/debug/.fingerprint/cc-37bf85159a802d30/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/cc-37bf85159a802d30/lib-cc
-  file 1 510 target_test/debug/.fingerprint/cc-37bf85159a802d30/lib-cc.json
-  file 1 48 target_test/debug/.fingerprint/find-msvc-tools-506d8bd028bcfe78/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/find-msvc-tools-506d8bd028bcfe78/lib-find_msvc_tools
-  file 1 362 target_test/debug/.fingerprint/find-msvc-tools-506d8bd028bcfe78/lib-find_msvc_tools.json
-  file 1 16 target_test/debug/.fingerprint/inkwell-2aff99eeece69e13/build-script-build-script-build
-  file 1 3302 target_test/debug/.fingerprint/inkwell-2aff99eeece69e13/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/inkwell-2aff99eeece69e13/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/inkwell-b69449b988f472c0/run-build-script-build-script-build
-  file 1 328 target_test/debug/.fingerprint/inkwell-b69449b988f472c0/run-build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/itoa-d579c4da0110ada3/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/itoa-d579c4da0110ada3/lib-itoa
-  file 1 355 target_test/debug/.fingerprint/itoa-d579c4da0110ada3/lib-itoa.json
-  file 1 48 target_test/debug/.fingerprint/lazy_static-1462caf96b036620/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/lazy_static-1462caf96b036620/lib-lazy_static
-  file 1 383 target_test/debug/.fingerprint/lazy_static-1462caf96b036620/lib-lazy_static.json
-  file 1 16 target_test/debug/.fingerprint/libc-0b3e93e097eeb127/build-script-build-script-build
-  file 1 520 target_test/debug/.fingerprint/libc-0b3e93e097eeb127/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/libc-0b3e93e097eeb127/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/libc-b16900953188bf6a/run-build-script-build-script-build
-  file 1 466 target_test/debug/.fingerprint/libc-b16900953188bf6a/run-build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/libc-ca95d298963f410e/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/libc-ca95d298963f410e/lib-libc
-  file 1 567 target_test/debug/.fingerprint/libc-ca95d298963f410e/lib-libc.json
-  file 1 48 target_test/debug/.fingerprint/llvm-sys-3d20bedff01d9c4a/invoked.timestamp
-  file 2 552 target_test/debug/.fingerprint/llvm-sys-3d20bedff01d9c4a/output-lib-llvm_sys
-  file 1 16 target_test/debug/.fingerprint/llvm-sys-781301e0549236be/build-script-build-script-build
-  file 1 837 target_test/debug/.fingerprint/llvm-sys-781301e0549236be/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/llvm-sys-781301e0549236be/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/llvm-sys-e5f3a00454978b47/run-build-script-build-script-build
-  file 1 2640 target_test/debug/.fingerprint/llvm-sys-e5f3a00454978b47/run-build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/memchr-2974315c36bbf455/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/memchr-2974315c36bbf455/lib-memchr
-  file 1 464 target_test/debug/.fingerprint/memchr-2974315c36bbf455/lib-memchr.json
-  file 1 16 target_test/debug/.fingerprint/press-7b9f28953e4caaaf/build-script-build-script-build
-  file 1 366 target_test/debug/.fingerprint/press-7b9f28953e4caaaf/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/press-7b9f28953e4caaaf/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/press-b590bf32115deba8/run-build-script-build-script-build
-  file 1 295 target_test/debug/.fingerprint/press-b590bf32115deba8/run-build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/proc-macro2-48009055b595a344/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/proc-macro2-48009055b595a344/lib-proc_macro2
-  file 1 577 target_test/debug/.fingerprint/proc-macro2-48009055b595a344/lib-proc_macro2.json
-  file 1 16 target_test/debug/.fingerprint/proc-macro2-ab005e1b49b4395b/build-script-build-script-build
-  file 1 459 target_test/debug/.fingerprint/proc-macro2-ab005e1b49b4395b/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/proc-macro2-ab005e1b49b4395b/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/proc-macro2-ef41e94ab0f532d9/run-build-script-build-script-build
-  file 1 487 target_test/debug/.fingerprint/proc-macro2-ef41e94ab0f532d9/run-build-script-build-script-build.json
-  file 1 16 target_test/debug/.fingerprint/quote-16720ff8b16631c2/run-build-script-build-script-build
-  file 1 325 target_test/debug/.fingerprint/quote-16720ff8b16631c2/run-build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/quote-8a050a42cff7de9b/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/quote-8a050a42cff7de9b/lib-quote
-  file 1 530 target_test/debug/.fingerprint/quote-8a050a42cff7de9b/lib-quote.json
-  file 1 16 target_test/debug/.fingerprint/quote-cb66644ea05edbd9/build-script-build-script-build
-  file 1 420 target_test/debug/.fingerprint/quote-cb66644ea05edbd9/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/quote-cb66644ea05edbd9/invoked.timestamp
-  file 1 48 target_test/debug/.fingerprint/regex-lite-19f152cc6dceade0/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/regex-lite-19f152cc6dceade0/lib-regex_lite
-  file 1 415 target_test/debug/.fingerprint/regex-lite-19f152cc6dceade0/lib-regex_lite.json
-  file 1 48 target_test/debug/.fingerprint/semver-17dc69255ca78ef7/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/semver-17dc69255ca78ef7/lib-semver
-  file 1 398 target_test/debug/.fingerprint/semver-17dc69255ca78ef7/lib-semver.json
-  file 1 48 target_test/debug/.fingerprint/serde_core-1e9d9efd87f47fd3/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/serde_core-1e9d9efd87f47fd3/lib-serde_core
-  file 1 508 target_test/debug/.fingerprint/serde_core-1e9d9efd87f47fd3/lib-serde_core.json
-  file 1 16 target_test/debug/.fingerprint/serde_core-affc157fe1b322b9/run-build-script-build-script-build
-  file 1 332 target_test/debug/.fingerprint/serde_core-affc157fe1b322b9/run-build-script-build-script-build.json
-  file 1 16 target_test/debug/.fingerprint/serde_core-ba68d45a71ab3b05/build-script-build-script-build
-  file 1 456 target_test/debug/.fingerprint/serde_core-ba68d45a71ab3b05/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/serde_core-ba68d45a71ab3b05/invoked.timestamp
-  file 1 48 target_test/debug/.fingerprint/serde_json-437e85d965e0a8f5/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/serde_json-437e85d965e0a8f5/lib-serde_json
-  file 1 822 target_test/debug/.fingerprint/serde_json-437e85d965e0a8f5/lib-serde_json.json
-  file 1 16 target_test/debug/.fingerprint/serde_json-7839a7dd090f34de/run-build-script-build-script-build
-  file 1 331 target_test/debug/.fingerprint/serde_json-7839a7dd090f34de/run-build-script-build-script-build.json
-  file 1 16 target_test/debug/.fingerprint/serde_json-a4a9ff45eaa6f756/build-script-build-script-build
-  file 1 538 target_test/debug/.fingerprint/serde_json-a4a9ff45eaa6f756/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/serde_json-a4a9ff45eaa6f756/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/serde-94cd7afb59b66330/build-script-build-script-build
-  file 1 500 target_test/debug/.fingerprint/serde-94cd7afb59b66330/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/serde-94cd7afb59b66330/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/serde-ba8426c877a92a17/run-build-script-build-script-build
-  file 1 326 target_test/debug/.fingerprint/serde-ba8426c877a92a17/run-build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/shlex-221f6492014c5dba/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/shlex-221f6492014c5dba/lib-shlex
-  file 1 384 target_test/debug/.fingerprint/shlex-221f6492014c5dba/lib-shlex.json
-  file 1 48 target_test/debug/.fingerprint/syn-8568f1bc40bfdc70/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/syn-8568f1bc40bfdc70/lib-syn
-  file 1 785 target_test/debug/.fingerprint/syn-8568f1bc40bfdc70/lib-syn.json
-  file 1 16 target_test/debug/.fingerprint/thiserror-5f5ed575411202b9/run-build-script-build-script-build
-  file 1 394 target_test/debug/.fingerprint/thiserror-5f5ed575411202b9/run-build-script-build-script-build.json
-  file 1 16 target_test/debug/.fingerprint/thiserror-f7b54138f33f94db/build-script-build-script-build
-  file 1 410 target_test/debug/.fingerprint/thiserror-f7b54138f33f94db/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/thiserror-f7b54138f33f94db/invoked.timestamp
-  file 1 48 target_test/debug/.fingerprint/unicode-ident-81bfb0f85f6a8742/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/unicode-ident-81bfb0f85f6a8742/lib-unicode_ident
-  file 1 360 target_test/debug/.fingerprint/unicode-ident-81bfb0f85f6a8742/lib-unicode_ident.json
-  file 1 48 target_test/debug/.fingerprint/zmij-017fa04e9bfbd0ce/invoked.timestamp
-  file 1 16 target_test/debug/.fingerprint/zmij-017fa04e9bfbd0ce/lib-zmij
-  file 1 425 target_test/debug/.fingerprint/zmij-017fa04e9bfbd0ce/lib-zmij.json
-  file 1 16 target_test/debug/.fingerprint/zmij-1a4b1e45daff5eb9/run-build-script-build-script-build
-  file 1 326 target_test/debug/.fingerprint/zmij-1a4b1e45daff5eb9/run-build-script-build-script-build.json
-  file 1 16 target_test/debug/.fingerprint/zmij-946061105b7cdaa0/build-script-build-script-build
-  file 1 377 target_test/debug/.fingerprint/zmij-946061105b7cdaa0/build-script-build-script-build.json
-  file 1 48 target_test/debug/.fingerprint/zmij-946061105b7cdaa0/invoked.timestamp
-  file 17 4335 target_test/debug/deps/anyhow-5ef17d2bcc7db8a7.d
-  file 13 2889 target_test/debug/deps/bitflags-8a25d7f34d514d98.d
-  file 21 5827 target_test/debug/deps/cc-37bf85159a802d30.d
-  file 9 1470 target_test/debug/deps/find_msvc_tools-506d8bd028bcfe78.d
-  file 8 940 target_test/debug/deps/itoa-d579c4da0110ada3.d
-  file 8 1021 target_test/debug/deps/lazy_static-1462caf96b036620.d
-  file 71 29651 target_test/debug/deps/libc-ca95d298963f410e.d
-  file 30 9726 target_test/debug/deps/llvm_sys-3d20bedff01d9c4a.d
-  file 33 11223 target_test/debug/deps/memchr-2974315c36bbf455.d
-  file 17 4774 target_test/debug/deps/proc_macro2-48009055b595a344.d
-  file 13 2828 target_test/debug/deps/quote-8a050a42cff7de9b.d
-  file 17 4447 target_test/debug/deps/regex_lite-19f152cc6dceade0.d
-  file 13 2819 target_test/debug/deps/semver-17dc69255ca78ef7.d
-  file 27 8020 target_test/debug/deps/serde_core-1e9d9efd87f47fd3.d
-  file 22 6556 target_test/debug/deps/serde_json-437e85d965e0a8f5.d
-  file 8 931 target_test/debug/deps/shlex-221f6492014c5dba.d
-  file 54 17643 target_test/debug/deps/syn-8568f1bc40bfdc70.d
-  file 8 1031 target_test/debug/deps/unicode_ident-81bfb0f85f6a8742.d
-  file 9 1317 target_test/debug/deps/zmij-017fa04e9bfbd0ce.d
-  file 482 15415 tests/codegen_test.rs
-  file 66 1983 tests/environment_cli_test.rs
-  file 255 9160 tests/import_all_languages_test.rs
-  file 783 23462 tests/parser_eval_test.rs
-  file 115 3925 tests/pressui_test.rs
-  file 228 5702 tests/repl_test.rs
-  file 263 9469 tests/resolve_test.rs
-  file 71 1691 tests/rho_test.rs
-  file 533 17978 tests/shim_test.rs
-
-district press-test
-  description Pong per supported press language, built with latest compiler+rho binaries
-  language Shell
-  stars 0
-  forks 0
-  size 29
-  branch main
-  pushed 2026-12-05T10:43:46Z
-  fork false
-  url https://github.com/jason1015-coder/press-test
-  files 55
-  lines 2105
-  file 220 9410 .github/workflows/test.yml
-  file 31 544 .gitignore
-  file 16 137 pong/c/.gitignore
-  file 26 1411 pong/c/pressSRC/main.pressl
-  file 16 137 pong/cpp/.gitignore
-  file 26 1437 pong/cpp/pressSRC/main.pressl
-  file 16 137 pong/csharp/.gitignore
-  file 26 1482 pong/csharp/pressSRC/main.pressl
-  file 16 137 pong/custom/.gitignore
-  file 26 1485 pong/custom/pressSRC/main.pressl
-  file 16 137 pong/f/.gitignore
-  file 26 1411 pong/f/pressSRC/main.pressl
-  file 16 137 pong/fsharp/.gitignore
-  file 26 1471 pong/fsharp/pressSRC/main.pressl
-  file 16 137 pong/go/.gitignore
-  file 26 1446 pong/go/pressSRC/main.pressl
-  file 16 137 pong/java/.gitignore
-  file 26 1457 pong/java/pressSRC/main.pressl
-  file 16 137 pong/javascript/.gitignore
-  file 26 1530 pong/javascript/pressSRC/main.pressl
-  file 16 137 pong/kotlin/.gitignore
-  file 26 1477 pong/kotlin/pressSRC/main.pressl
-  file 16 137 pong/lua/.gitignore
-  file 26 1437 pong/lua/pressSRC/main.pressl
-  file 16 137 pong/php/.gitignore
-  file 26 1440 pong/php/pressSRC/main.pressl
-  file 16 137 pong/python-binary/.gitignore
-  file 26 1585 pong/python-binary/pressSRC/main.pressl
-  file 16 137 pong/python-wheel/.gitignore
-  file 26 1560 pong/python-wheel/pressSRC/main.pressl
-  file 16 137 pong/python/.gitignore
-  file 26 1478 pong/python/pressSRC/main.pressl
-  file 16 137 pong/ruby/.gitignore
-  file 26 1450 pong/ruby/pressSRC/main.pressl
-  file 16 137 pong/rust/.gitignore
-  file 26 1450 pong/rust/pressSRC/main.pressl
-  file 16 137 pong/scala/.gitignore
-  file 26 1466 pong/scala/pressSRC/main.pressl
-  file 16 137 pong/swift/.gitignore
-  file 26 1463 pong/swift/pressSRC/main.pressl
-  file 16 137 pong/typescript/.gitignore
-  file 26 1530 pong/typescript/pressSRC/main.pressl
-  file 16 137 pong/wasm/.gitignore
-  file 26 1464 pong/wasm/pressSRC/main.pressl
-  file 16 137 pong/worker/.gitignore
-  file 26 1498 pong/worker/pressSRC/main.pressl
-  file 16 137 pressui-demo/.gitignore
-  file 33 2379 pressui-demo/pressSRC/main.pressl
-  file 145 6389 README.md
-  file 52 1441 scripts/build-all.sh
-  file 227 9989 scripts/fetch-press-binaries.sh
-  file 44 1307 scripts/run-all.sh
-  file 64 2928 scripts/vendor-press-sources.sh
-  file 24 503 tests/graphics_libs.json
-  file 325 12182 tests/test_all.py
-
 district project-metropolis
   description my project/work displayed as a city
-  language TypeScript
+  language HTML
   stars 1
   forks 0
-  size 293
+  size 307
   branch main
-  pushed 2026-12-05T14:02:42Z
+  pushed 2026-12-06T09:01:14Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
-  files 13
-  lines 13266
+  files 12
+  lines 20164
   file 15 859 .github/FUNDING.yml
-  file 28 854 .github/workflows/city-layout.yml
-  file 26 645 .github/workflows/deploy.yml
+  file 32 1068 .github/workflows/city-layout.yml
+  file 26 635 .github/workflows/deploy.yml
   file 7 60 .gitignore
   file 19 726 index.html
-  file 25 641 package.json
-  file 13040 489825 public/city-layout.txt
+  file 25 631 package.json
+  file 19943 770036 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 2858 README.md
-  file 5 123 src/main.tsx
-    import ./styles.css
-  file 7 386 src/styles.css
+  file 3 100 src/main.tsx
   file 22 609 tsconfig.json
   file 3 105 vite.config.ts
 
