@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   survey:
-    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/city-layout.yml@b8cf6639e4bec4bc62d36717ac5c788091a61b7a
+    uses: jason1015-coder/metropolis-sdk/.github/workflows/city-layout.yml@b8cf6639e4bec4bc62d36717ac5c788091a61b7a
     # The city also covers the projects of the account's organisations. The
     # repository token cannot read organisation memberships, so name them.
     with:
