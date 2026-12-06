@@ -22,5 +22,5 @@ permissions:
 
 jobs:
   deploy:
-    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/deploy.yml@v1.0.5
+    uses: jason1015-coder-web-tools/metropolis-sdk/.github/workflows/deploy.yml@b8cf6639e4bec4bc62d36717ac5c788091a61b7a
 

@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "metropolis-sdk": "git+https://github.com/jason1015-coder/metropolis-sdk.git#v1.0.5"
+    "metropolis-sdk": "git+https://github.com/jason1015-coder/metropolis-sdk.git#b8cf6639e4bec4bc62d36717ac5c788091a61b7a"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
