@@ -10,7 +10,7 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-05T20:09:34Z
+updated 2026-12-06T05:02:47Z
 districts 17
 buildings 4226
 
@@ -740,19 +740,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 73
+  size 75
   branch main
-  pushed 2026-12-05T12:09:03Z
+  pushed 2026-12-06T00:28:57Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 670
+  lines 674
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 195 tamagotchi-state.json
-  file 57 4904 tamagotchi.svg
+  file 12 194 tamagotchi-state.json
+  file 61 5165 tamagotchi.svg
 
 district metropolis-sdk
   description 
@@ -5556,10 +5556,10 @@ district nanocoder
   description An open coding agent for your terminal, built by a community collective rather than a company. Bring your own model, keep your code on your machine, and owe nothing to anyone.
   language TypeScript
   stars 2594
-  forks 479
-  size 47154
+  forks 478
+  size 46953
   branch main
-  pushed 2026-12-05T20:09:34Z
+  pushed 2026-12-06T05:02:47Z
   fork false
   url https://github.com/Nano-Collective/nanocoder
   files 899
@@ -11187,20 +11187,20 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 304
+  size 306
   branch main
-  pushed 2026-12-05T16:45:22Z
+  pushed 2026-12-05T20:45:00Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 13
-  lines 13130
+  lines 13266
   file 15 859 .github/FUNDING.yml
   file 28 854 .github/workflows/city-layout.yml
   file 26 645 .github/workflows/deploy.yml
   file 7 60 .gitignore
   file 19 726 index.html
   file 25 641 package.json
-  file 12904 485361 public/city-layout.txt
+  file 13040 489825 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 2858 README.md
   file 5 123 src/main.tsx
