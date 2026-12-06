@@ -29,4 +29,4 @@ jobs:
     # The city also covers the projects of the account's organisations. The
     # repository token cannot read organisation memberships, so name them.
     with:
-      organisations: jason1015-coder-web-tools
+      organisations: jason1015-coder-web-tools,press-lang
