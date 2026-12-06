@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-06T10:01:54Z
-districts 17
-buildings 2885
+updated 2026-12-06T19:44:04Z
+districts 19
+buildings 2898
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,9 +402,9 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 76
+  size 79
   branch main
-  pushed 2026-12-06T08:02:29Z
+  pushed 2026-12-06T19:39:32Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
@@ -508,7 +508,7 @@ district metropolis-sdk · jason1015-coder-web-tools
   language TypeScript
   stars 0
   forks 1
-  size 80
+  size 117
   branch main
   pushed 2026-12-06T09:38:20Z
   fork false
@@ -5257,19 +5257,19 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21272
+  size 21417
   branch master
-  pushed 2026-12-05T18:51:11Z
+  pushed 2026-12-06T19:44:04Z
   fork false
   url https://github.com/press-lang/press
-  files 229
-  lines 19293
-  file 148 5334 .github/workflows/build-compiler-rho.yml
-  file 145 5250 .github/workflows/build-example.yml
-  file 127 3823 .github/workflows/build.yml
+  files 234
+  lines 23621
+  file 129 4491 .github/workflows/build-compiler-rho.yml
+  file 127 4510 .github/workflows/build-example.yml
+  file 120 3447 .github/workflows/build.yml
   file 86 3108 .github/workflows/test.yml
   file 31 418 .gitignore
-  file 249 12835 BENCH.md
+  file 248 12828 BENCH.md
   file 9 285 bench/c/fannkuch.c
   file 8 169 bench/c/inc.c
   file 24 609 bench/c/nbody.c
@@ -5285,14 +5285,12 @@ district press
   file 2 56 bench/fixtures/startup.pressl
   file 117 3436 bench/run.sh
   file 77 3002 build.rs
-  file 38 621 Cargo.toml
+  file 38 599 Cargo.toml
   file 17 625 dist-workspace.toml
   file 3 54 ecosystems/c.toml
   file 3 61 ecosystems/cpp.toml
   file 4 68 ecosystems/csharp.toml
   file 2 31 ecosystems/custom.toml
-  file 3 43 ecosystems/f.toml
-  file 4 68 ecosystems/fsharp.toml
   file 5 176 ecosystems/go.toml
   file 10 385 ecosystems/java.toml
   file 12 413 ecosystems/javascript.toml
@@ -5304,7 +5302,6 @@ district press
   file 16 600 ecosystems/python.toml
   file 12 407 ecosystems/ruby.toml
   file 5 205 ecosystems/rust.toml
-  file 10 387 ecosystems/scala.toml
   file 4 68 ecosystems/swift.toml
   file 5 138 ecosystems/typescript.toml
   file 8 278 ecosystems/wasm.toml
@@ -5312,7 +5309,9 @@ district press
   file 5 47 example/.gitignore
   file 40 1851 example/pressSRC/main.pressl
   file 4 35 example/pressui/.gitignore
+  file 8 155 example/pressui/press-plugins.json
   file 23 1471 example/pressui/pressSRC/main.pressl
+  file 52 1453 example/pressui/README.md
   file 81 3271 example/README.md
   file 21 1072 LICENSE
   file 270 8476 llvm.sh
@@ -5322,30 +5321,32 @@ district press
     import crate::Rgba
   file 1179 36944 pressui/src/lib.rs
     import self::glass
-  file 439 19845 README.md
+  file 438 19772 README.md
   file 11 147 rho.list
+  file 971 29395 runtime/press_plugin_host.c
+  file 78 2703 runtime/press_plugin_host.h
   file 104 3074 runtime/press_shim.h
-  file 369 13525 shims/jvm/press_shim_java.cpp
+  file 369 13517 shims/jvm/press_shim_java.cpp
   file 278 8924 shims/lua/press_shim_lua.cpp
   file 299 10478 shims/node/press_shim_node.cpp
   file 557 15553 shims/python/press_shim_python.cpp
   file 288 9350 shims/ruby/press_shim_ruby.cpp
   file 303 10851 shims/wasm/press_shim_wasm.cpp
   file 525 16796 shims/worker/press_shim_worker.cpp
-  file 251 8486 src/abi.rs
+  file 225 7594 src/abi.rs
     import crate::ecosystem
   file 65 2214 src/bench_bin.rs
-  file 3246 137180 src/codegen.rs
+  file 3394 143448 src/codegen.rs
     import crate::expr
     import crate::value
-  file 358 13645 src/ecosystem.rs
-  file 468 16753 src/environment.rs
+  file 355 13582 src/ecosystem.rs
+  file 477 17135 src/environment.rs
   file 523 20387 src/eval.rs
     import crate::expr
     import crate::parser::Environment
     import crate::value
   file 263 7821 src/expr.rs
-  file 18 518 src/lib.rs
+  file 19 535 src/lib.rs
     import self::abi
     import self::codegen
     import self::ecosystem
@@ -5353,21 +5354,27 @@ district press
     import self::eval
     import self::expr
     import self::parser
+    import self::plugins
     import self::resolve
     import self::rho_scan
     import self::value
   file 185 6769 src/main.rs
   file 1200 39735 src/parser.rs
     import crate::expr
+  file 1373 49610 src/plugins.rs
+    import crate::ecosystem
+    import crate::environment::EnvironmentStore
   file 8 361 src/probe_main.rs
   file 8 360 src/probe.rs
   file 416 15061 src/resolve.rs
     import crate::expr::Expr
-  file 150 5687 src/rho_scan.rs
+  file 250 8589 src/rho_plugin.rs
+  file 211 7208 src/rho_scan.rs
     import crate::ecosystem::RhoEntry
     import crate::expr::Expr
   file 990 31903 src/rho_ui.rs
-  file 1241 45069 src/rho.rs
+  file 1415 51191 src/rho.rs
+    import self::rho_plugin
     import self::rho_ui
   file 152 4464 src/value.rs
   file 1 1268 target_test/.rustc_info.json
@@ -5509,27 +5516,51 @@ district press
   file 9 1317 target_test/debug/deps/zmij-017fa04e9bfbd0ce.d
   file 482 15415 tests/codegen_test.rs
   file 66 1983 tests/environment_cli_test.rs
+  file 285 9543 tests/fixtures/plugin_fixture.py
   file 255 9160 tests/import_all_languages_test.rs
   file 783 23462 tests/parser_eval_test.rs
+  file 1010 34252 tests/plugin_test.rs
   file 115 3925 tests/pressui_test.rs
   file 228 5702 tests/repl_test.rs
   file 263 9469 tests/resolve_test.rs
   file 71 1691 tests/rho_test.rs
   file 533 17978 tests/shim_test.rs
 
+district press-rs-lib
+  description 
+  language Rust
+  stars 0
+  forks 0
+  size 18
+  branch main
+  pushed 2026-12-06T19:02:55Z
+  fork false
+  url https://github.com/press-lang/press-rs-lib
+  files 7
+  lines 1519
+  file 1 8 .gitignore
+  file 14 260 Cargo.toml
+  file 163 7181 PROTOCOL.md
+  file 95 3022 src/bin/hello_plugin.rs
+  file 725 23206 src/lib.rs
+    import self::protocol
+  file 292 8844 src/protocol.rs
+    import crate::Value
+  file 229 7544 tests/hello_plugin_test.rs
+
 district press-test
   description Pong per supported press language, built with latest compiler+rho binaries
   language Shell
   stars 0
   forks 0
-  size 31
+  size 36
   branch main
-  pushed 2026-12-05T19:11:23Z
+  pushed 2026-12-06T19:41:02Z
   fork false
   url https://github.com/press-lang/press-test
-  files 55
-  lines 2105
-  file 220 9410 .github/workflows/test.yml
+  files 49
+  lines 1982
+  file 224 9699 .github/workflows/test.yml
   file 31 544 .gitignore
   file 16 137 pong/c/.gitignore
   file 26 1411 pong/c/pressSRC/main.pressl
@@ -5539,10 +5570,6 @@ district press-test
   file 26 1482 pong/csharp/pressSRC/main.pressl
   file 16 137 pong/custom/.gitignore
   file 26 1485 pong/custom/pressSRC/main.pressl
-  file 16 137 pong/f/.gitignore
-  file 26 1411 pong/f/pressSRC/main.pressl
-  file 16 137 pong/fsharp/.gitignore
-  file 26 1471 pong/fsharp/pressSRC/main.pressl
   file 16 137 pong/go/.gitignore
   file 26 1446 pong/go/pressSRC/main.pressl
   file 16 137 pong/java/.gitignore
@@ -5565,8 +5592,6 @@ district press-test
   file 26 1450 pong/ruby/pressSRC/main.pressl
   file 16 137 pong/rust/.gitignore
   file 26 1450 pong/rust/pressSRC/main.pressl
-  file 16 137 pong/scala/.gitignore
-  file 26 1466 pong/scala/pressSRC/main.pressl
   file 16 137 pong/swift/.gitignore
   file 26 1463 pong/swift/pressSRC/main.pressl
   file 16 137 pong/typescript/.gitignore
@@ -5577,33 +5602,55 @@ district press-test
   file 26 1498 pong/worker/pressSRC/main.pressl
   file 16 137 pressui-demo/.gitignore
   file 33 2379 pressui-demo/pressSRC/main.pressl
-  file 145 6389 README.md
+  file 142 6265 README.md
   file 52 1441 scripts/build-all.sh
-  file 227 9989 scripts/fetch-press-binaries.sh
+  file 227 9969 scripts/fetch-press-binaries.sh
   file 44 1307 scripts/run-all.sh
   file 64 2928 scripts/vendor-press-sources.sh
-  file 24 503 tests/graphics_libs.json
-  file 325 12182 tests/test_all.py
+  file 21 443 tests/graphics_libs.json
+  file 330 12339 tests/test_all.py
+
+district pressUI
+  description 
+  language Rust
+  stars 0
+  forks 0
+  size 35
+  branch main
+  pushed 2026-12-06T19:02:37Z
+  fork false
+  url https://github.com/press-lang/pressUI
+  files 7
+  lines 1480
+  file 22 349 .gitignore
+  file 25 671 Cargo.toml
+  file 26 964 plugin.json
+  file 129 4860 src/crystal.wgsl
+  file 192 6617 src/glass.rs
+    import crate::Rgba
+  file 1078 34582 src/lib.rs
+    import self::glass
+  file 8 141 src/main.rs
 
 district project-metropolis
   description my project/work displayed as a city
   language HTML
   stars 1
   forks 0
-  size 386
+  size 390
   branch main
-  pushed 2026-12-06T10:01:54Z
+  pushed 2026-12-06T10:02:32Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
-  lines 7173
+  lines 7506
   file 15 859 .github/FUNDING.yml
   file 32 1107 .github/workflows/city-layout.yml
   file 26 679 .github/workflows/deploy.yml
   file 7 60 .gitignore
   file 19 726 index.html
   file 25 675 package.json
-  file 6952 261343 public/city-layout.txt
+  file 7285 280128 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 2858 README.md
   file 3 100 src/main.tsx
