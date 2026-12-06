@@ -1,7 +1,0 @@
-/* Tailwind's automatic source detection never looks inside node_modules, so the
- * SDK's own components used to compile with no utility classes and the
- * deployed site rendered unstyled. Import the SDK stylesheet, then point
- * Tailwind at the SDK sources explicitly so its classes are generated. */
-@import 'metropolis-sdk/styles.css';
-
-@source '../node_modules/metropolis-sdk/src';
