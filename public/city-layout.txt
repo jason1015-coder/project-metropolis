@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-07T04:18:52Z
+updated 2026-12-07T20:09:30Z
 districts 19
-buildings 2898
+buildings 2900
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 82
+  size 83
   branch main
-  pushed 2026-12-07T04:18:52Z
+  pushed 2026-12-07T15:47:34Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 194 tamagotchi-state.json
-  file 61 5165 tamagotchi.svg
+  file 12 195 tamagotchi-state.json
+  file 57 4904 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5257,13 +5257,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21417
+  size 21449
   branch master
-  pushed 2026-12-06T19:44:04Z
+  pushed 2026-12-07T20:08:39Z
   fork false
   url https://github.com/press-lang/press
   files 234
-  lines 23621
+  lines 23948
   file 129 4491 .github/workflows/build-compiler-rho.yml
   file 127 4510 .github/workflows/build-example.yml
   file 120 3447 .github/workflows/build.yml
@@ -5361,19 +5361,20 @@ district press
   file 185 6769 src/main.rs
   file 1200 39735 src/parser.rs
     import crate::expr
-  file 1373 49610 src/plugins.rs
+  file 1396 50623 src/plugins.rs
     import crate::ecosystem
     import crate::environment::EnvironmentStore
   file 8 361 src/probe_main.rs
   file 8 360 src/probe.rs
   file 416 15061 src/resolve.rs
     import crate::expr::Expr
-  file 250 8589 src/rho_plugin.rs
+  file 257 9023 src/rho_plugin.rs
   file 211 7208 src/rho_scan.rs
     import crate::ecosystem::RhoEntry
     import crate::expr::Expr
-  file 990 31903 src/rho_ui.rs
-  file 1415 51191 src/rho.rs
+  file 1223 39644 src/rho_ui.rs
+    import crate::rho_plugin::pin_hint
+  file 1454 52587 src/rho.rs
     import self::rho_plugin
     import self::rho_ui
   file 152 4464 src/value.rs
@@ -5519,7 +5520,7 @@ district press
   file 285 9543 tests/fixtures/plugin_fixture.py
   file 255 9160 tests/import_all_languages_test.rs
   file 783 23462 tests/parser_eval_test.rs
-  file 1010 34252 tests/plugin_test.rs
+  file 1035 35489 tests/plugin_test.rs
   file 115 3925 tests/pressui_test.rs
   file 228 5702 tests/repl_test.rs
   file 263 9469 tests/resolve_test.rs
@@ -5531,14 +5532,16 @@ district press-rs-lib
   language Rust
   stars 0
   forks 0
-  size 18
+  size 20
   branch main
-  pushed 2026-12-06T19:02:55Z
+  pushed 2026-12-07T20:09:30Z
   fork false
   url https://github.com/press-lang/press-rs-lib
-  files 7
-  lines 1519
+  files 9
+  lines 1648
   file 1 8 .gitignore
+  file 6 180 .idea/vcs.xml
+  file 123 5614 .idea/workspace.xml
   file 14 260 Cargo.toml
   file 163 7181 PROTOCOL.md
   file 95 3022 src/bin/hello_plugin.rs
@@ -5555,11 +5558,11 @@ district press-test
   forks 0
   size 36
   branch main
-  pushed 2026-12-06T19:41:02Z
+  pushed 2026-12-07T18:52:59Z
   fork false
   url https://github.com/press-lang/press-test
   files 49
-  lines 1982
+  lines 1989
   file 224 9699 .github/workflows/test.yml
   file 31 544 .gitignore
   file 16 137 pong/c/.gitignore
@@ -5606,7 +5609,7 @@ district press-test
   file 52 1441 scripts/build-all.sh
   file 227 9969 scripts/fetch-press-binaries.sh
   file 44 1307 scripts/run-all.sh
-  file 64 2928 scripts/vendor-press-sources.sh
+  file 71 3200 scripts/vendor-press-sources.sh
   file 21 443 tests/graphics_libs.json
   file 330 12339 tests/test_all.py
 
@@ -5637,9 +5640,9 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 392
+  size 393
   branch main
-  pushed 2026-12-06T20:45:39Z
+  pushed 2026-12-07T08:41:25Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
