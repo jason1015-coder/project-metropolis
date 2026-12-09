@@ -11,7 +11,7 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-08T15:57:47Z
+updated 2026-12-09T01:45:13Z
 districts 19
 buildings 2900
 
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 86
+  size 88
   branch main
-  pushed 2026-12-08T15:57:47Z
+  pushed 2026-12-09T01:45:13Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 670
+  lines 674
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 195 tamagotchi-state.json
-  file 57 4904 tamagotchi.svg
+  file 12 194 tamagotchi-state.json
+  file 61 5165 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5257,13 +5257,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21449
+  size 21109
   branch master
-  pushed 2026-12-07T20:08:39Z
+  pushed 2026-12-08T19:39:06Z
   fork false
   url https://github.com/press-lang/press
   files 234
-  lines 23948
+  lines 24334
   file 129 4491 .github/workflows/build-compiler-rho.yml
   file 127 4510 .github/workflows/build-example.yml
   file 120 3447 .github/workflows/build.yml
@@ -5287,23 +5287,23 @@ district press
   file 77 3002 build.rs
   file 38 599 Cargo.toml
   file 17 625 dist-workspace.toml
-  file 3 54 ecosystems/c.toml
-  file 3 61 ecosystems/cpp.toml
-  file 4 68 ecosystems/csharp.toml
+  file 7 136 ecosystems/c.toml
+  file 7 139 ecosystems/cpp.toml
+  file 8 178 ecosystems/csharp.toml
   file 2 31 ecosystems/custom.toml
-  file 5 176 ecosystems/go.toml
-  file 10 385 ecosystems/java.toml
-  file 12 413 ecosystems/javascript.toml
-  file 10 396 ecosystems/kotlin.toml
-  file 12 377 ecosystems/lua.toml
-  file 4 70 ecosystems/php.toml
-  file 5 173 ecosystems/python-binary.toml
-  file 5 166 ecosystems/python-wheel.toml
-  file 16 600 ecosystems/python.toml
-  file 12 407 ecosystems/ruby.toml
-  file 5 205 ecosystems/rust.toml
-  file 4 68 ecosystems/swift.toml
-  file 5 138 ecosystems/typescript.toml
+  file 9 253 ecosystems/go.toml
+  file 15 528 ecosystems/java.toml
+  file 16 511 ecosystems/javascript.toml
+  file 14 478 ecosystems/kotlin.toml
+  file 16 497 ecosystems/lua.toml
+  file 8 164 ecosystems/php.toml
+  file 9 274 ecosystems/python-binary.toml
+  file 9 267 ecosystems/python-wheel.toml
+  file 20 701 ecosystems/python.toml
+  file 16 512 ecosystems/ruby.toml
+  file 9 282 ecosystems/rust.toml
+  file 7 133 ecosystems/swift.toml
+  file 9 236 ecosystems/typescript.toml
   file 8 278 ecosystems/wasm.toml
   file 8 258 ecosystems/worker.toml
   file 5 47 example/.gitignore
@@ -5321,7 +5321,7 @@ district press
     import crate::Rgba
   file 1179 36944 pressui/src/lib.rs
     import self::glass
-  file 438 19772 README.md
+  file 438 20005 README.md
   file 11 147 rho.list
   file 971 29395 runtime/press_plugin_host.c
   file 78 2703 runtime/press_plugin_host.h
@@ -5335,7 +5335,7 @@ district press
   file 525 16796 shims/worker/press_shim_worker.cpp
   file 225 7594 src/abi.rs
     import crate::ecosystem
-  file 65 2214 src/bench_bin.rs
+  file 65 2206 src/bench_bin.rs
   file 3394 143448 src/codegen.rs
     import crate::expr
     import crate::value
@@ -5369,10 +5369,10 @@ district press
   file 416 15061 src/resolve.rs
     import crate::expr::Expr
   file 257 9023 src/rho_plugin.rs
-  file 211 7208 src/rho_scan.rs
+  file 263 9323 src/rho_scan.rs
     import crate::ecosystem::RhoEntry
     import crate::expr::Expr
-  file 1223 39644 src/rho_ui.rs
+  file 1476 48463 src/rho_ui.rs
     import crate::rho_plugin::pin_hint
   file 1454 52587 src/rho.rs
     import self::rho_plugin
@@ -5521,9 +5521,9 @@ district press
   file 255 9160 tests/import_all_languages_test.rs
   file 783 23462 tests/parser_eval_test.rs
   file 1035 35489 tests/plugin_test.rs
-  file 115 3925 tests/pressui_test.rs
+  file 116 4156 tests/pressui_test.rs
   file 228 5702 tests/repl_test.rs
-  file 263 9469 tests/resolve_test.rs
+  file 279 10034 tests/resolve_test.rs
   file 71 1691 tests/rho_test.rs
   file 533 17978 tests/shim_test.rs
 
@@ -5640,9 +5640,9 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 394
+  size 395
   branch main
-  pushed 2026-12-08T02:24:11Z
+  pushed 2026-12-08T18:52:16Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
