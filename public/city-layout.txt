@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-09T19:24:30Z
+updated 2026-12-10T20:16:28Z
 districts 19
-buildings 2764
+buildings 2762
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,9 +402,9 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 89
+  size 92
   branch main
-  pushed 2026-12-09T13:43:36Z
+  pushed 2026-12-10T20:16:28Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
@@ -5257,13 +5257,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21147
+  size 21227
   branch master
-  pushed 2026-12-09T19:24:30Z
+  pushed 2026-12-10T18:57:56Z
   fork false
   url https://github.com/press-lang/press
-  files 98
-  lines 24047
+  files 96
+  lines 23118
   file 106 3008 .github/scripts/build-deb.sh
   file 175 6189 .github/workflows/build-compiler-rho.yml
   file 127 4510 .github/workflows/build-example.yml
@@ -5322,7 +5322,7 @@ district press
     import crate::Rgba
   file 1179 36944 pressui/src/lib.rs
     import self::glass
-  file 492 24638 README.md
+  file 486 24569 README.md
   file 11 147 rho.list
   file 971 29395 runtime/press_plugin_host.c
   file 78 2703 runtime/press_plugin_host.h
@@ -5373,18 +5373,16 @@ district press
   file 263 9323 src/rho_scan.rs
     import crate::ecosystem::RhoEntry
     import crate::expr::Expr
-  file 1290 41650 src/rho_ui.rs
+  file 1386 44808 src/rho_ui.rs
     import crate::rho_plugin::pin_hint
-  file 1496 53787 src/rho.rs
+  file 1650 59341 src/rho.rs
     import self::rho_plugin
     import self::rho_ui
   file 152 4464 src/value.rs
   file 482 15415 tests/codegen_test.rs
-  file 66 2039 tests/environment_cli_test.rs
   file 285 9543 tests/fixtures/plugin_fixture.py
   file 255 9160 tests/import_all_languages_test.rs
   file 783 23462 tests/parser_eval_test.rs
-  file 1107 36386 tests/plugin_test.rs
   file 116 4156 tests/pressui_test.rs
   file 228 5702 tests/repl_test.rs
   file 279 10034 tests/resolve_test.rs
@@ -5504,20 +5502,20 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 396
+  size 397
   branch main
-  pushed 2026-12-09T11:45:28Z
+  pushed 2026-12-10T03:24:58Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
-  lines 7556
+  lines 7420
   file 15 859 .github/FUNDING.yml
   file 32 1107 .github/workflows/city-layout.yml
   file 26 679 .github/workflows/deploy.yml
   file 7 60 .gitignore
   file 19 726 index.html
   file 25 675 package.json
-  file 7335 281276 public/city-layout.txt
+  file 7199 269183 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 2858 README.md
   file 3 100 src/main.tsx
