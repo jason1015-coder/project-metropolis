@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-17T08:55:50Z
+updated 2026-12-17T20:33:23Z
 districts 18
-buildings 3455
+buildings 3445
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,9 +402,9 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 108
+  size 109
   branch main
-  pushed 2026-12-17T08:55:50Z
+  pushed 2026-12-17T15:38:40Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
@@ -5257,13 +5257,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21631
+  size 21571
   branch master
-  pushed 2026-12-13T16:41:19Z
+  pushed 2026-12-17T20:33:23Z
   fork false
   url https://github.com/press-lang/press
-  files 390
-  lines 56262
+  files 380
+  lines 55412
   file 106 3008 .github/scripts/build-deb.sh
   file 118 4223 .github/scripts/check-no-c.sh
   file 175 6186 .github/workflows/build-compiler-rho.yml
@@ -5308,7 +5308,7 @@ district press
   file 17 514 ecosystems/java.toml
   file 20 704 ecosystems/javascript.toml
   file 16 464 ecosystems/kotlin.toml
-  file 18 535 ecosystems/lua.toml
+  file 18 526 ecosystems/lua.toml
   file 8 164 ecosystems/php.toml
   file 9 274 ecosystems/python-binary.toml
   file 9 267 ecosystems/python-wheel.toml
@@ -5320,15 +5320,6 @@ district press
   file 15 650 ecosystems/wasm-aot.toml
   file 11 426 ecosystems/wasm.toml
   file 11 393 ecosystems/worker.toml
-  file 9 117 example/.gitignore
-  file 40 1851 example/pressSRC/main.pressl
-  file 8 105 example/pressui/.gitignore
-  file 31 2163 example/pressui/press_plugins_gen.rs
-  file 8 155 example/pressui/press-plugins.json
-  file 23 1471 example/pressui/pressSRC/main.pressl
-  file 61 2258 example/pressui/README.md
-  file 3 21 example/pressui/rho.list
-  file 81 3312 example/README.md
   file 21 1072 LICENSE
   file 4 105 license/.gitignore
   file 176 9899 license/crates/allocator-api2-0.2.22/LICENSE-APACHE
@@ -5572,7 +5563,7 @@ district press
     import crate::abi
   file 25 731 src/backends/ruby/Cargo.toml
   file 65 2033 src/backends/ruby/src/abi.rs
-  file 368 12057 src/backends/ruby/src/lib.rs
+  file 373 12440 src/backends/ruby/src/lib.rs
     import self::abi
     import self::shim
   file 104 3842 src/backends/ruby/src/shim.rs
@@ -5771,8 +5762,7 @@ district press
   file 228 5703 tests/repl_test.rs
   file 151 5771 tests/reproducibility_test.rs
   file 301 10269 tests/resolve_test.rs
-  file 63 1599 tests/rho_test.rs
-  file 578 20387 tests/shim_test.rs
+  file 50 1272 tests/rho_test.rs
   file 799 32095 tests/wasm_lower_test.rs
 
 district press-rs-lib
@@ -6536,9 +6526,9 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 416
+  size 417
   branch main
-  pushed 2026-12-17T06:15:27Z
+  pushed 2026-12-17T13:34:21Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
