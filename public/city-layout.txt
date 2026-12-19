@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-18T23:26:10Z
-districts 17
-buildings 3390
+updated 2026-12-19T12:13:09Z
+districts 16
+buildings 3372
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 115
+  size 116
   branch main
-  pushed 2026-12-18T23:26:10Z
+  pushed 2026-12-19T08:27:25Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 194 tamagotchi-state.json
-  file 61 5163 tamagotchi.svg
+  file 12 195 tamagotchi-state.json
+  file 57 4902 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5257,20 +5257,20 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21804
+  size 21800
   branch master
-  pushed 2026-12-18T19:45:07Z
+  pushed 2026-12-19T12:13:09Z
   fork false
   url https://github.com/press-lang/press
-  files 383
-  lines 56042
+  files 388
+  lines 59467
   file 106 3008 .github/scripts/build-deb.sh
   file 118 4223 .github/scripts/check-no-c.sh
   file 175 6151 .github/workflows/build-compiler-rho.yml
   file 147 4730 .github/workflows/build.yml
   file 71 2555 .github/workflows/sanitizers.yml
   file 106 4051 .github/workflows/test.yml
-  file 108 2441 .gitignore
+  file 125 2725 .gitignore
   file 361 17956 BENCH.md
   file 15 463 bench/c/alloc_loop.c
   file 9 285 bench/c/fannkuch.c
@@ -5296,7 +5296,8 @@ district press
   file 98 5824 docs/dependency-licence-review.md
   file 61 3493 docs/lto-gate.md
   file 45 1920 docs/no-c-spike-a-precheck.md
-  file 75 3981 docs/wasm-aot.md
+  file 93 5232 docs/wasm-aot.md
+  file 204 10371 docs/wasm-every-language-plan.md
   file 99 6180 docs/wasm-llvm-spike-2.md
   file 74 3314 docs/wasm-llvm-spike.md
   file 7 136 ecosystems/c.toml
@@ -5304,21 +5305,21 @@ district press
   file 8 178 ecosystems/csharp.toml
   file 2 31 ecosystems/custom.toml
   file 9 253 ecosystems/go.toml
-  file 17 514 ecosystems/java.toml
-  file 20 704 ecosystems/javascript.toml
-  file 16 464 ecosystems/kotlin.toml
-  file 18 526 ecosystems/lua.toml
+  file 21 635 ecosystems/java.toml
+  file 25 893 ecosystems/javascript.toml
+  file 20 587 ecosystems/kotlin.toml
+  file 22 694 ecosystems/lua.toml
   file 8 164 ecosystems/php.toml
   file 9 274 ecosystems/python-binary.toml
   file 9 267 ecosystems/python-wheel.toml
-  file 22 807 ecosystems/python.toml
-  file 27 1107 ecosystems/ruby.toml
+  file 27 990 ecosystems/python.toml
+  file 31 1274 ecosystems/ruby.toml
   file 9 282 ecosystems/rust.toml
   file 7 133 ecosystems/swift.toml
-  file 9 236 ecosystems/typescript.toml
+  file 16 505 ecosystems/typescript.toml
   file 15 650 ecosystems/wasm-aot.toml
   file 11 426 ecosystems/wasm.toml
-  file 11 393 ecosystems/worker.toml
+  file 15 575 ecosystems/worker.toml
   file 61 1789 install.sh
   file 21 1072 LICENSE
   file 4 105 license/.gitignore
@@ -5523,7 +5524,7 @@ district press
   file 30 1549 license/system/zstd/LICENSE
   file 569 26645 license/tools/generate_licenses.py
   file 270 8476 llvm.sh
-  file 544 29138 README.md
+  file 567 30610 README.md
   file 11 147 rho.list
   file 3 67 rust-toolchain.toml
   file 301 10615 src/abi.rs
@@ -5584,6 +5585,7 @@ district press
   file 94 3048 src/backends/worker/src/shim.rs
     import crate::abi
   file 129 5200 src/bench_bin.rs
+  file 133 4348 src/bin/wasm_frontend_default.rs
   file 524 20828 src/codegen/analysis.rs
   file 464 19820 src/codegen/arc.rs
   file 505 19954 src/codegen/arr.rs
@@ -5611,7 +5613,7 @@ district press
   file 111 4667 src/codegen/runtime.rs
   file 511 19186 src/codegen/shim_runtime.rs
   file 218 8302 src/codegen/util.rs
-  file 437 17219 src/ecosystem.rs
+  file 541 21307 src/ecosystem.rs
   file 95 3614 src/emit.rs
   file 477 17135 src/environment.rs
   file 525 20466 src/eval.rs
@@ -5619,7 +5621,7 @@ district press
     import crate::parser::Environment
     import crate::value
   file 258 7738 src/expr.rs
-  file 22 585 src/lib.rs
+  file 23 607 src/lib.rs
     import self::abi
     import self::codegen
     import self::ecosystem
@@ -5634,13 +5636,14 @@ district press
     import self::rho_scan
     import self::value
     import self::wasm_lower
+    import self::wasm_runtime
   file 311 11088 src/linker.rs
   file 185 6769 src/main.rs
   file 294 9698 src/parser/control.rs
   file 127 4323 src/parser/decls.rs
   file 384 12899 src/parser/exprs.rs
   file 161 5766 src/parser/lang.rs
-  file 69 2051 src/parser/lines.rs
+  file 69 2038 src/parser/lines.rs
   file 165 5350 src/parser/literals.rs
   file 17 267 src/parser/mod.rs
     import crate::expr
@@ -5697,7 +5700,7 @@ district press
   file 504 14753 src/rho_agent.rs
   file 524 19917 src/rho_bridge.rs
     import crate::rho_permissions
-  file 397 15000 src/rho_dictionary.rs
+  file 398 15079 src/rho_dictionary.rs
   file 374 12523 src/rho_permissions.rs
   file 30 941 src/rho_plugin.rs
   file 260 9287 src/rho_scan.rs
@@ -5723,7 +5726,7 @@ district press
   file 527 17125 src/rho_ui/progress.rs
   file 252 7879 src/rho_ui/prompt.rs
     import crate::rho_dictionary::AgentOption
-  file 304 10623 src/rho.rs
+  file 324 11333 src/rho.rs
     import self::rho_agent
     import self::rho_bridge
     import self::rho_dictionary
@@ -5741,10 +5744,11 @@ district press
     import crate::rho_dictionary
     import crate::rho_ui::PromptRequest
   file 26 880 src/rho/manage.rs
-  file 129 4964 src/rho/project.rs
-  file 146 4722 src/rho/toolchains.rs
+  file 156 5967 src/rho/project.rs
+  file 161 5836 src/rho/toolchains.rs
   file 162 5004 src/value.rs
-  file 5513 224636 src/wasm_lower.rs
+  file 7791 324316 src/wasm_lower.rs
+  file 153 6265 src/wasm_runtime.rs
   file 258 10001 tests/arc_test.rs
   file 529 16393 tests/codegen_test.rs
   file 285 9543 tests/fixtures/plugin_fixture.py
@@ -5768,64 +5772,13 @@ district press
   file 35 841 tests/parser_eval_test/truthy.rs
     import super::helpers
   file 116 4156 tests/pressui_test.rs
+  file 120 3566 tests/registry_wasm_frontend_all_test.rs
+  file 106 3448 tests/registry_wasm_frontend_build_test.rs
   file 228 5731 tests/repl_test.rs
   file 151 5771 tests/reproducibility_test.rs
   file 301 10269 tests/resolve_test.rs
   file 50 1272 tests/rho_test.rs
-  file 799 32095 tests/wasm_lower_test.rs
-
-district press-rs-lib
-  description 
-  language Rust
-  stars 0
-  forks 0
-  size 44
-  branch main
-  pushed 2026-12-13T15:38:54Z
-  fork false
-  url https://github.com/press-lang/press-rs-lib
-  files 23
-  lines 2947
-  file 56 1380 .github/workflows/test.yml
-  file 12 176 .gitignore
-  file 6 180 .idea/vcs.xml
-  file 123 5614 .idea/workspace.xml
-  file 14 260 Cargo.toml
-  file 21 1072 LICENSE
-  file 4 105 license/.gitignore
-  file 27 1147 license/INDEX.md
-  file 19 767 license/README.md
-  file 390 15504 license/tools/generate_licenses.py
-  file 163 7181 PROTOCOL.md
-  file 78 3201 README.md
-  file 3 67 rust-toolchain.toml
-  file 137 4610 src/acp.rs
-  file 95 3022 src/bin/hello_plugin.rs
-  file 392 13581 src/bridge.rs
-    import crate::acp::McpBridge
-  file 46 1536 src/call.rs
-    import crate::value
-  file 56 1628 src/lib.rs
-    import self::acp
-    import self::bridge
-    import self::protocol
-    import self::call
-    import self::plugin
-    import self::runtime
-    import self::value
-  file 161 5893 src/plugin.rs
-    import crate::call
-    import crate::runtime
-    import crate::value
-  file 311 9142 src/protocol.rs
-    import crate::Value
-  file 346 11874 src/runtime.rs
-    import crate::call::Handler
-    import crate::protocol
-    import crate::value
-  file 197 5089 src/value.rs
-    import crate::protocol::PROTOCOL_VERSION
-  file 290 8166 tests/hello_plugin_test.rs
+  file 967 39433 tests/wasm_lower_test.rs
 
 district pressUI
   description 
@@ -6466,7 +6419,7 @@ district project-metropolis
   forks 0
   size 422
   branch main
-  pushed 2026-12-18T22:14:56Z
+  pushed 2026-12-19T05:31:47Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
