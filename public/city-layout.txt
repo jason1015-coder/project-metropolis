@@ -11,7 +11,7 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-20T22:50:24Z
+updated 2026-12-21T15:30:55Z
 districts 16
 buildings 3348
 
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 126
+  size 127
   branch main
-  pushed 2026-12-20T22:50:24Z
+  pushed 2026-12-21T07:53:12Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 194 tamagotchi-state.json
-  file 61 5163 tamagotchi.svg
+  file 12 195 tamagotchi-state.json
+  file 57 4902 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5257,24 +5257,24 @@ district press
   language Rust
   stars 1
   forks 0
-  size 22147
+  size 21926
   branch master
-  pushed 2026-12-20T12:58:20Z
+  pushed 2026-12-21T15:30:55Z
   fork false
   url https://github.com/press-lang/press
   files 364
-  lines 60709
+  lines 67586
   file 106 3008 .github/scripts/build-deb.sh
   file 73 1765 .github/scripts/build-pacman.sh
   file 85 2044 .github/scripts/build-rpm.sh
   file 118 4237 .github/scripts/check-no-c.sh
   file 30 863 .github/scripts/install-llvm21.sh
-  file 321 11051 .github/workflows/build-compiler-rho.yml
-  file 264 8487 .github/workflows/build.yml
+  file 386 13630 .github/workflows/build-compiler-rho.yml
+  file 375 12701 .github/workflows/build.yml
   file 71 2555 .github/workflows/sanitizers.yml
-  file 159 5647 .github/workflows/test.yml
-  file 125 2725 .gitignore
-  file 404 19884 BENCH.md
+  file 270 9905 .github/workflows/test.yml
+  file 133 3057 .gitignore
+  file 440 21327 BENCH.md
   file 15 463 bench/c/alloc_loop.c
   file 9 285 bench/c/fannkuch.c
   file 8 169 bench/c/inc.c
@@ -5283,44 +5283,36 @@ district press
   file 8 185 bench/c/seq.c
   file 6 103 bench/c/startup.c
   file 20 728 bench/compile_helper.rs
-  file 8 510 bench/fixtures/alloc_loop.pressl
-  file 3 158 bench/fixtures/fannkuch.pressl
-  file 3 151 bench/fixtures/inc.pressl
-  file 6 518 bench/fixtures/nbody.pressl
+  file 8 512 bench/fixtures/alloc_loop.pressl
+  file 3 160 bench/fixtures/fannkuch.pressl
+  file 3 153 bench/fixtures/inc.pressl
+  file 6 524 bench/fixtures/nbody.pressl
   file 3 21 bench/fixtures/rho.list
-  file 8 535 bench/fixtures/seq_arr.pressl
-  file 3 143 bench/fixtures/seq.pressl
+  file 8 539 bench/fixtures/seq_arr.pressl
+  file 3 145 bench/fixtures/seq.pressl
   file 2 56 bench/fixtures/startup.pressl
   file 117 3447 bench/run.sh
-  file 77 3002 build.rs
+  file 96 3940 build.rs
   file 65 1633 Cargo.toml
   file 17 625 dist-workspace.toml
-  file 52 2709 docs/d4-canonical-pressui.md
-  file 73 4260 docs/dependency-licence-review.md
-  file 61 3485 docs/lto-gate.md
-  file 45 1920 docs/no-c-spike-a-precheck.md
-  file 97 5448 docs/wasm-aot.md
-  file 274 12572 docs/wasm-every-language-plan.md
-  file 99 6180 docs/wasm-llvm-spike-2.md
-  file 74 3314 docs/wasm-llvm-spike.md
   file 15 493 ecosystems/c.toml
   file 15 500 ecosystems/cpp.toml
-  file 16 545 ecosystems/csharp.toml
+  file 16 546 ecosystems/csharp.toml
   file 17 612 ecosystems/go.toml
   file 23 909 ecosystems/java.toml
   file 24 974 ecosystems/javascript.toml
   file 22 861 ecosystems/kotlin.toml
   file 24 968 ecosystems/lua.toml
   file 16 525 ecosystems/php.toml
-  file 17 648 ecosystems/python-binary.toml
-  file 17 640 ecosystems/python-wheel.toml
+  file 17 655 ecosystems/python-binary.toml
+  file 17 646 ecosystems/python-wheel.toml
   file 28 1153 ecosystems/python.toml
   file 29 1319 ecosystems/ruby.toml
   file 17 645 ecosystems/rust.toml
-  file 15 498 ecosystems/swift.toml
+  file 16 520 ecosystems/swift.toml
   file 23 944 ecosystems/typescript.toml
   file 15 650 ecosystems/wasm-aot.toml
-  file 101 3124 install.sh
+  file 952 30654 install.sh
   file 21 1072 LICENSE
   file 4 105 license/.gitignore
   file 176 9899 license/crates/allocator-api2-0.2.22/LICENSE-APACHE
@@ -5524,27 +5516,30 @@ district press
   file 30 1549 license/system/zstd/LICENSE
   file 568 26572 license/tools/generate_licenses.py
   file 270 8476 llvm.sh
-  file 607 32739 README.md
+  file 41 1661 README.md
   file 11 147 rho.list
   file 3 67 rust-toolchain.toml
   file 295 10398 src/abi.rs
     import crate::ecosystem
     import crate::value
+  file 477 18978 src/auto_steal.rs
+    import crate::expr::Expr
   file 15 713 src/backends/wasm-aot/bootstrap.wat
-  file 129 5200 src/bench_bin.rs
-  file 423 14851 src/bin/press_wasm_frontend.rs
+  file 134 5431 src/bench_bin.rs
+  file 427 14911 src/bin/press_wasm_frontend.rs
   file 136 4336 src/bin/wasm_frontend_default.rs
-  file 173 6053 src/bridge_scripts.rs
-  file 767 29887 src/bridge.rs
-  file 569 22819 src/codegen/analysis.rs
-  file 466 19897 src/codegen/arc.rs
-  file 505 19954 src/codegen/arr.rs
-  file 543 23602 src/codegen/calls.rs
-  file 557 23761 src/codegen/core.rs
-  file 288 11640 src/codegen/expr_calls.rs
-  file 352 14853 src/codegen/expr_control.rs
-  file 223 9423 src/codegen/exprs.rs
-  file 217 9462 src/codegen/mod.rs
+  file 360 16377 src/bridge_loaders/PressBridge.java
+  file 946 33317 src/bridge_scripts.rs
+  file 749 27035 src/bridge.rs
+  file 599 24121 src/codegen/analysis.rs
+  file 485 20694 src/codegen/arc.rs
+  file 741 30283 src/codegen/arr.rs
+  file 580 24983 src/codegen/calls.rs
+  file 564 24114 src/codegen/core.rs
+  file 299 12095 src/codegen/expr_calls.rs
+  file 367 15405 src/codegen/expr_control.rs
+  file 333 14137 src/codegen/exprs.rs
+  file 232 10032 src/codegen/mod.rs
     import crate::expr
     import crate::value
     import self::analysis
@@ -5555,24 +5550,27 @@ district press
     import self::expr_control
     import self::expr_calls
     import self::exprs
+    import self::plugin_server
     import self::program
     import self::runtime
     import self::shim_runtime
     import self::util
-  file 341 14648 src/codegen/program.rs
+  file 160 6036 src/codegen/plugin_server.rs
+  file 346 14828 src/codegen/program.rs
   file 111 4667 src/codegen/runtime.rs
   file 511 19186 src/codegen/shim_runtime.rs
-  file 226 8544 src/codegen/util.rs
-  file 566 22182 src/ecosystem.rs
-  file 95 3614 src/emit.rs
+  file 241 8991 src/codegen/util.rs
+  file 574 22533 src/ecosystem.rs
+  file 164 6065 src/emit.rs
   file 489 17710 src/environment.rs
-  file 567 21994 src/eval.rs
+  file 873 35096 src/eval.rs
     import crate::expr
     import crate::parser::Environment
     import crate::value
-  file 277 8313 src/expr.rs
-  file 26 664 src/lib.rs
+  file 300 9392 src/expr.rs
+  file 29 715 src/lib.rs
     import self::abi
+    import self::auto_steal
     import self::bridge
     import self::bridge_scripts
     import self::codegen
@@ -5587,17 +5585,19 @@ district press
     import self::resolve
     import self::rho_scan
     import self::runtime
+    import self::sha256
+    import self::types
     import self::value
     import self::wasm_lower
     import self::wasm_runtime
-  file 371 12982 src/linker.rs
-  file 205 7589 src/main.rs
-  file 298 10052 src/parser/control.rs
-  file 255 8404 src/parser/decls.rs
-  file 384 13044 src/parser/exprs.rs
-  file 171 6220 src/parser/lang.rs
+  file 998 35097 src/linker.rs
+  file 205 7557 src/main.rs
+  file 300 10076 src/parser/control.rs
+  file 267 9006 src/parser/decls.rs
+  file 524 17991 src/parser/exprs.rs
+  file 203 7449 src/parser/lang.rs
   file 89 2937 src/parser/lines.rs
-  file 176 5831 src/parser/literals.rs
+  file 277 8967 src/parser/literals.rs
   file 17 267 src/parser/mod.rs
     import crate::expr
     import self::lines
@@ -5606,10 +5606,10 @@ district press
     import self::lang
     import self::exprs
     import self::decls
-  file 335 12088 src/plugins/install.rs
+  file 373 13243 src/plugins/install.rs
   file 202 7495 src/plugins/lock.rs
-  file 349 12485 src/plugins/manifest.rs
-  file 75 2910 src/plugins/mod.rs
+  file 412 15285 src/plugins/manifest.rs
+  file 78 3096 src/plugins/mod.rs
     import crate::ecosystem
     import crate::environment::EnvironmentStore
     import self::install
@@ -5618,57 +5618,65 @@ district press
     import self::store
     import self::wire
   file 180 6276 src/plugins/store.rs
-  file 278 9878 src/plugins/wire.rs
-  file 109 3367 src/press_shim.h
+  file 259 9218 src/plugins/wire.rs
+  file 110 3408 src/press_shim.h
   file 25 1032 src/press-rt/build.rs
   file 37 1219 src/press-rt/Cargo.toml
   file 8 274 src/press-rt/empty_plugins_gen.rs
-  file 352 12156 src/press-rt/src/arc.rs
+  file 786 27837 src/press-rt/src/arc.rs
     import self::leak
     import self::tests
-  file 92 2615 src/press-rt/src/arc/leak.rs
-  file 316 10287 src/press-rt/src/arc/tests.rs
-  file 506 16698 src/press-rt/src/bridge.rs
+  file 92 2570 src/press-rt/src/arc/leak.rs
+  file 487 17734 src/press-rt/src/arc/tests.rs
+    import crate::value
+  file 732 24942 src/press-rt/src/bridge.rs
     import crate::bridge_scripts
     import crate::sys
     import crate::value
-  file 242 8551 src/press-rt/src/lib.rs
+  file 346 12074 src/press-rt/src/lib.rs
     import crate::value
     import crate::wire
     import self::arc
     import self::bridge
     import self::bridge_scripts
     import self::plugin
+    import self::plugin_server
     import self::sys
     import self::value
     import self::wire
-  file 451 16320 src/press-rt/src/plugin.rs
+  file 214 7835 src/press-rt/src/plugin_server.rs
+    import crate::sys::c_str
+    import crate::value
+    import crate::wire
+  file 461 16663 src/press-rt/src/plugin.rs
     import crate::sys
     import crate::value
     import crate::wire
     import crate::PressPluginDesc
-  file 64 2238 src/press-rt/src/sys.rs
-  file 46 1540 src/press-rt/src/value.rs
-  file 308 9662 src/press-rt/src/wire.rs
+  file 109 3869 src/press-rt/src/sys.rs
+  file 48 1615 src/press-rt/src/value.rs
+  file 433 14581 src/press-rt/src/wire.rs
     import crate::sys
+    import crate::arc
     import crate::value
   file 8 431 src/probe_main.rs
   file 8 426 src/probe.rs
-  file 482 17031 src/resolve.rs
+  file 535 19081 src/resolve.rs
     import crate::expr::Expr
-  file 504 14753 src/rho_agent.rs
+  file 505 14770 src/rho_agent.rs
   file 524 19917 src/rho_bridge.rs
     import crate::rho_permissions
-  file 398 15083 src/rho_dictionary.rs
+  file 421 16599 src/rho_dictionary.rs
   file 374 12523 src/rho_permissions.rs
   file 30 941 src/rho_plugin.rs
-  file 272 9719 src/rho_scan.rs
+  file 516 18431 src/rho_scan.rs
+    import crate::auto_steal
     import crate::ecosystem::RhoEntry
     import crate::expr::Expr
   file 74 2830 src/rho_ui/agent_browser.rs
   file 222 7679 src/rho_ui/environment.rs
   file 79 2863 src/rho_ui/manage.rs
-  file 512 16057 src/rho_ui/menu.rs
+  file 514 16149 src/rho_ui/menu.rs
   file 177 5853 src/rho_ui/mod.rs
     import crate::rho_agent::AgentEntry
     import crate::rho_plugin::pin_hint
@@ -5685,7 +5693,7 @@ district press
   file 527 17125 src/rho_ui/progress.rs
   file 252 7879 src/rho_ui/prompt.rs
     import crate::rho_dictionary::AgentOption
-  file 368 13051 src/rho.rs
+  file 373 13342 src/rho.rs
     import self::rho_agent
     import self::rho_bridge
     import self::rho_dictionary
@@ -5703,23 +5711,27 @@ district press
     import crate::rho_dictionary
     import crate::rho_ui::PromptRequest
   file 26 880 src/rho/manage.rs
-  file 214 8436 src/rho/project.rs
-  file 161 5836 src/rho/toolchains.rs
-  file 534 19473 src/runtime.rs
+  file 252 10158 src/rho/project.rs
+  file 480 16129 src/rho/toolchains.rs
+  file 515 18869 src/runtime.rs
     import crate::ecosystem::RuntimePin
     import crate::environment::EnvironmentStore
-  file 162 5004 src/value.rs
+  file 200 6874 src/sha256.rs
+  file 595 20294 src/types.rs
+    import crate::expr
+  file 174 5612 src/value.rs
   file 8853 369643 src/wasm_lower.rs
   file 446 20692 src/wasm_runtime.rs
-  file 258 10035 tests/arc_test.rs
-  file 534 16491 tests/codegen_test.rs
+  file 12 365 tests_ptest/main.rs
+  file 277 10326 tests/arc_test.rs
+  file 555 17368 tests/codegen_test.rs
   file 285 9543 tests/fixtures/plugin_fixture.py
   file 276 9747 tests/import_all_languages_test.rs
-  file 454 13484 tests/parser_eval_test/eval.rs
+  file 736 23663 tests/parser_eval_test/eval.rs
     import super::helpers
   file 57 1683 tests/parser_eval_test/foreign.rs
     import super::helpers
-  file 44 1389 tests/parser_eval_test/helpers.rs
+  file 50 1557 tests/parser_eval_test/helpers.rs
   file 10 247 tests/parser_eval_test/main.rs
     import self::eval
     import self::foreign
@@ -5729,17 +5741,18 @@ district press
     import self::truthy
   file 68 2137 tests/parser_eval_test/misc.rs
     import super::helpers
-  file 377 11946 tests/parser_eval_test/parse.rs
+  file 377 11947 tests/parser_eval_test/parse.rs
     import super::helpers
   file 35 841 tests/parser_eval_test/truthy.rs
     import super::helpers
   file 116 4166 tests/pressui_test.rs
-  file 197 6447 tests/registry_wasm_frontend_all_test.rs
-  file 183 6036 tests/registry_wasm_frontend_build_test.rs
-  file 228 5745 tests/repl_test.rs
-  file 151 5783 tests/reproducibility_test.rs
-  file 313 10712 tests/resolve_test.rs
-  file 50 1274 tests/rho_test.rs
+  file 198 6461 tests/registry_wasm_frontend_all_test.rs
+  file 184 6051 tests/registry_wasm_frontend_build_test.rs
+  file 228 5753 tests/repl_test.rs
+  file 152 5797 tests/reproducibility_test.rs
+  file 349 11985 tests/resolve_test.rs
+  file 98 2812 tests/rho_test.rs
+  file 115 4251 tests/target32_test.rs
   file 1353 61748 tests/wasm_lower_test.rs
 
 district pressUI
@@ -6379,9 +6392,9 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 436
+  size 437
   branch main
-  pushed 2026-12-20T21:49:22Z
+  pushed 2026-12-21T05:58:14Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
@@ -6427,17 +6440,17 @@ district scriptura
   language C++
   stars 7
   forks 2
-  size 66852
+  size 66854
   branch main
-  pushed 2026-11-23T19:05:15Z
+  pushed 2026-12-21T10:07:51Z
   fork false
   url https://github.com/jason1015-coder/scriptura
   files 256
-  lines 45812
+  lines 45819
   file 32 708 .github/ISSUE_TEMPLATE/bug_report.md
   file 10 126 .github/ISSUE_TEMPLATE/custom.md
   file 20 595 .github/ISSUE_TEMPLATE/feature_request.md
-  file 311 10822 .github/workflows/build.yml
+  file 318 11165 .github/workflows/build.yml
   file 214 8330 .github/workflows/deploy.yml
   file 98 3572 .github/workflows/dev-release.yml
   file 154 5614 .github/workflows/test.yml
