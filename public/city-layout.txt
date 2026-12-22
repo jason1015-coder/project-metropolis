@@ -11,7 +11,7 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-21T15:30:55Z
+updated 2026-12-21T23:45:09Z
 districts 16
 buildings 3348
 
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 127
+  size 130
   branch main
-  pushed 2026-12-21T07:53:12Z
+  pushed 2026-12-21T23:45:09Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 670
+  lines 674
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 195 tamagotchi-state.json
-  file 57 4902 tamagotchi.svg
+  file 12 194 tamagotchi-state.json
+  file 61 5163 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5257,13 +5257,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 21926
+  size 21998
   branch master
-  pushed 2026-12-21T15:30:55Z
+  pushed 2026-12-21T20:22:36Z
   fork false
   url https://github.com/press-lang/press
   files 364
-  lines 67586
+  lines 68229
   file 106 3008 .github/scripts/build-deb.sh
   file 73 1765 .github/scripts/build-pacman.sh
   file 85 2044 .github/scripts/build-rpm.sh
@@ -5295,22 +5295,22 @@ district press
   file 96 3940 build.rs
   file 65 1633 Cargo.toml
   file 17 625 dist-workspace.toml
-  file 15 493 ecosystems/c.toml
-  file 15 500 ecosystems/cpp.toml
-  file 16 546 ecosystems/csharp.toml
-  file 17 612 ecosystems/go.toml
-  file 23 909 ecosystems/java.toml
-  file 24 974 ecosystems/javascript.toml
-  file 22 861 ecosystems/kotlin.toml
-  file 24 968 ecosystems/lua.toml
-  file 16 525 ecosystems/php.toml
-  file 17 655 ecosystems/python-binary.toml
-  file 17 646 ecosystems/python-wheel.toml
-  file 28 1153 ecosystems/python.toml
-  file 29 1319 ecosystems/ruby.toml
-  file 17 645 ecosystems/rust.toml
-  file 16 520 ecosystems/swift.toml
-  file 23 944 ecosystems/typescript.toml
+  file 17 1200 ecosystems/c.toml
+  file 17 1207 ecosystems/cpp.toml
+  file 18 838 ecosystems/csharp.toml
+  file 18 671 ecosystems/go.toml
+  file 25 1225 ecosystems/java.toml
+  file 25 1083 ecosystems/javascript.toml
+  file 24 1177 ecosystems/kotlin.toml
+  file 25 1111 ecosystems/lua.toml
+  file 18 795 ecosystems/php.toml
+  file 18 711 ecosystems/python-binary.toml
+  file 18 702 ecosystems/python-wheel.toml
+  file 29 1209 ecosystems/python.toml
+  file 30 1375 ecosystems/ruby.toml
+  file 18 761 ecosystems/rust.toml
+  file 18 750 ecosystems/swift.toml
+  file 24 1053 ecosystems/typescript.toml
   file 15 650 ecosystems/wasm-aot.toml
   file 952 30654 install.sh
   file 21 1072 LICENSE
@@ -5528,9 +5528,9 @@ district press
   file 134 5431 src/bench_bin.rs
   file 427 14911 src/bin/press_wasm_frontend.rs
   file 136 4336 src/bin/wasm_frontend_default.rs
-  file 360 16377 src/bridge_loaders/PressBridge.java
-  file 946 33317 src/bridge_scripts.rs
-  file 749 27035 src/bridge.rs
+  file 389 17675 src/bridge_loaders/PressBridge.java
+  file 1146 41789 src/bridge_scripts.rs
+  file 814 30188 src/bridge.rs
   file 599 24121 src/codegen/analysis.rs
   file 485 20694 src/codegen/arc.rs
   file 741 30283 src/codegen/arr.rs
@@ -5560,7 +5560,7 @@ district press
   file 111 4667 src/codegen/runtime.rs
   file 511 19186 src/codegen/shim_runtime.rs
   file 241 8991 src/codegen/util.rs
-  file 574 22533 src/ecosystem.rs
+  file 601 23687 src/ecosystem.rs
   file 164 6065 src/emit.rs
   file 489 17710 src/environment.rs
   file 873 35096 src/eval.rs
@@ -5629,7 +5629,7 @@ district press
   file 92 2570 src/press-rt/src/arc/leak.rs
   file 487 17734 src/press-rt/src/arc/tests.rs
     import crate::value
-  file 732 24942 src/press-rt/src/bridge.rs
+  file 764 26350 src/press-rt/src/bridge.rs
     import crate::bridge_scripts
     import crate::sys
     import crate::value
@@ -5661,7 +5661,7 @@ district press
     import crate::value
   file 8 431 src/probe_main.rs
   file 8 426 src/probe.rs
-  file 535 19081 src/resolve.rs
+  file 543 19359 src/resolve.rs
     import crate::expr::Expr
   file 505 14770 src/rho_agent.rs
   file 524 19917 src/rho_bridge.rs
@@ -5669,7 +5669,7 @@ district press
   file 421 16599 src/rho_dictionary.rs
   file 374 12523 src/rho_permissions.rs
   file 30 941 src/rho_plugin.rs
-  file 516 18431 src/rho_scan.rs
+  file 605 21391 src/rho_scan.rs
     import crate::auto_steal
     import crate::ecosystem::RhoEntry
     import crate::expr::Expr
@@ -5711,8 +5711,8 @@ district press
     import crate::rho_dictionary
     import crate::rho_ui::PromptRequest
   file 26 880 src/rho/manage.rs
-  file 252 10158 src/rho/project.rs
-  file 480 16129 src/rho/toolchains.rs
+  file 260 10552 src/rho/project.rs
+  file 642 22760 src/rho/toolchains.rs
   file 515 18869 src/runtime.rs
     import crate::ecosystem::RuntimePin
     import crate::environment::EnvironmentStore
@@ -6392,20 +6392,20 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 437
+  size 439
   branch main
-  pushed 2026-12-21T05:58:14Z
+  pushed 2026-12-21T15:53:07Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
-  lines 8009
+  lines 8022
   file 15 859 .github/FUNDING.yml
   file 32 1107 .github/workflows/city-layout.yml
   file 26 679 .github/workflows/deploy.yml
   file 7 60 .gitignore
   file 19 726 index.html
   file 25 675 package.json
-  file 7788 308973 public/city-layout.txt
+  file 7801 309307 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 2858 README.md
   file 3 100 src/main.tsx
