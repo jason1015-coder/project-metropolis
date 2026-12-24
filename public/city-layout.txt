@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-23T23:19:55Z
+updated 2026-12-24T18:50:30Z
 districts 16
-buildings 3884
+buildings 3384
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 92
+  size 95
   branch main
-  pushed 2026-12-23T22:14:19Z
+  pushed 2026-12-24T16:45:12Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 194 tamagotchi-state.json
-  file 61 5169 tamagotchi.svg
+  file 12 195 tamagotchi-state.json
+  file 57 4908 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5254,48 +5254,71 @@ district particle-game
 
 district press
   description 
-  language C
+  language Rust
   stars 1
   forks 0
-  size 87568
+  size 88908
   branch master
-  pushed 2026-12-23T16:49:07Z
+  pushed 2026-12-24T18:50:30Z
   fork false
   url https://github.com/press-lang/press
-  files 900
-  lines 227417
+  files 400
+  lines 87718
   file 106 3008 .github/scripts/build-deb.sh
   file 73 1765 .github/scripts/build-pacman.sh
   file 85 2044 .github/scripts/build-rpm.sh
-  file 128 4757 .github/scripts/check-no-c.sh
-  file 306 10181 .github/workflows/build-compiler-rho.yml
+  file 127 4576 .github/scripts/check-no-c.sh
+  file 30 863 .github/scripts/install-llvm21.sh
+  file 305 10112 .github/workflows/build-compiler-rho.yml
   file 285 8928 .github/workflows/build.yml
   file 71 2085 .github/workflows/ci-images.yml
   file 91 3739 .github/workflows/sanitizers.yml
-  file 265 8922 .github/workflows/test.yml
-  file 141 3200 .gitignore
+  file 265 8704 .github/workflows/test.yml
+  file 142 3236 .gitignore
   file 440 21327 BENCH.md
+  file 20 728 bench/compile_helper.rs
+  file 8 512 bench/fixtures/alloc_loop.pressl
+  file 3 160 bench/fixtures/fannkuch.pressl
+  file 3 153 bench/fixtures/inc.pressl
+  file 6 524 bench/fixtures/nbody.pressl
+  file 3 21 bench/fixtures/rho.list
+  file 8 539 bench/fixtures/seq_arr.pressl
+  file 3 145 bench/fixtures/seq.pressl
+  file 2 56 bench/fixtures/startup.pressl
   file 117 3447 bench/run.sh
-  file 206 8632 build.rs
+  file 222 9230 build.rs
   file 67 1721 Cargo.toml
+  file 17 625 dist-workspace.toml
+  file 19 700 docker/ci/arch.Dockerfile
+  file 23 905 docker/ci/fedora.Dockerfile
   file 31 1124 docker/ci/ubuntu-32bit.Dockerfile
-  file 83 4345 docker/ci/ubuntu.Dockerfile
+  file 68 3382 docker/ci/ubuntu.Dockerfile
   file 85 4686 docs/GUEST-ABI-V1.md
-  file 40 3489 docs/RUNTIME-DIGESTS.md
-  file 282 20066 docs/SUPPORT-MATRIX.md
+  file 304 19536 docs/SUPPORT-MATRIX.md
   file 18 1148 ecosystems/c.toml
   file 18 1155 ecosystems/cpp.toml
+  file 19 789 ecosystems/csharp.toml
+  file 21 765 ecosystems/go.toml
   file 26 1170 ecosystems/java.toml
   file 26 1029 ecosystems/javascript.toml
   file 25 1122 ecosystems/kotlin.toml
   file 26 1055 ecosystems/lua.toml
+  file 21 903 ecosystems/php.toml
+  file 19 663 ecosystems/python-binary.toml
+  file 19 654 ecosystems/python-wheel.toml
   file 30 1157 ecosystems/python.toml
   file 32 1360 ecosystems/ruby.toml
+  file 19 719 ecosystems/rust.toml
+  file 22 934 ecosystems/swift.toml
+  file 25 999 ecosystems/typescript.toml
+  file 15 650 ecosystems/wasm-aot.toml
   file 952 30654 install.sh
   file 21 1072 LICENSE
+  file 4 105 license/.gitignore
   file 176 9899 license/crates/allocator-api2-0.2.22/LICENSE-APACHE
   file 23 1046 license/crates/allocator-api2-0.2.22/LICENSE-MIT
   file 176 9723 license/crates/anyhow-1.0.105/LICENSE-APACHE
+  file 23 1023 license/crates/anyhow-1.0.105/LICENSE-MIT
   file 201 10847 license/crates/arbitrary-1.5.0/LICENSE-APACHE
   file 27 1074 license/crates/arbitrary-1.5.0/LICENSE-MIT
   file 201 10847 license/crates/bitflags-2.13.2/LICENSE-APACHE
@@ -5326,6 +5349,8 @@ district press
   file 201 10847 license/crates/errno-0.3.15/LICENSE-APACHE
   file 25 1054 license/crates/errno-0.3.15/LICENSE-MIT
   file 202 11358 license/crates/flagset-0.4.7/LICENSE
+  file 19 856 license/crates/foldhash-0.1.5/LICENSE
+  file 19 856 license/crates/foldhash-0.2.0/LICENSE
   file 201 10847 license/crates/hashbrown-0.15.5/LICENSE-APACHE
   file 25 1060 license/crates/hashbrown-0.15.5/LICENSE-MIT
   file 201 10847 license/crates/hashbrown-0.17.2/LICENSE-APACHE
@@ -5336,24 +5361,31 @@ district press
   file 201 10847 license/crates/indexmap-2.15.0/LICENSE-APACHE
   file 25 1049 license/crates/indexmap-2.15.0/LICENSE-MIT
   file 176 9723 license/crates/indoc-2.0.8/LICENSE-APACHE
+  file 23 1023 license/crates/indoc-2.0.8/LICENSE-MIT
   file 201 11357 license/crates/inkwell_internals-0.16.0/LICENSE
   file 201 11357 license/crates/inkwell-0.11.0/LICENSE
   file 22 1114 license/crates/instability-0.3.14/LICENSE.md
   file 201 10847 license/crates/itertools-0.13.0/LICENSE-APACHE
   file 25 1043 license/crates/itertools-0.13.0/LICENSE-MIT
   file 176 9723 license/crates/itoa-1.0.19/LICENSE-APACHE
+  file 23 1023 license/crates/itoa-1.0.19/LICENSE-MIT
   file 201 10847 license/crates/lazy_static-1.5.1/LICENSE-APACHE
+  file 23 1023 license/crates/lazy_static-1.5.1/LICENSE-MIT
   file 201 10847 license/crates/leb128fmt-0.1.0/LICENSE-APACHE
+  file 23 1023 license/crates/leb128fmt-0.1.0/LICENSE-MIT
   file 176 9723 license/crates/libc-0.2.191/LICENSE-APACHE
   file 25 1066 license/crates/libc-0.2.191/LICENSE-MIT
+  file 29 881 license/crates/linux-raw-sys-0.4.15/COPYRIGHT
   file 201 10847 license/crates/linux-raw-sys-0.4.15/LICENSE-APACHE
   file 220 12243 license/crates/linux-raw-sys-0.4.15/LICENSE-Apache-2.0_WITH_LLVM-exception
+  file 23 1023 license/crates/linux-raw-sys-0.4.15/LICENSE-MIT
   file 19 1058 license/crates/llvm-sys-211.1.2/LICENSE
   file 201 10847 license/crates/lock_api-0.4.14/LICENSE-APACHE
   file 25 1071 license/crates/lock_api-0.4.14/LICENSE-MIT
   file 201 10847 license/crates/log-0.4.35/LICENSE-APACHE
   file 25 1071 license/crates/log-0.4.35/LICENSE-MIT
   file 21 1071 license/crates/lru-0.12.5/LICENSE
+  file 3 126 license/crates/memchr-2.8.3/COPYING
   file 21 1081 license/crates/memchr-2.8.3/LICENSE-MIT
   file 19 1082 license/crates/mio-1.2.5/LICENSE
   file 201 10847 license/crates/parking_lot_core-0.9.12/LICENSE-APACHE
@@ -5361,8 +5393,11 @@ district press
   file 201 10847 license/crates/parking_lot-0.12.5/LICENSE-APACHE
   file 25 1071 license/crates/parking_lot-0.12.5/LICENSE-MIT
   file 176 9723 license/crates/paste-1.0.15/LICENSE-APACHE
+  file 23 1023 license/crates/paste-1.0.15/LICENSE-MIT
   file 176 9723 license/crates/proc-macro2-1.0.107/LICENSE-APACHE
+  file 23 1023 license/crates/proc-macro2-1.0.107/LICENSE-MIT
   file 176 9723 license/crates/quote-1.0.47/LICENSE-APACHE
+  file 23 1023 license/crates/quote-1.0.47/LICENSE-MIT
   file 22 1132 license/crates/ratatui-0.29.0/LICENSE
   file 201 10847 license/crates/rayon-1.12.0/LICENSE-APACHE
   file 25 1071 license/crates/rayon-1.12.0/LICENSE-MIT
@@ -5371,18 +5406,26 @@ district press
   file 22 1076 license/crates/redox_syscall-0.5.18/LICENSE
   file 201 10847 license/crates/regex-lite-0.1.9/LICENSE-APACHE
   file 25 1071 license/crates/regex-lite-0.1.9/LICENSE-MIT
+  file 29 853 license/crates/rustix-0.38.44/COPYRIGHT
   file 201 10847 license/crates/rustix-0.38.44/LICENSE-APACHE
   file 220 12243 license/crates/rustix-0.38.44/LICENSE-Apache-2.0_WITH_LLVM-exception
+  file 23 1023 license/crates/rustix-0.38.44/LICENSE-MIT
   file 176 9723 license/crates/rustversion-1.0.23/LICENSE-APACHE
+  file 23 1023 license/crates/rustversion-1.0.23/LICENSE-MIT
   file 176 9723 license/crates/ryu-1.0.23/LICENSE-APACHE
   file 23 1338 license/crates/ryu-1.0.23/LICENSE-BOOST
   file 201 10847 license/crates/scopeguard-1.2.0/LICENSE-APACHE
   file 25 1097 license/crates/scopeguard-1.2.0/LICENSE-MIT
   file 176 9723 license/crates/semver-1.0.28/LICENSE-APACHE
+  file 23 1023 license/crates/semver-1.0.28/LICENSE-MIT
   file 176 9723 license/crates/serde_core-1.0.229/LICENSE-APACHE
+  file 23 1023 license/crates/serde_core-1.0.229/LICENSE-MIT
   file 176 9723 license/crates/serde_derive-1.0.229/LICENSE-APACHE
+  file 23 1023 license/crates/serde_derive-1.0.229/LICENSE-MIT
   file 176 9723 license/crates/serde_json-1.0.154/LICENSE-APACHE
+  file 23 1023 license/crates/serde_json-1.0.154/LICENSE-MIT
   file 176 9723 license/crates/serde-1.0.229/LICENSE-APACHE
+  file 23 1023 license/crates/serde-1.0.229/LICENSE-MIT
   file 201 10847 license/crates/signal-hook-0.3.18/LICENSE-APACHE
   file 25 1068 license/crates/signal-hook-0.3.18/LICENSE-MIT
   file 201 10847 license/crates/signal-hook-mio-0.2.5/LICENSE-APACHE
@@ -5397,27 +5440,40 @@ district press
   file 21 1072 license/crates/strum_macros-0.26.4/LICENSE
   file 21 1072 license/crates/strum-0.26.3/LICENSE
   file 176 9723 license/crates/syn-2.0.119/LICENSE-APACHE
+  file 23 1023 license/crates/syn-2.0.119/LICENSE-MIT
   file 176 9723 license/crates/syn-3.0.10/LICENSE-APACHE
+  file 23 1023 license/crates/syn-3.0.10/LICENSE-MIT
   file 176 9723 license/crates/thiserror-2.0.21/LICENSE-APACHE
+  file 23 1023 license/crates/thiserror-2.0.21/LICENSE-MIT
   file 176 9723 license/crates/thiserror-impl-2.0.21/LICENSE-APACHE
+  file 23 1023 license/crates/thiserror-impl-2.0.21/LICENSE-MIT
   file 176 9723 license/crates/unicode-ident-1.0.27/LICENSE-APACHE
+  file 23 1023 license/crates/unicode-ident-1.0.27/LICENSE-MIT
   file 39 1995 license/crates/unicode-ident-1.0.27/LICENSE-UNICODE
+  file 7 321 license/crates/unicode-segmentation-1.13.3/COPYRIGHT
   file 201 10847 license/crates/unicode-segmentation-1.13.3/LICENSE-APACHE
   file 25 1071 license/crates/unicode-segmentation-1.13.3/LICENSE-MIT
+  file 7 321 license/crates/unicode-truncate-1.1.0/COPYRIGHT
   file 201 10847 license/crates/unicode-truncate-1.1.0/LICENSE-APACHE
   file 25 1085 license/crates/unicode-truncate-1.1.0/LICENSE-MIT
+  file 7 321 license/crates/unicode-width-0.1.14/COPYRIGHT
   file 201 10847 license/crates/unicode-width-0.1.14/LICENSE-APACHE
   file 25 1071 license/crates/unicode-width-0.1.14/LICENSE-MIT
+  file 7 321 license/crates/unicode-width-0.2.0/COPYRIGHT
   file 201 10847 license/crates/unicode-width-0.2.0/LICENSE-APACHE
   file 25 1071 license/crates/unicode-width-0.2.0/LICENSE-MIT
   file 201 10847 license/crates/wasi-0.11.1+wasi-snapshot-preview1/LICENSE-APACHE
   file 220 12243 license/crates/wasi-0.11.1+wasi-snapshot-preview1/LICENSE-Apache-2.0_WITH_LLVM-exception
+  file 23 1023 license/crates/wasi-0.11.1+wasi-snapshot-preview1/LICENSE-MIT
   file 201 10847 license/crates/wasm-encoder-0.264.0/LICENSE-APACHE
   file 220 12243 license/crates/wasm-encoder-0.264.0/LICENSE-Apache-2.0_WITH_LLVM-exception
+  file 23 1023 license/crates/wasm-encoder-0.264.0/LICENSE-MIT
   file 201 10847 license/crates/wasm-smith-0.264.0/LICENSE-APACHE
   file 220 12243 license/crates/wasm-smith-0.264.0/LICENSE-Apache-2.0_WITH_LLVM-exception
+  file 23 1023 license/crates/wasm-smith-0.264.0/LICENSE-MIT
   file 201 10847 license/crates/wasmparser-0.264.0/LICENSE-APACHE
   file 220 12243 license/crates/wasmparser-0.264.0/LICENSE-Apache-2.0_WITH_LLVM-exception
+  file 23 1023 license/crates/wasmparser-0.264.0/LICENSE-MIT
   file 201 11357 license/crates/winapi-0.3.9/LICENSE-APACHE
   file 19 1073 license/crates/winapi-0.3.9/LICENSE-MIT
   file 201 11357 license/crates/winapi-i686-pc-windows-gnu-0.4.0/LICENSE-APACHE
@@ -5448,622 +5504,58 @@ district press
   file 21 1141 license/crates/windows-sys-0.61.2/license-mit
   file 201 11351 license/crates/windows-targets-0.52.6/license-apache-2.0
   file 21 1141 license/crates/windows-targets-0.52.6/license-mit
+  file 23 1023 license/crates/zmij-1.0.23/LICENSE-MIT
   file 138 20263 license/INDEX.md
   file 34 1550 license/README.md
   file 202 11358 license/system/llvm-21/Apache-2.0
   file 126 5990 license/system/llvm-21/Debian-copyright
   file 22 1377 license/system/lua/LICENSE
+  file 17 892 license/system/optional-shims.md
   file 220 12243 license/system/wasmtime/LICENSE
   file 121 5332 license/system/zstd/Debian-copyright
   file 30 1549 license/system/zstd/LICENSE
   file 568 26572 license/tools/generate_licenses.py
   file 270 8476 llvm.sh
   file 72 3935 README.md
-  file 295 10398 src/abi.rs
+  file 6 75 rho.list
+  file 3 67 rust-toolchain.toml
+  file 232 7908 src/abi.rs
     import crate::ecosystem
     import crate::value
   file 477 18978 src/auto_steal.rs
     import crate::expr::Expr
+  file 7 395 src/backends/java/teavm/README.md
   file 40 3781 src/backends/java/teavm/SHA256SUMS
-  file 301 9314 src/backends/lua/include/lauxlib.h
-  file 523 15949 src/backends/lua/include/lua.h
-  file 802 21743 src/backends/lua/include/luaconf.h
-  file 52 1116 src/backends/lua/include/lualib.h
+  file 6 151 src/backends/lua/LICENSE-Lua
   file 18 1067 src/backends/lua/README.md
-  file 78 3673 src/backends/php/include/ext/standard/base64.h
-  file 3750 144871 src/backends/php/include/ext/standard/basic_functions_arginfo.h
-  file 142 4688 src/backends/php/include/ext/standard/basic_functions.h
-  file 52 1861 src/backends/php/include/ext/standard/crc32_x86.h
-  file 104 4908 src/backends/php/include/ext/standard/crc32.h
-  file 81 5526 src/backends/php/include/ext/standard/credits_ext.h
-  file 38 1562 src/backends/php/include/ext/standard/credits.h
-  file 22 1070 src/backends/php/include/ext/standard/css.h
-  file 23 1172 src/backends/php/include/ext/standard/datetime.h
-  file 45 1876 src/backends/php/include/ext/standard/dir_arginfo.h
-  file 31 1497 src/backends/php/include/ext/standard/dl.h
-  file 27 1304 src/backends/php/include/ext/standard/exec.h
-  file 127 8613 src/backends/php/include/ext/standard/file_arginfo.h
-  file 116 4088 src/backends/php/include/ext/standard/file.h
-  file 72 2133 src/backends/php/include/ext/standard/flock_compat.h
-  file 27 1247 src/backends/php/include/ext/standard/fsock.h
-  file 35 1565 src/backends/php/include/ext/standard/head.h
-  file 56 2362 src/backends/php/include/ext/standard/hrtime.h
-  file 6230 483597 src/backends/php/include/ext/standard/html_tables.h
-  file 52 2403 src/backends/php/include/ext/standard/html.h
-  file 75 23493 src/backends/php/include/ext/standard/info.h
-  file 92 4427 src/backends/php/include/ext/standard/libavifinfo/avifinfo.h
-  file 50 2065 src/backends/php/include/ext/standard/md5.h
-  file 22 1073 src/backends/php/include/ext/standard/pack.h
-  file 25 1180 src/backends/php/include/ext/standard/pageinfo.h
-  file 72 2907 src/backends/php/include/ext/standard/php_array.h
-  file 28 1266 src/backends/php/include/ext/standard/php_assert.h
-  file 23 1135 src/backends/php/include/ext/standard/php_browscap.h
-  file 39 1679 src/backends/php/include/ext/standard/php_crypt_r.h
-  file 27 1398 src/backends/php/include/ext/standard/php_crypt.h
-  file 28 1241 src/backends/php/include/ext/standard/php_dir.h
-  file 94 3653 src/backends/php/include/ext/standard/php_dns.h
-  file 33 1277 src/backends/php/include/ext/standard/php_ext_syslog.h
-  file 67 2155 src/backends/php/include/ext/standard/php_filestat.h
-  file 29 1837 src/backends/php/include/ext/standard/php_fopen_wrappers.h
-  file 29 1363 src/backends/php/include/ext/standard/php_http.h
-  file 58 2173 src/backends/php/include/ext/standard/php_image.h
-  file 60 2202 src/backends/php/include/ext/standard/php_incomplete_class.h
-  file 53 2207 src/backends/php/include/ext/standard/php_mail.h
-  file 116 3632 src/backends/php/include/ext/standard/php_math.h
-  file 25 1163 src/backends/php/include/ext/standard/php_net.h
-  file 64 2830 src/backends/php/include/ext/standard/php_password.h
-  file 19 1168 src/backends/php/include/ext/standard/php_smart_string_public.h
-  file 19 1161 src/backends/php/include/ext/standard/php_smart_string.h
-  file 56 1912 src/backends/php/include/ext/standard/php_standard.h
-  file 93 4554 src/backends/php/include/ext/standard/php_string.h
-  file 23 1205 src/backends/php/include/ext/standard/php_uuencode.h
-  file 69 3490 src/backends/php/include/ext/standard/php_var.h
-  file 25 1211 src/backends/php/include/ext/standard/php_versioning.h
-  file 46 1709 src/backends/php/include/ext/standard/proc_open.h
-  file 23 1255 src/backends/php/include/ext/standard/quot_print.h
-  file 42 1997 src/backends/php/include/ext/standard/scanf.h
-  file 36 1663 src/backends/php/include/ext/standard/sha1.h
-  file 20 1137 src/backends/php/include/ext/standard/streamsfuncs.h
-  file 63 2373 src/backends/php/include/ext/standard/url_scanner_ex.h
-  file 53 2135 src/backends/php/include/ext/standard/url.h
-  file 56 2506 src/backends/php/include/ext/standard/user_filters_arginfo.h
-  file 133 6377 src/backends/php/include/ext/standard/winver.h
-  file 39 2505 src/backends/php/include/main/build-defs.h
-  file 126 4892 src/backends/php/include/main/fastcgi.h
-  file 47 2256 src/backends/php/include/main/fopen_wrappers.h
-  file 80 2898 src/backends/php/include/main/http_status_codes.h
-  file 400 20130 src/backends/php/include/main/php_compat.h
-  file 2280 52326 src/backends/php/include/main/php_config.h
-  file 27 1338 src/backends/php/include/main/php_content_types.h
-  file 39 1671 src/backends/php/include/main/php_getopt.h
-  file 173 3931 src/backends/php/include/main/php_globals.h
-  file 95 2798 src/backends/php/include/main/php_ini_builder.h
-  file 87 3613 src/backends/php/include/main/php_ini.h
-  file 55 2264 src/backends/php/include/main/php_main.h
-  file 63 3310 src/backends/php/include/main/php_memory_streams.h
-  file 363 10640 src/backends/php/include/main/php_network.h
-  file 22 1298 src/backends/php/include/main/php_odbc_utils.h
-  file 38 1960 src/backends/php/include/main/php_open_temporary_file.h
-  file 244 9043 src/backends/php/include/main/php_output.h
-  file 116 3231 src/backends/php/include/main/php_reentrancy.h
-  file 46 1715 src/backends/php/include/main/php_scandir.h
-  file 627 30098 src/backends/php/include/main/php_streams.h
-  file 44 1576 src/backends/php/include/main/php_syslog.h
-  file 30 1377 src/backends/php/include/main/php_ticks.h
-  file 47 2050 src/backends/php/include/main/php_variables.h
-  file 437 11787 src/backends/php/include/main/php.h
-  file 87 3213 src/backends/php/include/main/rfc1867.h
-  file 320 10255 src/backends/php/include/main/SAPI.h
-  file 136 5731 src/backends/php/include/main/snprintf.h
-  file 34 1501 src/backends/php/include/main/spprintf.h
-  file 114 5540 src/backends/php/include/main/streams/php_stream_context.h
-  file 149 6708 src/backends/php/include/main/streams/php_stream_filter_api.h
-  file 31 1733 src/backends/php/include/main/streams/php_stream_glob_wrapper.h
-  file 77 3189 src/backends/php/include/main/streams/php_stream_mmap.h
-  file 56 3543 src/backends/php/include/main/streams/php_stream_plain_wrapper.h
-  file 216 7614 src/backends/php/include/main/streams/php_stream_transport.h
-  file 21 1275 src/backends/php/include/main/streams/php_stream_userspace.h
-  file 62 2667 src/backends/php/include/main/streams/php_streams_int.h
-  file 55 1796 src/backends/php/include/sapi/embed/php_embed.h
-  file 106 3084 src/backends/php/include/TSRM/tsrm_win32.h
-  file 199 6431 src/backends/php/include/TSRM/TSRM.h
-  file 99 3548 src/backends/php/include/Zend/Optimizer/scdf.h
-  file 70 3171 src/backends/php/include/Zend/Optimizer/zend_call_graph.h
-  file 126 5646 src/backends/php/include/Zend/Optimizer/zend_cfg.h
-  file 51 2047 src/backends/php/include/Zend/Optimizer/zend_dfg.h
-  file 50 2820 src/backends/php/include/Zend/Optimizer/zend_dump.h
-  file 70 3049 src/backends/php/include/Zend/Optimizer/zend_func_info.h
-  file 706 44670 src/backends/php/include/Zend/Optimizer/zend_func_infos.h
-  file 245 10477 src/backends/php/include/Zend/Optimizer/zend_inference.h
-  file 130 7053 src/backends/php/include/Zend/Optimizer/zend_optimizer_internal.h
-  file 103 4957 src/backends/php/include/Zend/Optimizer/zend_optimizer.h
-  file 329 12104 src/backends/php/include/Zend/Optimizer/zend_ssa.h
-  file 119 3893 src/backends/php/include/Zend/Optimizer/zend_worklist.h
-  file 64 2629 src/backends/php/include/Zend/zend_alloc_sizes.h
-  file 404 19278 src/backends/php/include/Zend/zend_alloc.h
-  file 2405 100375 src/backends/php/include/Zend/zend_API.h
-  file 224 6063 src/backends/php/include/Zend/zend_arena.h
-  file 377 13000 src/backends/php/include/Zend/zend_ast.h
-  file 179 5682 src/backends/php/include/Zend/zend_atomic.h
-  file 207 10755 src/backends/php/include/Zend/zend_attributes_arginfo.h
-  file 123 5516 src/backends/php/include/Zend/zend_attributes.h
-  file 294 7925 src/backends/php/include/Zend/zend_bitset.h
-  file 46 1626 src/backends/php/include/Zend/zend_build.h
-  file 363 14184 src/backends/php/include/Zend/zend_builtin_functions_arginfo.h
-  file 29 1513 src/backends/php/include/Zend/zend_builtin_functions.h
-  file 53 2084 src/backends/php/include/Zend/zend_closures_arginfo.h
-  file 44 2290 src/backends/php/include/Zend/zend_closures.h
-  file 1200 48832 src/backends/php/include/Zend/zend_compile.h
-  file 60 2041 src/backends/php/include/Zend/zend_config.w32.h
-  file 24 1352 src/backends/php/include/Zend/zend_constants_arginfo.h
-  file 106 6706 src/backends/php/include/Zend/zend_constants.h
-  file 223 7556 src/backends/php/include/Zend/zend_cpuinfo.h
-  file 48 2051 src/backends/php/include/Zend/zend_dtrace.h
-  file 49 1704 src/backends/php/include/Zend/zend_enum_arginfo.h
-  file 61 2837 src/backends/php/include/Zend/zend_enum.h
-  file 50 2400 src/backends/php/include/Zend/zend_errors.h
-  file 403 17760 src/backends/php/include/Zend/zend_exceptions_arginfo.h
-  file 93 4551 src/backends/php/include/Zend/zend_exceptions.h
-  file 487 20486 src/backends/php/include/Zend/zend_execute.h
-  file 160 6352 src/backends/php/include/Zend/zend_extensions.h
-  file 96 3569 src/backends/php/include/Zend/zend_fibers_arginfo.h
-  file 158 4962 src/backends/php/include/Zend/zend_fibers.h
-  file 415 15438 src/backends/php/include/Zend/zend_float.h
-  file 125 3912 src/backends/php/include/Zend/zend_gc.h
-  file 27 1420 src/backends/php/include/Zend/zend_gdb.h
-  file 75 2787 src/backends/php/include/Zend/zend_generators_arginfo.h
-  file 131 7417 src/backends/php/include/Zend/zend_generators.h
-  file 71 2810 src/backends/php/include/Zend/zend_globals_macros.h
-  file 361 9251 src/backends/php/include/Zend/zend_globals.h
-  file 1677 50833 src/backends/php/include/Zend/zend_hash.h
-  file 50 2296 src/backends/php/include/Zend/zend_highlight.h
-  file 45 2426 src/backends/php/include/Zend/zend_inheritance.h
-  file 97 3511 src/backends/php/include/Zend/zend_ini_parser.h
-  file 37 1889 src/backends/php/include/Zend/zend_ini_scanner.h
-  file 257 11927 src/backends/php/include/Zend/zend_ini.h
-  file 215 8029 src/backends/php/include/Zend/zend_interfaces_arginfo.h
-  file 81 4118 src/backends/php/include/Zend/zend_interfaces.h
-  file 34 1537 src/backends/php/include/Zend/zend_istdiostream.h
-  file 91 3786 src/backends/php/include/Zend/zend_iterators.h
-  file 235 10727 src/backends/php/include/Zend/zend_language_parser.h
-  file 85 3044 src/backends/php/include/Zend/zend_language_scanner.h
-  file 76 3475 src/backends/php/include/Zend/zend_list.h
-  file 91 4001 src/backends/php/include/Zend/zend_llist.h
-  file 128 4227 src/backends/php/include/Zend/zend_long.h
-  file 81 3006 src/backends/php/include/Zend/zend_map_ptr.h
-  file 36 1484 src/backends/php/include/Zend/zend_max_execution_timer.h
-  file 44 1509 src/backends/php/include/Zend/zend_mmap.h
-  file 131 4830 src/backends/php/include/Zend/zend_modules.h
-  file 79 4897 src/backends/php/include/Zend/zend_multibyte.h
-  file 356 10208 src/backends/php/include/Zend/zend_multiply.h
-  file 276 14355 src/backends/php/include/Zend/zend_object_handlers.h
-  file 116 4651 src/backends/php/include/Zend/zend_objects_API.h
-  file 35 1814 src/backends/php/include/Zend/zend_objects.h
-  file 130 6398 src/backends/php/include/Zend/zend_observer.h
-  file 982 33161 src/backends/php/include/Zend/zend_operators.h
-  file 701 21932 src/backends/php/include/Zend/zend_portability.h
-  file 118 4296 src/backends/php/include/Zend/zend_ptr_stack.h
-  file 67 3000 src/backends/php/include/Zend/zend_range_check.h
-  file 112 4074 src/backends/php/include/Zend/zend_signal.h
-  file 26 1159 src/backends/php/include/Zend/zend_smart_str_public.h
-  file 200 6922 src/backends/php/include/Zend/zend_smart_str.h
-  file 29 1240 src/backends/php/include/Zend/zend_smart_string_public.h
-  file 113 4207 src/backends/php/include/Zend/zend_smart_string.h
-  file 28 1535 src/backends/php/include/Zend/zend_sort.h
-  file 49 2359 src/backends/php/include/Zend/zend_stack.h
-  file 100 3616 src/backends/php/include/Zend/zend_stream.h
-  file 607 20716 src/backends/php/include/Zend/zend_string.h
-  file 143 3414 src/backends/php/include/Zend/zend_strtod_int.h
-  file 45 2151 src/backends/php/include/Zend/zend_strtod.h
-  file 30 1404 src/backends/php/include/Zend/zend_system_id.h
-  file 82 4342 src/backends/php/include/Zend/zend_type_info.h
-  file 1467 48011 src/backends/php/include/Zend/zend_types.h
-  file 92 3065 src/backends/php/include/Zend/zend_variables.h
-  file 384 12613 src/backends/php/include/Zend/zend_virtual_cwd.h
-  file 9970 287321 src/backends/php/include/Zend/zend_vm_def.h
-  file 1850 91506 src/backends/php/include/Zend/zend_vm_handlers.h
-  file 291 12684 src/backends/php/include/Zend/zend_vm_opcodes.h
-  file 112 3216 src/backends/php/include/Zend/zend_vm_trace_handlers.h
-  file 42 1755 src/backends/php/include/Zend/zend_vm_trace_lines.h
-  file 81 2665 src/backends/php/include/Zend/zend_vm_trace_map.h
-  file 41 1994 src/backends/php/include/Zend/zend_vm.h
-  file 88 3479 src/backends/php/include/Zend/zend_weakrefs_arginfo.h
-  file 68 2804 src/backends/php/include/Zend/zend_weakrefs.h
-  file 429 15858 src/backends/php/include/Zend/zend.h
   file 68 3204 src/backends/php/LICENSE-PHP
   file 80 2638 src/backends/php/LICENSE-wasi-libc
+  file 1 6 src/backends/php/PHP-VERSION
   file 28 1650 src/backends/php/README.md
-  file 921 32754 src/backends/python/include/abstract.h
-  file 54 1605 src/backends/python/include/boolobject.h
-  file 44 1466 src/backends/python/include/bytearrayobject.h
-  file 66 2569 src/backends/python/include/bytesobject.h
-  file 145 5119 src/backends/python/include/ceval.h
-  file 176 5435 src/backends/python/include/codecs.h
-  file 87 3399 src/backends/python/include/cpython/abstract.h
-  file 34 1163 src/backends/python/include/cpython/bytearrayobject.h
-  file 37 1180 src/backends/python/include/cpython/bytesobject.h
-  file 44 1076 src/backends/python/include/cpython/cellobject.h
-  file 25 1115 src/backends/python/include/cpython/ceval.h
-  file 71 2245 src/backends/python/include/cpython/classobject.h
-  file 358 15207 src/backends/python/include/cpython/code.h
-  file 50 2121 src/backends/python/include/cpython/compile.h
-  file 74 1837 src/backends/python/include/cpython/context.h
-  file 134 5588 src/backends/python/include/cpython/critical_section.h
-  file 62 1593 src/backends/python/include/cpython/descrobject.h
-  file 102 3870 src/backends/python/include/cpython/dictobject.h
-  file 35 1199 src/backends/python/include/cpython/frameobject.h
-  file 184 7049 src/backends/python/include/cpython/funcobject.h
-  file 83 2997 src/backends/python/include/cpython/genobject.h
-  file 274 8197 src/backends/python/include/cpython/initconfig.h
-  file 53 1801 src/backends/python/include/cpython/listobject.h
-  file 63 1763 src/backends/python/include/cpython/lock.h
-  file 146 5119 src/backends/python/include/cpython/longintrepr.h
-  file 116 5583 src/backends/python/include/cpython/longobject.h
-  file 50 2223 src/backends/python/include/cpython/memoryobject.h
-  file 66 2276 src/backends/python/include/cpython/methodobject.h
-  file 26 1042 src/backends/python/include/cpython/modsupport.h
-  file 250 7704 src/backends/python/include/cpython/monitoring.h
-  file 525 19074 src/backends/python/include/cpython/object.h
-  file 104 3820 src/backends/python/include/cpython/objimpl.h
-  file 43 1311 src/backends/python/include/cpython/odictobject.h
-  file 105 3926 src/backends/python/include/cpython/pthread_stubs.h
-  file 551 19131 src/backends/python/include/cpython/pyatomic_gcc.h
-  file 1095 29241 src/backends/python/include/cpython/pyatomic_msc.h
-  file 976 24336 src/backends/python/include/cpython/pyatomic_std.h
-  file 569 16506 src/backends/python/include/cpython/pyatomic.h
-  file 39 1387 src/backends/python/include/cpython/pyctype.h
-  file 38 1413 src/backends/python/include/cpython/pydebug.h
-  file 131 2908 src/backends/python/include/cpython/pyerrors.h
-  file 45 1947 src/backends/python/include/cpython/pyframe.h
-  file 47 1382 src/backends/python/include/cpython/pyhash.h
-  file 92 2817 src/backends/python/include/cpython/pylifecycle.h
-  file 84 2843 src/backends/python/include/cpython/pymem.h
-  file 277 9465 src/backends/python/include/cpython/pystate.h
-  file 175 5434 src/backends/python/include/cpython/pystats.h
-  file 96 4327 src/backends/python/include/cpython/pythonrun.h
-  file 43 1510 src/backends/python/include/cpython/pythread.h
-  file 71 2046 src/backends/python/include/cpython/setobject.h
-  file 38 1329 src/backends/python/include/cpython/tupleobject.h
-  file 703 25074 src/backends/python/include/cpython/unicodeobject.h
-  file 63 2249 src/backends/python/include/cpython/weakrefobject.h
-  file 267 9769 src/backends/python/include/datetime.h
-  file 100 3080 src/backends/python/include/descrobject.h
-  file 108 4381 src/backends/python/include/dictobject.h
-  file 499 22471 src/backends/python/include/dynamic_annotations.h
-  file 45 1974 src/backends/python/include/errcode.h
-  file 108 4595 src/backends/python/include/exports.h
-  file 41 1357 src/backends/python/include/fileobject.h
-  file 62 1419 src/backends/python/include/fileutils.h
-  file 54 1532 src/backends/python/include/floatobject.h
-  file 103 3235 src/backends/python/include/import.h
-  file 565 36071 src/backends/python/include/internal/mimalloc/mimalloc.h
-  file 392 16798 src/backends/python/include/internal/mimalloc/mimalloc/atomic.h
-  file 969 36855 src/backends/python/include/internal/mimalloc/mimalloc/internal.h
-  file 329 14437 src/backends/python/include/internal/mimalloc/mimalloc/prim.h
-  file 147 5453 src/backends/python/include/internal/mimalloc/mimalloc/track.h
-  file 721 29886 src/backends/python/include/internal/mimalloc/mimalloc/types.h
-  file 61 1915 src/backends/python/include/internal/pycore_abstract.h
-  file 112 3035 src/backends/python/include/internal/pycore_asdl.h
-  file 268 6779 src/backends/python/include/internal/pycore_ast_state.h
-  file 926 31520 src/backends/python/include/internal/pycore_ast.h
-  file 67 1433 src/backends/python/include/internal/pycore_atexit.h
-  file 145 3902 src/backends/python/include/internal/pycore_backoff.h
-  file 186 6026 src/backends/python/include/internal/pycore_bitutils.h
-  file 321 8772 src/backends/python/include/internal/pycore_blocks_output_buffer.h
-  file 74 2102 src/backends/python/include/internal/pycore_brc.h
-  file 82 3933 src/backends/python/include/internal/pycore_bytes_methods.h
-  file 152 5099 src/backends/python/include/internal/pycore_bytesobject.h
-  file 205 6135 src/backends/python/include/internal/pycore_call.h
-  file 48 1057 src/backends/python/include/internal/pycore_cell.h
-  file 134 3921 src/backends/python/include/internal/pycore_ceval_state.h
-  file 305 11366 src/backends/python/include/internal/pycore_ceval.h
-  file 603 20182 src/backends/python/include/internal/pycore_code.h
-  file 86 2465 src/backends/python/include/internal/pycore_codecs.h
-  file 118 3750 src/backends/python/include/internal/pycore_compile.h
-  file 93 2704 src/backends/python/include/internal/pycore_condvar.h
-  file 61 1182 src/backends/python/include/internal/pycore_context.h
-  file 233 7968 src/backends/python/include/internal/pycore_critical_section.h
-  file 340 12128 src/backends/python/include/internal/pycore_crossinterp.h
-  file 340 12264 src/backends/python/include/internal/pycore_dict.h
-  file 75 1727 src/backends/python/include/internal/pycore_dtoa.h
-  file 81 3180 src/backends/python/include/internal/pycore_emscripten_trampoline.h
-  file 99 2245 src/backends/python/include/internal/pycore_faulthandler.h
-  file 98 2713 src/backends/python/include/internal/pycore_fileutils_windows.h
-  file 335 9468 src/backends/python/include/internal/pycore_fileutils.h
-  file 62 1495 src/backends/python/include/internal/pycore_floatobject.h
-  file 40 1489 src/backends/python/include/internal/pycore_flowgraph.h
-  file 370 12365 src/backends/python/include/internal/pycore_frame.h
-  file 153 4810 src/backends/python/include/internal/pycore_freelist.h
-  file 55 1538 src/backends/python/include/internal/pycore_function.h
-  file 365 12967 src/backends/python/include/internal/pycore_gc.h
-  file 66 2196 src/backends/python/include/internal/pycore_gil.h
-  file 1554 117804 src/backends/python/include/internal/pycore_global_objects_fini_generated.h
-  file 105 3090 src/backends/python/include/internal/pycore_global_objects.h
-  file 814 26706 src/backends/python/include/internal/pycore_global_strings.h
-  file 134 3742 src/backends/python/include/internal/pycore_hamt.h
-  file 150 4361 src/backends/python/include/internal/pycore_hashtable.h
-  file 213 7731 src/backends/python/include/internal/pycore_import.h
-  file 139 4055 src/backends/python/include/internal/pycore_importdl.h
-  file 200 6375 src/backends/python/include/internal/pycore_initconfig.h
-  file 73 2161 src/backends/python/include/internal/pycore_instruction_sequence.h
-  file 75 2331 src/backends/python/include/internal/pycore_instruments.h
-  file 423 15073 src/backends/python/include/internal/pycore_interp.h
-  file 51 1756 src/backends/python/include/internal/pycore_intrinsics.h
-  file 66 1859 src/backends/python/include/internal/pycore_list.h
-  file 106 2420 src/backends/python/include/internal/pycore_llist.h
-  file 241 8538 src/backends/python/include/internal/pycore_lock.h
-  file 310 9966 src/backends/python/include/internal/pycore_long.h
-  file 69 1637 src/backends/python/include/internal/pycore_mimalloc.h
-  file 107 3351 src/backends/python/include/internal/pycore_modsupport.h
-  file 56 1572 src/backends/python/include/internal/pycore_moduleobject.h
-  file 71 2176 src/backends/python/include/internal/pycore_object_alloc.h
-  file 97 2384 src/backends/python/include/internal/pycore_object_stack.h
-  file 867 27936 src/backends/python/include/internal/pycore_object.h
-  file 66 1935 src/backends/python/include/internal/pycore_obmalloc_init.h
-  file 702 27418 src/backends/python/include/internal/pycore_obmalloc.h
-  file 1922 84874 src/backends/python/include/internal/pycore_opcode_metadata.h
-  file 73 2122 src/backends/python/include/internal/pycore_opcode_utils.h
-  file 272 8303 src/backends/python/include/internal/pycore_optimizer.h
-  file 97 3351 src/backends/python/include/internal/pycore_parking_lot.h
-  file 95 2089 src/backends/python/include/internal/pycore_parser.h
-  file 68 2862 src/backends/python/include/internal/pycore_pyarena.h
-  file 165 8056 src/backends/python/include/internal/pycore_pyatomic_ft_wrappers.h
-  file 190 4960 src/backends/python/include/internal/pycore_pyerrors.h
-  file 107 2813 src/backends/python/include/internal/pycore_pyhash.h
-  file 136 4465 src/backends/python/include/internal/pycore_pylifecycle.h
-  file 205 8600 src/backends/python/include/internal/pycore_pymath.h
-  file 103 3520 src/backends/python/include/internal/pycore_pymem_init.h
-  file 161 5366 src/backends/python/include/internal/pycore_pymem.h
-  file 299 9964 src/backends/python/include/internal/pycore_pystate.h
-  file 172 6090 src/backends/python/include/internal/pycore_pythread.h
-  file 173 5524 src/backends/python/include/internal/pycore_qsbr.h
-  file 1551 46820 src/backends/python/include/internal/pycore_runtime_init_generated.h
-  file 329 13045 src/backends/python/include/internal/pycore_runtime_init.h
-  file 410 13165 src/backends/python/include/internal/pycore_runtime.h
-  file 67 1731 src/backends/python/include/internal/pycore_semaphore.h
-  file 108 2931 src/backends/python/include/internal/pycore_signal.h
-  file 195 5186 src/backends/python/include/internal/pycore_stackref.h
-  file 204 8671 src/backends/python/include/internal/pycore_symtable.h
-  file 38 1177 src/backends/python/include/internal/pycore_sysmodule.h
-  file 337 11794 src/backends/python/include/internal/pycore_time.h
-  file 106 3001 src/backends/python/include/internal/pycore_token.h
-  file 106 3629 src/backends/python/include/internal/pycore_traceback.h
-  file 170 4533 src/backends/python/include/internal/pycore_tracemalloc.h
-  file 46 1354 src/backends/python/include/internal/pycore_tstate.h
-  file 245 8877 src/backends/python/include/internal/pycore_typeobject.h
-  file 2980 132140 src/backends/python/include/internal/pycore_unicodeobject_generated.h
-  file 351 13270 src/backends/python/include/internal/pycore_unicodeobject.h
-  file 295 10306 src/backends/python/include/internal/pycore_uop_ids.h
-  file 1010 39648 src/backends/python/include/internal/pycore_uop_metadata.h
-  file 133 3889 src/backends/python/include/internal/pycore_weakref.h
-  file 55 1918 src/backends/python/include/listobject.h
-  file 114 3893 src/backends/python/include/longobject.h
-  file 34 1081 src/backends/python/include/memoryobject.h
-  file 137 5340 src/backends/python/include/methodobject.h
-  file 146 5636 src/backends/python/include/modsupport.h
-  file 122 3679 src/backends/python/include/moduleobject.h
-  file 1280 47868 src/backends/python/include/object.h
-  file 211 8380 src/backends/python/include/objimpl.h
-  file 244 11845 src/backends/python/include/opcode_ids.h
-  file 42 1539 src/backends/python/include/opcode.h
-  file 35 1301 src/backends/python/include/patchlevel.h
-  file 117 3509 src/backends/python/include/py_curses.h
-  file 145 5282 src/backends/python/include/pybuffer.h
-  file 58 1726 src/backends/python/include/pycapsule.h
-  file 2030 59427 src/backends/python/include/pyconfig.h
-  file 59 2404 src/backends/python/include/pydtrace.h
-  file 335 12968 src/backends/python/include/pyerrors.h
-  file 62 2850 src/backends/python/include/pyexpat.h
-  file 59 1656 src/backends/python/include/pyhash.h
-  file 80 2412 src/backends/python/include/pylifecycle.h
-  file 91 2497 src/backends/python/include/pymacconfig.h
-  file 199 7699 src/backends/python/include/pymacro.h
-  file 62 1688 src/backends/python/include/pymath.h
-  file 110 4438 src/backends/python/include/pymem.h
-  file 633 20294 src/backends/python/include/pyport.h
-  file 132 4634 src/backends/python/include/pystate.h
-  file 37 1247 src/backends/python/include/pystrtod.h
-  file 140 4038 src/backends/python/include/Python.h
-  file 49 1313 src/backends/python/include/pythonrun.h
-  file 131 4884 src/backends/python/include/pythread.h
-  file 49 1557 src/backends/python/include/setobject.h
-  file 69 2662 src/backends/python/include/sliceobject.h
-  file 56 1645 src/backends/python/include/structmember.h
-  file 46 1308 src/backends/python/include/structseq.h
-  file 44 1251 src/backends/python/include/sysmodule.h
-  file 46 1615 src/backends/python/include/tupleobject.h
-  file 88 2342 src/backends/python/include/typeslots.h
-  file 1021 35421 src/backends/python/include/unicodeobject.h
-  file 45 1129 src/backends/python/include/warnings.h
-  file 46 1391 src/backends/python/include/weakrefobject.h
   file 277 13809 src/backends/python/LICENSE-Python
   file 80 2638 src/backends/python/LICENSE-wasi-libc
+  file 1 8 src/backends/python/PYTHON-VERSION
   file 8 1448 src/backends/python/README.md
-  file 86 2975 src/backends/python/wasi-sysroot/include/wasm32-wasi/__errno_values.h
-  file 76 1642 src/backends/python/wasi-sysroot/include/wasm32-wasi/__fd_set.h
-  file 52 1513 src/backends/python/wasi-sysroot/include/wasm32-wasi/__header_dirent.h
-  file 61 1637 src/backends/python/wasi-sysroot/include/wasm32-wasi/__header_fcntl.h
-  file 182 6208 src/backends/python/wasi-sysroot/include/wasm32-wasi/__header_inttypes.h
-  file 79 1611 src/backends/python/wasi-sysroot/include/wasm32-wasi/__header_sys_socket.h
-  file 38 1071 src/backends/python/wasi-sysroot/include/wasm32-wasi/__mode_t.h
-  file 526 12343 src/backends/python/wasi-sysroot/include/wasm32-wasi/arpa/nameser.h
-  file 251 5752 src/backends/python/wasi-sysroot/include/wasm32-wasi/arpa/telnet.h
-  file 460 12741 src/backends/python/wasi-sysroot/include/wasm32-wasi/bits/alltypes.h
-  file 143 4069 src/backends/python/wasi-sysroot/include/wasm32-wasi/complex.h
-  file 77 1787 src/backends/python/wasi-sysroot/include/wasm32-wasi/ctype.h
-  file 89 2198 src/backends/python/wasi-sysroot/include/wasm32-wasi/dirent.h
-  file 56 1175 src/backends/python/wasi-sysroot/include/wasm32-wasi/dlfcn.h
-  file 80 1958 src/backends/python/wasi-sysroot/include/wasm32-wasi/endian.h
-  file 250 5901 src/backends/python/wasi-sysroot/include/wasm32-wasi/fcntl.h
-  file 56 1205 src/backends/python/wasi-sysroot/include/wasm32-wasi/float.h
-  file 155 5719 src/backends/python/wasi-sysroot/include/wasm32-wasi/fts.h
-  file 233 4758 src/backends/python/wasi-sysroot/include/wasm32-wasi/inttypes.h
-  file 98 1820 src/backends/python/wasi-sysroot/include/wasm32-wasi/langinfo.h
-  file 178 4617 src/backends/python/wasi-sysroot/include/wasm32-wasi/limits.h
-  file 93 1840 src/backends/python/wasi-sysroot/include/wasm32-wasi/locale.h
-  file 459 12438 src/backends/python/wasi-sysroot/include/wasm32-wasi/math.h
-  file 41 1102 src/backends/python/wasi-sysroot/include/wasm32-wasi/mqueue.h
-  file 305 8632 src/backends/python/wasi-sysroot/include/wasm32-wasi/netinet/icmp6.h
-  file 45 1030 src/backends/python/wasi-sysroot/include/wasm32-wasi/netinet/igmp.h
-  file 433 12801 src/backends/python/wasi-sysroot/include/wasm32-wasi/netinet/in.h
-  file 193 4660 src/backends/python/wasi-sysroot/include/wasm32-wasi/netinet/ip_icmp.h
-  file 199 4361 src/backends/python/wasi-sysroot/include/wasm32-wasi/netinet/ip.h
-  file 141 2674 src/backends/python/wasi-sysroot/include/wasm32-wasi/netinet/ip6.h
-  file 305 6438 src/backends/python/wasi-sysroot/include/wasm32-wasi/netinet/tcp.h
-  file 62 1379 src/backends/python/wasi-sysroot/include/wasm32-wasi/netpacket/packet.h
-  file 69 1347 src/backends/python/wasi-sysroot/include/wasm32-wasi/poll.h
-  file 267 11218 src/backends/python/wasi-sysroot/include/wasm32-wasi/pthread.h
-  file 62 1227 src/backends/python/wasi-sysroot/include/wasm32-wasi/regex.h
-  file 152 4573 src/backends/python/wasi-sysroot/include/wasm32-wasi/sched.h
-  file 63 1378 src/backends/python/wasi-sysroot/include/wasm32-wasi/search.h
-  file 55 1424 src/backends/python/wasi-sysroot/include/wasm32-wasi/setjmp.h
-  file 339 8714 src/backends/python/wasi-sysroot/include/wasm32-wasi/signal.h
-  file 117 2578 src/backends/python/wasi-sysroot/include/wasm32-wasi/stdint.h
-  file 254 7034 src/backends/python/wasi-sysroot/include/wasm32-wasi/stdio.h
-  file 217 6141 src/backends/python/wasi-sysroot/include/wasm32-wasi/stdlib.h
-  file 123 3681 src/backends/python/wasi-sysroot/include/wasm32-wasi/string.h
-  file 139 2399 src/backends/python/wasi-sysroot/include/wasm32-wasi/stropts.h
-  file 124 3204 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/ioctl.h
-  file 157 3788 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/mman.h
-  file 126 2695 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/resource.h
-  file 54 1609 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/select.h
-  file 454 12565 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/socket.h
-  file 198 4837 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/stat.h
-  file 57 1205 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/statvfs.h
-  file 84 2602 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/time.h
-  file 103 2160 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/timex.h
-  file 85 1910 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/types.h
-  file 57 1435 src/backends/python/wasi-sysroot/include/wasm32-wasi/sys/uio.h
-  file 270 8558 src/backends/python/wasi-sysroot/include/wasm32-wasi/tgmath.h
-  file 93 1795 src/backends/python/wasi-sysroot/include/wasm32-wasi/threads.h
-  file 204 5791 src/backends/python/wasi-sysroot/include/wasm32-wasi/time.h
-  file 589 17815 src/backends/python/wasi-sysroot/include/wasm32-wasi/unistd.h
-  file 2115 56969 src/backends/python/wasi-sysroot/include/wasm32-wasi/wasi/api.h
-  file 36 1292 src/backends/python/wasi-sysroot/include/wasm32-wasi/wasi/libc-environ.h
-  file 79 3183 src/backends/python/wasi-sysroot/include/wasm32-wasi/wasi/libc-find-relpath.h
-  file 58 2201 src/backends/python/wasi-sysroot/include/wasm32-wasi/wasi/libc-nocwd.h
-  file 74 2854 src/backends/python/wasi-sysroot/include/wasm32-wasi/wasi/libc.h
-  file 2486 110355 src/backends/python/wasi-sysroot/include/wasm32-wasi/wasi/wasip2.h
-  file 214 7113 src/backends/python/wasi-sysroot/include/wasm32-wasi/wchar.h
-  file 79 1915 src/backends/python/wasi-sysroot/include/wasm32-wasi/wctype.h
-  file 86 2975 src/backends/python/wasi-sysroot/include/wasm32-wasip2/__errno_values.h
-  file 76 1642 src/backends/python/wasi-sysroot/include/wasm32-wasip2/__fd_set.h
-  file 52 1513 src/backends/python/wasi-sysroot/include/wasm32-wasip2/__header_dirent.h
-  file 61 1637 src/backends/python/wasi-sysroot/include/wasm32-wasip2/__header_fcntl.h
-  file 182 6208 src/backends/python/wasi-sysroot/include/wasm32-wasip2/__header_inttypes.h
-  file 79 1611 src/backends/python/wasi-sysroot/include/wasm32-wasip2/__header_sys_socket.h
-  file 38 1071 src/backends/python/wasi-sysroot/include/wasm32-wasip2/__mode_t.h
-  file 526 12343 src/backends/python/wasi-sysroot/include/wasm32-wasip2/arpa/nameser.h
-  file 251 5752 src/backends/python/wasi-sysroot/include/wasm32-wasip2/arpa/telnet.h
-  file 460 12741 src/backends/python/wasi-sysroot/include/wasm32-wasip2/bits/alltypes.h
-  file 143 4069 src/backends/python/wasi-sysroot/include/wasm32-wasip2/complex.h
-  file 77 1787 src/backends/python/wasi-sysroot/include/wasm32-wasip2/ctype.h
-  file 89 2198 src/backends/python/wasi-sysroot/include/wasm32-wasip2/dirent.h
-  file 56 1175 src/backends/python/wasi-sysroot/include/wasm32-wasip2/dlfcn.h
-  file 80 1958 src/backends/python/wasi-sysroot/include/wasm32-wasip2/endian.h
-  file 250 5901 src/backends/python/wasi-sysroot/include/wasm32-wasip2/fcntl.h
-  file 56 1205 src/backends/python/wasi-sysroot/include/wasm32-wasip2/float.h
-  file 155 5719 src/backends/python/wasi-sysroot/include/wasm32-wasip2/fts.h
-  file 233 4758 src/backends/python/wasi-sysroot/include/wasm32-wasip2/inttypes.h
-  file 98 1820 src/backends/python/wasi-sysroot/include/wasm32-wasip2/langinfo.h
-  file 178 4617 src/backends/python/wasi-sysroot/include/wasm32-wasip2/limits.h
-  file 93 1840 src/backends/python/wasi-sysroot/include/wasm32-wasip2/locale.h
-  file 459 12438 src/backends/python/wasi-sysroot/include/wasm32-wasip2/math.h
-  file 41 1102 src/backends/python/wasi-sysroot/include/wasm32-wasip2/mqueue.h
-  file 162 4142 src/backends/python/wasi-sysroot/include/wasm32-wasip2/netdb.h
-  file 305 8632 src/backends/python/wasi-sysroot/include/wasm32-wasip2/netinet/icmp6.h
-  file 45 1030 src/backends/python/wasi-sysroot/include/wasm32-wasip2/netinet/igmp.h
-  file 433 12801 src/backends/python/wasi-sysroot/include/wasm32-wasip2/netinet/in.h
-  file 193 4660 src/backends/python/wasi-sysroot/include/wasm32-wasip2/netinet/ip_icmp.h
-  file 199 4361 src/backends/python/wasi-sysroot/include/wasm32-wasip2/netinet/ip.h
-  file 141 2674 src/backends/python/wasi-sysroot/include/wasm32-wasip2/netinet/ip6.h
-  file 305 6438 src/backends/python/wasi-sysroot/include/wasm32-wasip2/netinet/tcp.h
-  file 62 1379 src/backends/python/wasi-sysroot/include/wasm32-wasip2/netpacket/packet.h
-  file 69 1347 src/backends/python/wasi-sysroot/include/wasm32-wasip2/poll.h
-  file 267 11218 src/backends/python/wasi-sysroot/include/wasm32-wasip2/pthread.h
-  file 62 1227 src/backends/python/wasi-sysroot/include/wasm32-wasip2/regex.h
-  file 152 4573 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sched.h
-  file 63 1378 src/backends/python/wasi-sysroot/include/wasm32-wasip2/search.h
-  file 55 1424 src/backends/python/wasi-sysroot/include/wasm32-wasip2/setjmp.h
-  file 339 8714 src/backends/python/wasi-sysroot/include/wasm32-wasip2/signal.h
-  file 117 2578 src/backends/python/wasi-sysroot/include/wasm32-wasip2/stdint.h
-  file 254 7034 src/backends/python/wasi-sysroot/include/wasm32-wasip2/stdio.h
-  file 217 6141 src/backends/python/wasi-sysroot/include/wasm32-wasip2/stdlib.h
-  file 123 3681 src/backends/python/wasi-sysroot/include/wasm32-wasip2/string.h
-  file 139 2399 src/backends/python/wasi-sysroot/include/wasm32-wasip2/stropts.h
-  file 124 3204 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/ioctl.h
-  file 157 3788 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/mman.h
-  file 126 2695 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/resource.h
-  file 54 1609 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/select.h
-  file 454 12565 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/socket.h
-  file 198 4837 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/stat.h
-  file 57 1205 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/statvfs.h
-  file 84 2602 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/time.h
-  file 103 2160 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/timex.h
-  file 85 1910 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/types.h
-  file 57 1435 src/backends/python/wasi-sysroot/include/wasm32-wasip2/sys/uio.h
-  file 270 8558 src/backends/python/wasi-sysroot/include/wasm32-wasip2/tgmath.h
-  file 93 1795 src/backends/python/wasi-sysroot/include/wasm32-wasip2/threads.h
-  file 204 5791 src/backends/python/wasi-sysroot/include/wasm32-wasip2/time.h
-  file 589 17815 src/backends/python/wasi-sysroot/include/wasm32-wasip2/unistd.h
-  file 2115 56969 src/backends/python/wasi-sysroot/include/wasm32-wasip2/wasi/api.h
-  file 36 1292 src/backends/python/wasi-sysroot/include/wasm32-wasip2/wasi/libc-environ.h
-  file 79 3183 src/backends/python/wasi-sysroot/include/wasm32-wasip2/wasi/libc-find-relpath.h
-  file 58 2201 src/backends/python/wasi-sysroot/include/wasm32-wasip2/wasi/libc-nocwd.h
-  file 74 2854 src/backends/python/wasi-sysroot/include/wasm32-wasip2/wasi/libc.h
-  file 2486 110355 src/backends/python/wasi-sysroot/include/wasm32-wasip2/wasi/wasip2.h
-  file 214 7113 src/backends/python/wasi-sysroot/include/wasm32-wasip2/wchar.h
-  file 79 1915 src/backends/python/wasi-sysroot/include/wasm32-wasip2/wctype.h
-  file 1060 41934 src/backends/quickjs/include/quickjs.h
   file 22 1131 src/backends/quickjs/LICENSE-QuickJS
   file 80 2638 src/backends/quickjs/LICENSE-wasi-libc
-  file 243 6575 src/backends/ruby/include/mrbconf.h
-  file 1545 55758 src/backends/ruby/include/mruby.h
-  file 301 7669 src/backends/ruby/include/mruby/array.h
-  file 159 5040 src/backends/ruby/include/mruby/boxing_nan.h
-  file 58 1788 src/backends/ruby/include/mruby/boxing_no.h
-  file 231 7444 src/backends/ruby/include/mruby/boxing_word.h
-  file 104 2811 src/backends/ruby/include/mruby/class.h
-  file 98 2227 src/backends/ruby/include/mruby/common.h
-  file 215 6876 src/backends/ruby/include/mruby/compile.h
-  file 76 2235 src/backends/ruby/include/mruby/data.h
-  file 75 1933 src/backends/ruby/include/mruby/debug.h
-  file 159 4027 src/backends/ruby/include/mruby/dump.h
-  file 132 3876 src/backends/ruby/include/mruby/error.h
-  file 83 2568 src/backends/ruby/include/mruby/gc.h
-  file 234 5821 src/backends/ruby/include/mruby/hash.h
-  file 238 10740 src/backends/ruby/include/mruby/internal.h
-  file 132 3726 src/backends/ruby/include/mruby/irep.h
-  file 284 15350 src/backends/ruby/include/mruby/khash.h
-  file 174 5256 src/backends/ruby/include/mruby/numeric.h
-  file 47 1162 src/backends/ruby/include/mruby/object.h
-  file 69 2230 src/backends/ruby/include/mruby/opcode.h
-  file 120 6757 src/backends/ruby/include/mruby/ops.h
-  file 40 1408 src/backends/ruby/include/mruby/presym.h
-  file 70 3150 src/backends/ruby/include/mruby/presym/disable.h
-  file 37 1156 src/backends/ruby/include/mruby/presym/enable.h
-  file 79 4534 src/backends/ruby/include/mruby/presym/scanning.h
-  file 185 6937 src/backends/ruby/include/mruby/proc.h
-  file 77 2088 src/backends/ruby/include/mruby/range.h
-  file 431 12896 src/backends/ruby/include/mruby/string.h
-  file 65 1455 src/backends/ruby/include/mruby/throw.h
-  file 461 11263 src/backends/ruby/include/mruby/value.h
-  file 102 3201 src/backends/ruby/include/mruby/variable.h
-  file 143 2706 src/backends/ruby/include/mruby/version.h
+  file 1 11 src/backends/quickjs/QUICKJS-VERSION
+  file 7 783 src/backends/quickjs/README.md
   file 19 1061 src/backends/ruby/LICENSE-mruby
+  file 1 12 src/backends/ruby/MRUBY-VERSION
   file 21 1324 src/backends/ruby/README.md
+  file 15 713 src/backends/wasm-aot/bootstrap.wat
   file 134 5431 src/bench_bin.rs
   file 1411 47378 src/bin/press_frontends/csharp_driver.rs
   file 608 21580 src/bin/press_frontends/go_driver.rs
-  file 1018 35447 src/bin/press_frontends/jvm_driver.rs
+  file 939 32523 src/bin/press_frontends/jvm_driver.rs
   file 473 18758 src/bin/press_frontends/php_driver.rs
-  file 501 17957 src/bin/press_frontends/swift_driver.rs
-  file 4611 174072 src/bin/press_wasm_frontend.rs
+  file 497 17856 src/bin/press_frontends/swift_driver.rs
+  file 4640 175291 src/bin/press_wasm_compiler.rs
   file 136 4336 src/bin/wasm_frontend_default.rs
   file 599 24121 src/codegen/analysis.rs
-  file 485 20694 src/codegen/arc.rs
-  file 943 38757 src/codegen/arr.rs
-  file 921 40145 src/codegen/calls.rs
+  file 447 19031 src/codegen/arc.rs
+  file 933 38453 src/codegen/arr.rs
+  file 919 39961 src/codegen/calls.rs
   file 590 25303 src/codegen/core.rs
   file 299 12095 src/codegen/expr_calls.rs
   file 367 15405 src/codegen/expr_control.rs
@@ -6097,8 +5589,8 @@ district press
     import crate::parser::Environment
     import crate::value
   file 300 9392 src/expr.rs
-  file 535 19291 src/guest_abi.rs
-  file 136 4472 src/lib.rs
+  file 542 19527 src/guest_abi.rs
+  file 137 4496 src/lib.rs
     import self::abi
     import self::auto_steal
     import self::guest_abi
@@ -6117,9 +5609,10 @@ district press
     import self::sha256
     import self::types
     import self::value
+    import self::wasm_compilers
     import self::wasm_lower
     import self::wasm_runtime
-  file 1008 35662 src/linker.rs
+  file 1008 35664 src/linker.rs
   file 232 8723 src/main.rs
   file 300 10076 src/parser/control.rs
   file 267 9006 src/parser/decls.rs
@@ -6127,6 +5620,14 @@ district press
   file 203 7449 src/parser/lang.rs
   file 89 2937 src/parser/lines.rs
   file 277 8967 src/parser/literals.rs
+  file 17 267 src/parser/mod.rs
+    import crate::expr
+    import self::lines
+    import self::literals
+    import self::control
+    import self::lang
+    import self::exprs
+    import self::decls
   file 371 13213 src/plugins/install.rs
   file 202 7495 src/plugins/lock.rs
   file 412 15285 src/plugins/manifest.rs
@@ -6140,9 +5641,9 @@ district press
     import self::wire
   file 180 6276 src/plugins/store.rs
   file 259 9218 src/plugins/wire.rs
-  file 110 3408 src/press_shim.h
   file 25 1032 src/press-rt/build.rs
   file 37 1219 src/press-rt/Cargo.toml
+  file 8 274 src/press-rt/empty_plugins_gen.rs
   file 825 29211 src/press-rt/src/arc.rs
     import self::leak
     import self::tests
@@ -6178,13 +5679,16 @@ district press
   file 368 12881 src/press-rt/src/wire.rs
     import crate::arc
     import crate::value
+  file 8 431 src/probe_main.rs
+  file 8 426 src/probe.rs
   file 543 19359 src/resolve.rs
     import crate::expr::Expr
   file 505 14770 src/rho_agent.rs
   file 524 19917 src/rho_bridge.rs
     import crate::rho_permissions
   file 421 16599 src/rho_dictionary.rs
-  file 374 12523 src/rho_permissions.rs
+  file 376 12585 src/rho_permissions.rs
+  file 30 941 src/rho_plugin.rs
   file 606 21443 src/rho_scan.rs
     import crate::auto_steal
     import crate::ecosystem::RhoEntry
@@ -6206,7 +5710,7 @@ district press
     import self::prompt
   file 192 6258 src/rho_ui/pager.rs
   file 197 6566 src/rho_ui/plugin_manager.rs
-  file 527 17125 src/rho_ui/progress.rs
+  file 524 17066 src/rho_ui/progress.rs
   file 252 7879 src/rho_ui/prompt.rs
     import crate::rho_dictionary::AgentOption
   file 373 13342 src/rho.rs
@@ -6226,6 +5730,7 @@ district press
   file 79 3003 src/rho/code.rs
     import crate::rho_dictionary
     import crate::rho_ui::PromptRequest
+  file 26 880 src/rho/manage.rs
   file 260 10555 src/rho/project.rs
   file 655 22873 src/rho/toolchains.rs
   file 515 18869 src/runtime.rs
@@ -6235,43 +5740,54 @@ district press
   file 627 21485 src/types.rs
     import crate::expr
   file 174 5612 src/value.rs
-  file 12836 543115 src/wasm_lower.rs
+  file 2617 99293 src/wasm_compilers.rs
+    import crate::environment::EnvironmentStore
+  file 12889 546500 src/wasm_lower.rs
   file 446 20692 src/wasm_runtime.rs
+  file 12 365 tests_ptest/main.rs
   file 277 10326 tests/arc_test.rs
-  file 555 17368 tests/codegen_test.rs
+  file 579 18497 tests/codegen_test.rs
   file 285 9543 tests/fixtures/plugin_fixture.py
   file 308 8551 tests/go_lane_test.rs
   file 321 11121 tests/guest_abi_test.rs
   file 276 9747 tests/import_all_languages_test.rs
   file 239 6414 tests/lua_lane_test.rs
-  file 619 19914 tests/m5_coverage_test.rs
-  file 362 11336 tests/managed_lane_test.rs
+  file 542 17405 tests/m5_coverage_test.rs
+  file 297 9289 tests/managed_lane_test.rs
   file 736 23663 tests/parser_eval_test/eval.rs
     import super::helpers
   file 68 2142 tests/parser_eval_test/foreign.rs
     import super::helpers
   file 50 1557 tests/parser_eval_test/helpers.rs
+  file 10 247 tests/parser_eval_test/main.rs
+    import self::eval
+    import self::foreign
+    import self::helpers
+    import self::misc
+    import self::parse
+    import self::truthy
   file 68 2137 tests/parser_eval_test/misc.rs
     import super::helpers
   file 377 11947 tests/parser_eval_test/parse.rs
+    import super::helpers
+  file 35 841 tests/parser_eval_test/truthy.rs
     import super::helpers
   file 243 6644 tests/php_lane_test.rs
   file 116 4166 tests/pressui_test.rs
   file 261 7134 tests/python_lane_test.rs
   file 268 8732 tests/quickjs_lane_test.rs
-  file 206 6621 tests/registry_wasm_frontend_all_test.rs
+  file 206 6612 tests/registry_wasm_frontend_all_test.rs
   file 189 6190 tests/registry_wasm_frontend_build_test.rs
   file 228 5753 tests/repl_test.rs
   file 152 5797 tests/reproducibility_test.rs
   file 355 12405 tests/resolve_test.rs
   file 98 2812 tests/rho_test.rs
   file 224 6125 tests/ruby_lane_test.rs
-  file 102 3751 tests/runtime_digest_test.rs
   file 208 6525 tests/swift_lane_test.rs
   file 115 4251 tests/target32_test.rs
-  file 294 8870 tests/wasm_eh_test.rs
-  file 230 7723 tests/wasm_funcref_test.rs
-  file 570 20466 tests/wasm_gc_test.rs
+  file 283 8603 tests/wasm_eh_test.rs
+  file 219 7448 tests/wasm_funcref_test.rs
+  file 555 20059 tests/wasm_gc_test.rs
   file 214 8354 tests/wasm_lane_m1_test.rs
   file 1593 70708 tests/wasm_lower_test.rs
 
@@ -6914,7 +6430,7 @@ district project-metropolis
   forks 0
   size 454
   branch main
-  pushed 2026-12-23T23:19:55Z
+  pushed 2026-12-24T06:28:54Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
