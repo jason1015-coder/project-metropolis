@@ -11,7 +11,7 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-25T01:49:31Z
+updated 2026-12-25T17:52:11Z
 districts 16
 buildings 3384
 
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 98
+  size 100
   branch main
-  pushed 2026-12-25T01:49:31Z
+  pushed 2026-12-25T15:45:33Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 194 tamagotchi-state.json
-  file 61 5169 tamagotchi.svg
+  file 12 195 tamagotchi-state.json
+  file 57 4908 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5257,13 +5257,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 88908
+  size 89092
   branch master
-  pushed 2026-12-24T18:50:30Z
+  pushed 2026-12-25T17:52:11Z
   fork false
   url https://github.com/press-lang/press
   files 400
-  lines 87718
+  lines 87722
   file 106 3008 .github/scripts/build-deb.sh
   file 73 1765 .github/scripts/build-pacman.sh
   file 85 2044 .github/scripts/build-rpm.sh
@@ -5740,7 +5740,7 @@ district press
   file 627 21485 src/types.rs
     import crate::expr
   file 174 5612 src/value.rs
-  file 2617 99293 src/wasm_compilers.rs
+  file 2621 99784 src/wasm_compilers.rs
     import crate::environment::EnvironmentStore
   file 12889 546500 src/wasm_lower.rs
   file 446 20692 src/wasm_runtime.rs
@@ -6428,9 +6428,9 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 457
+  size 458
   branch main
-  pushed 2026-12-24T19:04:50Z
+  pushed 2026-12-25T06:36:38Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
