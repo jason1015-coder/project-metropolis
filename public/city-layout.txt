@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-26T00:56:13Z
+updated 2026-12-26T13:31:55Z
 districts 16
-buildings 3384
+buildings 3385
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 103
+  size 104
   branch main
-  pushed 2026-12-26T00:56:13Z
+  pushed 2026-12-26T07:00:26Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 194 tamagotchi-state.json
-  file 61 5169 tamagotchi.svg
+  file 12 195 tamagotchi-state.json
+  file 57 4908 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5257,13 +5257,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 89092
+  size 89097
   branch master
-  pushed 2026-12-25T17:52:11Z
+  pushed 2026-12-26T13:31:55Z
   fork false
   url https://github.com/press-lang/press
-  files 400
-  lines 87722
+  files 401
+  lines 88335
   file 106 3008 .github/scripts/build-deb.sh
   file 73 1765 .github/scripts/build-pacman.sh
   file 85 2044 .github/scripts/build-rpm.sh
@@ -5273,7 +5273,7 @@ district press
   file 285 8928 .github/workflows/build.yml
   file 71 2085 .github/workflows/ci-images.yml
   file 91 3739 .github/workflows/sanitizers.yml
-  file 265 8704 .github/workflows/test.yml
+  file 354 12116 .github/workflows/test.yml
   file 142 3236 .gitignore
   file 440 21327 BENCH.md
   file 20 728 bench/compile_helper.rs
@@ -5516,7 +5516,7 @@ district press
   file 30 1549 license/system/zstd/LICENSE
   file 568 26572 license/tools/generate_licenses.py
   file 270 8476 llvm.sh
-  file 72 3935 README.md
+  file 74 4069 README.md
   file 6 75 rho.list
   file 3 67 rust-toolchain.toml
   file 232 7908 src/abi.rs
@@ -5583,7 +5583,7 @@ district press
   file 241 8991 src/codegen/util.rs
   file 635 25208 src/ecosystem.rs
   file 164 6065 src/emit.rs
-  file 489 17710 src/environment.rs
+  file 509 18621 src/environment.rs
   file 972 39085 src/eval.rs
     import crate::expr
     import crate::parser::Environment
@@ -5713,7 +5713,7 @@ district press
   file 524 17066 src/rho_ui/progress.rs
   file 252 7879 src/rho_ui/prompt.rs
     import crate::rho_dictionary::AgentOption
-  file 373 13342 src/rho.rs
+  file 380 13701 src/rho.rs
     import self::rho_agent
     import self::rho_bridge
     import self::rho_dictionary
@@ -5726,6 +5726,7 @@ district press
     import self::manage
     import self::project
     import self::toolchains
+    import self::wiki
   file 410 17317 src/rho/agent.rs
   file 79 3003 src/rho/code.rs
     import crate::rho_dictionary
@@ -5733,6 +5734,7 @@ district press
   file 26 880 src/rho/manage.rs
   file 260 10555 src/rho/project.rs
   file 655 22873 src/rho/toolchains.rs
+  file 231 7841 src/rho/wiki.rs
   file 515 18869 src/runtime.rs
     import crate::ecosystem::RuntimePin
     import crate::environment::EnvironmentStore
@@ -5742,18 +5744,18 @@ district press
   file 174 5612 src/value.rs
   file 2621 99784 src/wasm_compilers.rs
     import crate::environment::EnvironmentStore
-  file 12889 546500 src/wasm_lower.rs
+  file 12989 551215 src/wasm_lower.rs
   file 446 20692 src/wasm_runtime.rs
   file 12 365 tests_ptest/main.rs
   file 277 10326 tests/arc_test.rs
   file 579 18497 tests/codegen_test.rs
   file 285 9543 tests/fixtures/plugin_fixture.py
-  file 308 8551 tests/go_lane_test.rs
-  file 321 11121 tests/guest_abi_test.rs
+  file 320 8983 tests/go_lane_test.rs
+  file 335 11652 tests/guest_abi_test.rs
   file 276 9747 tests/import_all_languages_test.rs
-  file 239 6414 tests/lua_lane_test.rs
-  file 542 17405 tests/m5_coverage_test.rs
-  file 297 9289 tests/managed_lane_test.rs
+  file 251 6846 tests/lua_lane_test.rs
+  file 554 17837 tests/m5_coverage_test.rs
+  file 309 9721 tests/managed_lane_test.rs
   file 736 23663 tests/parser_eval_test/eval.rs
     import super::helpers
   file 68 2142 tests/parser_eval_test/foreign.rs
@@ -5772,23 +5774,23 @@ district press
     import super::helpers
   file 35 841 tests/parser_eval_test/truthy.rs
     import super::helpers
-  file 243 6644 tests/php_lane_test.rs
+  file 255 7076 tests/php_lane_test.rs
   file 116 4166 tests/pressui_test.rs
-  file 261 7134 tests/python_lane_test.rs
-  file 268 8732 tests/quickjs_lane_test.rs
-  file 206 6612 tests/registry_wasm_frontend_all_test.rs
-  file 189 6190 tests/registry_wasm_frontend_build_test.rs
+  file 273 7566 tests/python_lane_test.rs
+  file 280 9164 tests/quickjs_lane_test.rs
+  file 223 7129 tests/registry_wasm_frontend_all_test.rs
+  file 202 6671 tests/registry_wasm_frontend_build_test.rs
   file 228 5753 tests/repl_test.rs
   file 152 5797 tests/reproducibility_test.rs
   file 355 12405 tests/resolve_test.rs
   file 98 2812 tests/rho_test.rs
-  file 224 6125 tests/ruby_lane_test.rs
-  file 208 6525 tests/swift_lane_test.rs
+  file 236 6557 tests/ruby_lane_test.rs
+  file 220 6957 tests/swift_lane_test.rs
   file 115 4251 tests/target32_test.rs
   file 283 8603 tests/wasm_eh_test.rs
   file 219 7448 tests/wasm_funcref_test.rs
   file 555 20059 tests/wasm_gc_test.rs
-  file 214 8354 tests/wasm_lane_m1_test.rs
+  file 226 8786 tests/wasm_lane_m1_test.rs
   file 1593 70708 tests/wasm_lower_test.rs
 
 district pressUI
@@ -6430,7 +6432,7 @@ district project-metropolis
   forks 0
   size 459
   branch main
-  pushed 2026-12-25T18:53:13Z
+  pushed 2026-12-26T06:21:04Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
