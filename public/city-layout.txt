@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-26T13:31:55Z
+updated 2026-12-26T17:15:25Z
 districts 16
-buildings 3385
+buildings 2804
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,9 +402,9 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 104
+  size 106
   branch main
-  pushed 2026-12-26T07:00:26Z
+  pushed 2026-12-26T14:04:51Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
@@ -5257,9 +5257,9 @@ district press
   language Rust
   stars 1
   forks 0
-  size 89097
+  size 89130
   branch master
-  pushed 2026-12-26T13:31:55Z
+  pushed 2026-12-26T15:43:34Z
   fork false
   url https://github.com/press-lang/press
   files 401
@@ -5795,655 +5795,50 @@ district press
 
 district pressUI
   description 
-  language Rust
+  language C
   stars 1
   forks 0
-  size 162
+  size 218
   branch main
-  pushed 2026-12-18T15:58:35Z
+  pushed 2026-12-26T17:15:25Z
   fork false
   url https://github.com/press-lang/pressUI
-  files 595
-  lines 53422
-  file 68 1972 .github/workflows/test.yml
-  file 27 463 .gitignore
-  file 25 671 Cargo.toml
+  files 14
+  lines 739
+  file 21 426 .github/workflows/test.yml
+  file 37 494 .gitignore
+  file 8 155 demo/press-plugins.json
+  file 37 2449 demo/pressSRC/main.pressl
+  file 26 898 demo/README.md
+  file 7 103 demo/rho.list
   file 21 1072 LICENSE
-  file 4 105 license/.gitignore
-  file 176 10173 license/crates/ab_glyph_rasterizer-0.1.10/LICENSE
-  file 176 10173 license/crates/ab_glyph-0.2.32/LICENSE
-  file 12 665 license/crates/adler2-2.0.1/LICENSE-0BSD
-  file 201 10860 license/crates/adler2-2.0.1/LICENSE-APACHE
-  file 23 1023 license/crates/adler2-2.0.1/LICENSE-MIT
-  file 201 10847 license/crates/ahash-0.8.16/LICENSE-APACHE
-  file 25 1057 license/crates/ahash-0.8.16/LICENSE-MIT
-  file 13 554 license/crates/android_system_properties-0.1.7/LICENSE-APACHE
-  file 20 1080 license/crates/android_system_properties-0.1.7/LICENSE-MIT
-  file 24 714 license/crates/android-activity-0.6.1/LICENSE
-  file 176 10173 license/crates/android-activity-0.6.1/LICENSE-APACHE
-  file 19 1036 license/crates/android-activity-0.6.1/LICENSE-MIT
-  file 21 1070 license/crates/android-properties-0.2.2/LICENSE
-  file 177 10174 license/crates/arboard-3.7.0/LICENSE-APACHE.txt
-  file 21 1081 license/crates/arboard-3.7.0/LICENSE-MIT.txt
-  file 201 10847 license/crates/arrayvec-0.7.9/LICENSE-APACHE
-  file 25 1071 license/crates/arrayvec-0.7.9/LICENSE-MIT
-  file 202 11358 license/crates/as-raw-xcb-connection-1.0.1/LICENSE-APACHE
-  file 25 1074 license/crates/as-raw-xcb-connection-1.0.1/LICENSE-MIT
-  file 67 9691 license/crates/ash-0.38.0+1.3.281/LICENSE-APACHE
-  file 25 1047 license/crates/ash-0.38.0+1.3.281/LICENSE-MIT
-  file 201 10847 license/crates/atomic-waker-1.1.2/LICENSE-APACHE
-  file 23 1023 license/crates/atomic-waker-1.1.2/LICENSE-MIT
-  file 45 1849 license/crates/atomic-waker-1.1.2/LICENSE-THIRD-PARTY
-  file 201 10847 license/crates/autocfg-1.5.1/LICENSE-APACHE
-  file 25 1054 license/crates/autocfg-1.5.1/LICENSE-MIT
-  file 201 10850 license/crates/bit-set-0.8.0/LICENSE-APACHE
-  file 25 1071 license/crates/bit-set-0.8.0/LICENSE-MIT
-  file 201 10850 license/crates/bit-vec-0.8.0/LICENSE-APACHE
-  file 25 1071 license/crates/bit-vec-0.8.0/LICENSE-MIT
-  file 201 10847 license/crates/bitflags-1.3.2/LICENSE-APACHE
-  file 25 1071 license/crates/bitflags-1.3.2/LICENSE-MIT
-  file 201 10847 license/crates/bitflags-2.13.2/LICENSE-APACHE
-  file 25 1071 license/crates/bitflags-2.13.2/LICENSE-MIT
-  file 21 1208 license/crates/block-0.1.6/SPDX-MIT.template-fallback.txt
-  file 25 1053 license/crates/block2-0.5.1/LICENSE-MIT.txt
-  file 201 10847 license/crates/bumpalo-3.20.4/LICENSE-APACHE
-  file 25 1059 license/crates/bumpalo-3.20.4/LICENSE-MIT
-  file 61 10398 license/crates/bytemuck_derive-1.12.1/LICENSE-APACHE
-  file 9 1110 license/crates/bytemuck_derive-1.12.1/LICENSE-MIT
-  file 11 851 license/crates/bytemuck_derive-1.12.1/LICENSE-ZLIB
-  file 61 10398 license/crates/bytemuck-1.25.2/LICENSE-APACHE
-  file 9 1110 license/crates/bytemuck-1.25.2/LICENSE-MIT
-  file 11 851 license/crates/bytemuck-1.25.2/LICENSE-ZLIB
-  file 21 1081 license/crates/byteorder-lite-0.1.0/LICENSE-MIT
-  file 25 1055 license/crates/bytes-1.12.2/LICENSE
-  file 19 1057 license/crates/calloop-0.13.0/LICENSE.txt
-  file 19 1057 license/crates/calloop-0.14.5/LICENSE.txt
-  file 19 1058 license/crates/calloop-wayland-source-0.3.0/LICENSE.txt
-  file 19 1058 license/crates/calloop-wayland-source-0.4.1/LICENSE.txt
-  file 201 10847 license/crates/cc-1.13.0/LICENSE-APACHE
-  file 25 1057 license/crates/cc-1.13.0/LICENSE-MIT
-  file 9 1076 license/crates/cfg_aliases-0.2.2/LICENSE
-  file 201 10847 license/crates/cfg-if-1.0.5/LICENSE-APACHE
-  file 25 1057 license/crates/cfg-if-1.0.5/LICENSE-MIT
-  file 5 321 license/crates/cgl-0.3.2/COPYING
-  file 201 10847 license/crates/cgl-0.3.2/LICENSE-APACHE
-  file 25 1067 license/crates/cgl-0.3.2/LICENSE-MIT
-  file 23 1338 license/crates/clipboard-win-5.5.0/LICENSE
-  file 201 11357 license/crates/codespan-reporting-0.11.1/LICENSE
-  file 22 1085 license/crates/combine-4.6.9/LICENSE
-  file 201 10847 license/crates/concurrent-queue-2.5.0/LICENSE-APACHE
-  file 23 1023 license/crates/concurrent-queue-2.5.0/LICENSE-MIT
-  file 201 10847 license/crates/core-foundation-0.9.4/LICENSE-APACHE
-  file 25 1067 license/crates/core-foundation-0.9.4/LICENSE-MIT
-  file 201 10847 license/crates/core-foundation-sys-0.8.7/LICENSE-APACHE
-  file 25 1067 license/crates/core-foundation-sys-0.8.7/LICENSE-MIT
-  file 5 321 license/crates/core-graphics-0.23.2/COPYRIGHT
-  file 201 10847 license/crates/core-graphics-0.23.2/LICENSE-APACHE
-  file 25 1067 license/crates/core-graphics-0.23.2/LICENSE-MIT
-  file 201 10847 license/crates/core-graphics-types-0.1.3/LICENSE-APACHE
-  file 25 1067 license/crates/core-graphics-types-0.1.3/LICENSE-MIT
-  file 202 11358 license/crates/crc32fast-1.5.6/LICENSE-APACHE
-  file 21 1097 license/crates/crc32fast-1.5.6/LICENSE-MIT
-  file 201 10847 license/crates/crossbeam-utils-0.8.23/LICENSE-APACHE
-  file 27 1099 license/crates/crossbeam-utils-0.8.23/LICENSE-MIT
-  file 21 1082 license/crates/crunchy-0.2.4/LICENSE
-  file 202 11346 license/crates/cursor-icon-1.2.0/LICENSE-APACHE
-  file 19 1059 license/crates/cursor-icon-1.2.0/LICENSE-MIT
-  file 11 844 license/crates/cursor-icon-1.2.0/LICENSE-ZLIB
-  file 21 1208 license/crates/dispatch-0.2.0/SPDX-MIT.template-fallback.txt
-  file 179 10204 license/crates/dispatch2-0.3.1/LICENSE-APACHE.txt
-  file 25 1053 license/crates/dispatch2-0.3.1/LICENSE-MIT.txt
-  file 11 838 license/crates/dispatch2-0.3.1/LICENSE-ZLIB.txt
-  file 201 10847 license/crates/displaydoc-0.2.7/LICENSE-APACHE
-  file 23 1023 license/crates/displaydoc-0.2.7/LICENSE-MIT
-  file 19 1056 license/crates/dlib-0.5.3/LICENSE.txt
-  file 73 10280 license/crates/document-features-0.2.12/LICENSE-APACHE
-  file 19 1082 license/crates/document-features-0.2.12/LICENSE-MIT
-  file 201 10850 license/crates/downcast-rs-1.2.1/LICENSE-APACHE
-  file 25 1073 license/crates/downcast-rs-1.2.1/LICENSE-MIT
-  file 201 11323 license/crates/dpi-0.1.2/LICENSE
-  file 51 2444 license/crates/dpi-0.1.2/LICENSE-LIBM-MIT
-  file 201 10850 license/crates/ecolor-0.31.1/LICENSE-APACHE
-  file 25 1092 license/crates/ecolor-0.31.1/LICENSE-MIT
-  file 201 10850 license/crates/eframe-0.31.1/LICENSE-APACHE
-  file 25 1092 license/crates/eframe-0.31.1/LICENSE-MIT
-  file 201 10850 license/crates/egui_glow-0.31.1/LICENSE-APACHE
-  file 25 1092 license/crates/egui_glow-0.31.1/LICENSE-MIT
-  file 201 10850 license/crates/egui-0.31.1/LICENSE-APACHE
-  file 25 1092 license/crates/egui-0.31.1/LICENSE-MIT
-  file 201 10850 license/crates/egui-wgpu-0.31.1/LICENSE-APACHE
-  file 25 1092 license/crates/egui-wgpu-0.31.1/LICENSE-MIT
-  file 201 10850 license/crates/egui-winit-0.31.1/LICENSE-APACHE
-  file 25 1092 license/crates/egui-winit-0.31.1/LICENSE-MIT
-  file 201 10850 license/crates/emath-0.31.1/LICENSE-APACHE
-  file 25 1092 license/crates/emath-0.31.1/LICENSE-MIT
-  file 92 4301 license/crates/epaint_default_fonts-0.31.1/fonts/OFL.txt
-  file 96 4673 license/crates/epaint_default_fonts-0.31.1/fonts/UFL.txt
-  file 201 10850 license/crates/epaint-0.31.1/LICENSE-APACHE
-  file 25 1092 license/crates/epaint-0.31.1/LICENSE-MIT
-  file 201 10847 license/crates/equivalent-1.0.3/LICENSE-APACHE
-  file 25 1049 license/crates/equivalent-1.0.3/LICENSE-MIT
-  file 201 10847 license/crates/errno-0.3.15/LICENSE-APACHE
-  file 25 1054 license/crates/errno-0.3.15/LICENSE-MIT
-  file 23 1338 license/crates/error-code-3.4.0/LICENSE
-  file 7 1075 license/crates/fax-0.2.7/LICENSE
-  file 177 10174 license/crates/fdeflate-0.3.7/LICENSE-APACHE
-  file 25 1036 license/crates/fdeflate-0.3.7/LICENSE-MIT
-  file 201 10847 license/crates/find-msvc-tools-0.1.17/LICENSE-APACHE
-  file 25 1057 license/crates/find-msvc-tools-0.1.17/LICENSE-MIT
-  file 201 10847 license/crates/flate2-1.1.11/LICENSE-APACHE
-  file 25 1062 license/crates/flate2-1.1.11/LICENSE-MIT
-  file 19 856 license/crates/foldhash-0.1.5/LICENSE
-  file 202 11358 license/crates/foreign-types-0.5.0/LICENSE-APACHE
-  file 19 1072 license/crates/foreign-types-0.5.0/LICENSE-MIT
-  file 202 11358 license/crates/foreign-types-macros-0.2.4/LICENSE-APACHE
-  file 19 1072 license/crates/foreign-types-macros-0.2.4/LICENSE-MIT
-  file 202 11358 license/crates/foreign-types-shared-0.3.1/LICENSE-APACHE
-  file 19 1072 license/crates/foreign-types-shared-0.3.1/LICENSE-MIT
-  file 201 10847 license/crates/form_urlencoded-1.2.3/LICENSE-APACHE
-  file 25 1072 license/crates/form_urlencoded-1.2.3/LICENSE-MIT
-  file 202 10874 license/crates/futures-core-0.3.34/LICENSE-APACHE
-  file 26 1094 license/crates/futures-core-0.3.34/LICENSE-MIT
-  file 202 10874 license/crates/futures-task-0.3.34/LICENSE-APACHE
-  file 26 1094 license/crates/futures-task-0.3.34/LICENSE-MIT
-  file 202 10874 license/crates/futures-util-0.3.34/LICENSE-APACHE
-  file 26 1094 license/crates/futures-util-0.3.34/LICENSE-MIT
-  file 201 10847 license/crates/gethostname-1.1.0/LICENSE
-  file 201 10849 license/crates/getrandom-0.4.3/LICENSE-APACHE
-  file 26 1130 license/crates/getrandom-0.4.3/LICENSE-MIT
-  file 202 11358 license/crates/gl_generator-0.14.0/LICENSE
-  file 201 10846 license/crates/glow-0.16.0/LICENSE-APACHE
-  file 23 1022 license/crates/glow-0.16.0/LICENSE-MIT
-  file 15 819 license/crates/glow-0.16.0/LICENSE-ZLIB
-  file 201 11312 license/crates/glutin_egl_sys-0.7.1/LICENSE
-  file 201 11312 license/crates/glutin_glx_sys-0.6.1/LICENSE
-  file 201 11312 license/crates/glutin_wgl_sys-0.6.1/LICENSE
-  file 201 11312 license/crates/glutin-0.32.3/LICENSE
-  file 19 1066 license/crates/glutin-winit-0.5.0/LICENSE
-  file 13 569 license/crates/gpu-alloc-0.6.2/LICENSE-APACHE
-  file 25 1075 license/crates/gpu-alloc-0.6.2/LICENSE-MIT
-  file 13 569 license/crates/gpu-alloc-types-0.3.1/LICENSE-APACHE
-  file 25 1075 license/crates/gpu-alloc-types-0.3.1/LICENSE-MIT
-  file 13 574 license/crates/gpu-descriptor-0.3.2/LICENSE-APACHE
-  file 25 1080 license/crates/gpu-descriptor-0.3.2/LICENSE-MIT
-  file 13 574 license/crates/gpu-descriptor-types-0.2.0/LICENSE-APACHE
-  file 25 1080 license/crates/gpu-descriptor-types-0.2.0/LICENSE-MIT
-  file 176 10173 license/crates/half-2.7.1/LICENSE-APACHE
-  file 19 1036 license/crates/half-2.7.1/LICENSE-MIT
-  file 201 10847 license/crates/hashbrown-0.15.5/LICENSE-APACHE
-  file 25 1060 license/crates/hashbrown-0.15.5/LICENSE-MIT
-  file 201 10847 license/crates/hashbrown-0.17.2/LICENSE-APACHE
-  file 25 1060 license/crates/hashbrown-0.17.2/LICENSE-MIT
-  file 201 10847 license/crates/heck-0.5.0/LICENSE-APACHE
-  file 25 1071 license/crates/heck-0.5.0/LICENSE-MIT
-  file 201 10847 license/crates/hermit-abi-0.5.3/LICENSE-APACHE
-  file 23 1023 license/crates/hermit-abi-0.5.3/LICENSE-MIT
-  file 10 607 license/crates/hexf-parse-0.2.1/LICENSE
-  file 46 2195 license/crates/icu_collections-2.4.0/LICENSE
-  file 46 2195 license/crates/icu_locale_core-2.4.0/LICENSE
-  file 46 2195 license/crates/icu_normalizer_data-2.4.0/LICENSE
-  file 46 2195 license/crates/icu_normalizer-2.4.0/LICENSE
-  file 46 2195 license/crates/icu_properties_data-2.4.0/LICENSE
-  file 46 2195 license/crates/icu_properties-2.4.0/LICENSE
-  file 46 2195 license/crates/icu_provider-2.4.0/LICENSE
-  file 201 10847 license/crates/idna_adapter-1.2.2/LICENSE-APACHE
-  file 25 1062 license/crates/idna_adapter-1.2.2/LICENSE-MIT
-  file 201 10847 license/crates/idna-1.1.0/LICENSE-APACHE
-  file 25 1072 license/crates/idna-1.1.0/LICENSE-MIT
-  file 177 10174 license/crates/image-0.25.10/LICENSE-APACHE
-  file 25 1036 license/crates/image-0.25.10/LICENSE-MIT
-  file 201 10847 license/crates/indexmap-2.14.2/LICENSE-APACHE
-  file 25 1049 license/crates/indexmap-2.14.2/LICENSE-MIT
-  file 201 10847 license/crates/jni-0.22.4/LICENSE-APACHE
-  file 21 1104 license/crates/jni-0.22.4/LICENSE-MIT
-  file 201 10847 license/crates/jni-macros-0.22.4/LICENSE-APACHE
-  file 21 1104 license/crates/jni-macros-0.22.4/LICENSE-MIT
-  file 202 11358 license/crates/jni-sys-0.3.1/LICENSE-APACHE
-  file 19 1071 license/crates/jni-sys-0.3.1/LICENSE-MIT
-  file 202 11358 license/crates/jni-sys-0.4.1/LICENSE-APACHE
-  file 19 1071 license/crates/jni-sys-0.4.1/LICENSE-MIT
-  file 202 11358 license/crates/jni-sys-macros-0.4.1/LICENSE-APACHE
-  file 19 1071 license/crates/jni-sys-macros-0.4.1/LICENSE-MIT
-  file 201 10847 license/crates/jobserver-0.1.35/LICENSE-APACHE
-  file 25 1057 license/crates/jobserver-0.1.35/LICENSE-MIT
-  file 201 10847 license/crates/js-sys-0.3.107/LICENSE-APACHE
-  file 25 1057 license/crates/js-sys-0.3.107/LICENSE-MIT
-  file 202 11358 license/crates/khronos_api-3.1.0/LICENSE
-  file 201 10847 license/crates/khronos-egl-6.0.0/LICENSE-APACHE
-  file 23 1023 license/crates/khronos-egl-6.0.0/LICENSE-MIT
-  file 176 9723 license/crates/libc-0.2.191/LICENSE-APACHE
-  file 25 1066 license/crates/libc-0.2.191/LICENSE-MIT
-  file 12 736 license/crates/libloading-0.8.9/LICENSE
-  file 21 1062 license/crates/libredox-0.1.25/LICENSE
-  file 29 881 license/crates/linux-raw-sys-0.12.1/COPYRIGHT
-  file 201 10847 license/crates/linux-raw-sys-0.12.1/LICENSE-APACHE
-  file 220 12243 license/crates/linux-raw-sys-0.12.1/LICENSE-Apache-2.0_WITH_LLVM-exception
-  file 23 1023 license/crates/linux-raw-sys-0.12.1/LICENSE-MIT
-  file 29 881 license/crates/linux-raw-sys-0.4.15/COPYRIGHT
-  file 201 10847 license/crates/linux-raw-sys-0.4.15/LICENSE-APACHE
-  file 220 12243 license/crates/linux-raw-sys-0.4.15/LICENSE-Apache-2.0_WITH_LLVM-exception
-  file 23 1023 license/crates/linux-raw-sys-0.4.15/LICENSE-MIT
-  file 46 2195 license/crates/litemap-0.8.3/LICENSE
-  file 176 9723 license/crates/litrs-1.1.0/LICENSE-APACHE
-  file 25 1062 license/crates/litrs-1.1.0/LICENSE-MIT
-  file 201 10847 license/crates/lock_api-0.4.14/LICENSE-APACHE
-  file 25 1071 license/crates/lock_api-0.4.14/LICENSE-MIT
-  file 201 10847 license/crates/log-0.4.35/LICENSE-APACHE
-  file 25 1071 license/crates/log-0.4.35/LICENSE-MIT
-  file 21 1071 license/crates/malloc_buf-0.0.6/LICENSE
-  file 3 126 license/crates/memchr-2.8.4/COPYING
-  file 21 1081 license/crates/memchr-2.8.4/LICENSE-MIT
-  file 201 10835 license/crates/memmap2-0.9.12/LICENSE-APACHE
-  file 26 1091 license/crates/memmap2-0.9.12/LICENSE-MIT
-  file 19 1055 license/crates/memoffset-0.9.1/LICENSE
-  file 201 10847 license/crates/metal-0.31.0/LICENSE-APACHE
-  file 25 1071 license/crates/metal-0.31.0/LICENSE-MIT
-  file 25 1213 license/crates/miniz_oxide-0.8.9/LICENSE
-  file 177 10174 license/crates/miniz_oxide-0.8.9/LICENSE-APACHE.md
-  file 24 1212 license/crates/miniz_oxide-0.8.9/LICENSE-MIT.md
-  file 14 984 license/crates/miniz_oxide-0.8.9/LICENSE-ZLIB.md
-  file 25 1213 license/crates/miniz_oxide-0.9.1/LICENSE
-  file 177 10174 license/crates/miniz_oxide-0.9.1/LICENSE-APACHE.md
-  file 24 1212 license/crates/miniz_oxide-0.9.1/LICENSE-MIT.md
-  file 14 984 license/crates/miniz_oxide-0.9.1/LICENSE-ZLIB.md
-  file 201 11348 license/crates/moxcms-0.8.1/LICENSE-APACHE.md
-  file 26 1506 license/crates/moxcms-0.8.1/LICENSE.md
-  file 176 10173 license/crates/naga-24.0.0/LICENSE.APACHE
-  file 21 1078 license/crates/naga-24.0.0/LICENSE.MIT
-  file 201 11357 license/crates/ndk-0.9.0/LICENSE-APACHE
-  file 19 1036 license/crates/ndk-0.9.0/LICENSE-MIT
-  file 201 11357 license/crates/ndk-context-0.1.1/LICENSE-APACHE
-  file 19 1036 license/crates/ndk-context-0.1.1/LICENSE-MIT
-  file 201 11357 license/crates/ndk-sys-0.5.0+25.2.9519653/LICENSE-APACHE
-  file 19 1036 license/crates/ndk-sys-0.5.0+25.2.9519653/LICENSE-MIT
-  file 201 11357 license/crates/ndk-sys-0.6.0+11769913/LICENSE-APACHE
-  file 19 1036 license/crates/ndk-sys-0.6.0+11769913/LICENSE-MIT
-  file 202 11358 license/crates/nohash-hasher-0.2.0/LICENSE-APACHE
-  file 18 1069 license/crates/nohash-hasher-0.2.0/LICENSE-MIT
-  file 176 9723 license/crates/num_enum_derive-0.7.6/LICENSE-APACHE
-  file 27 1484 license/crates/num_enum_derive-0.7.6/LICENSE-BSD
-  file 23 1023 license/crates/num_enum_derive-0.7.6/LICENSE-MIT
-  file 176 9723 license/crates/num_enum-0.7.6/LICENSE-APACHE
-  file 27 1484 license/crates/num_enum-0.7.6/LICENSE-BSD
-  file 23 1023 license/crates/num_enum-0.7.6/LICENSE-MIT
-  file 201 10847 license/crates/num-traits-0.2.19/LICENSE-APACHE
-  file 25 1071 license/crates/num-traits-0.2.19/LICENSE-MIT
-  file 21 1066 license/crates/objc-0.2.7/LICENSE.txt
-  file 25 1053 license/crates/objc-sys-0.3.5/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-0.5.3/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-0.6.5/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-app-kit-0.2.2/LICENSE-MIT.txt
-  file 179 10204 license/crates/objc2-app-kit-0.3.2/LICENSE-APACHE.txt
-  file 25 1053 license/crates/objc2-app-kit-0.3.2/LICENSE-MIT.txt
-  file 11 838 license/crates/objc2-app-kit-0.3.2/LICENSE-ZLIB.txt
-  file 25 1053 license/crates/objc2-cloud-kit-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-contacts-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-core-data-0.2.2/LICENSE-MIT.txt
-  file 179 10204 license/crates/objc2-core-foundation-0.3.2/LICENSE-APACHE.txt
-  file 25 1053 license/crates/objc2-core-foundation-0.3.2/LICENSE-MIT.txt
-  file 11 838 license/crates/objc2-core-foundation-0.3.2/LICENSE-ZLIB.txt
-  file 179 10204 license/crates/objc2-core-graphics-0.3.2/LICENSE-APACHE.txt
-  file 25 1053 license/crates/objc2-core-graphics-0.3.2/LICENSE-MIT.txt
-  file 11 838 license/crates/objc2-core-graphics-0.3.2/LICENSE-ZLIB.txt
-  file 25 1053 license/crates/objc2-core-image-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-core-location-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-encode-4.1.0/LICENSE-MIT.txt
-  file 86 3079 license/crates/objc2-foundation-0.2.2/src/copying.rs
-  file 17 618 license/crates/objc2-foundation-0.2.2/src/tests/copying.rs
-  file 241 8610 license/crates/objc2-foundation-0.3.2/src/copying.rs
-  file 17 618 license/crates/objc2-foundation-0.3.2/src/tests/copying.rs
-  file 179 10204 license/crates/objc2-io-surface-0.3.2/LICENSE-APACHE.txt
-  file 25 1053 license/crates/objc2-io-surface-0.3.2/LICENSE-MIT.txt
-  file 11 838 license/crates/objc2-io-surface-0.3.2/LICENSE-ZLIB.txt
-  file 25 1053 license/crates/objc2-link-presentation-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-metal-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-quartz-core-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-symbols-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-ui-kit-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-uniform-type-identifiers-0.2.2/LICENSE-MIT.txt
-  file 25 1053 license/crates/objc2-user-notifications-0.2.2/LICENSE-MIT.txt
-  file 201 10847 license/crates/once_cell-1.21.4/LICENSE-APACHE
-  file 23 1023 license/crates/once_cell-1.21.4/LICENSE-MIT
-  file 21 1085 license/crates/orbclient-0.3.55/LICENSE
-  file 25 1057 license/crates/ordered-float-4.6.0/LICENSE-MIT
-  file 176 10173 license/crates/owned_ttf_parser-0.25.1/LICENSE
-  file 201 10847 license/crates/parking_lot_core-0.9.12/LICENSE-APACHE
-  file 25 1071 license/crates/parking_lot_core-0.9.12/LICENSE-MIT
-  file 201 10847 license/crates/parking_lot-0.12.5/LICENSE-APACHE
-  file 25 1071 license/crates/parking_lot-0.12.5/LICENSE-MIT
-  file 176 9723 license/crates/paste-1.0.15/LICENSE-APACHE
-  file 23 1023 license/crates/paste-1.0.15/LICENSE-MIT
-  file 201 10847 license/crates/percent-encoding-2.3.2/LICENSE-APACHE
-  file 25 1072 license/crates/percent-encoding-2.3.2/LICENSE-MIT
-  file 177 10174 license/crates/pin-project-1.2.0/LICENSE-APACHE
-  file 23 1023 license/crates/pin-project-1.2.0/LICENSE-MIT
-  file 177 10174 license/crates/pin-project-internal-1.2.0/LICENSE-APACHE
-  file 23 1023 license/crates/pin-project-internal-1.2.0/LICENSE-MIT
-  file 177 10174 license/crates/pin-project-lite-0.2.19/LICENSE-APACHE
-  file 23 1023 license/crates/pin-project-lite-0.2.19/LICENSE-MIT
-  file 201 10847 license/crates/pkg-config-0.3.34/LICENSE-APACHE
-  file 25 1057 license/crates/pkg-config-0.3.34/LICENSE-MIT
-  file 201 10847 license/crates/plain-0.2.3/LICENSE-APACHE
-  file 25 1062 license/crates/plain-0.2.3/LICENSE-MIT
-  file 201 10847 license/crates/png-0.18.1/LICENSE-APACHE
-  file 25 1048 license/crates/png-0.18.1/LICENSE-MIT
-  file 201 10847 license/crates/polling-3.12.0/LICENSE-APACHE
-  file 23 1023 license/crates/polling-3.12.0/LICENSE-MIT
-  file 201 10847 license/crates/pollster-0.4.0/LICENSE-APACHE
-  file 25 1064 license/crates/pollster-0.4.0/LICENSE-MIT
-  file 46 2195 license/crates/potential_utf-0.1.6/LICENSE
-  file 201 10860 license/crates/proc-macro-crate-3.5.0/LICENSE-APACHE
-  file 23 1023 license/crates/proc-macro-crate-3.5.0/LICENSE-MIT
-  file 176 9723 license/crates/proc-macro2-1.0.107/LICENSE-APACHE
-  file 23 1023 license/crates/proc-macro2-1.0.107/LICENSE-MIT
-  file 201 10818 license/crates/profiling-1.0.18/LICENSE-APACHE
-  file 21 1093 license/crates/profiling-1.0.18/LICENSE-MIT
-  file 201 11348 license/crates/pxfm-0.1.30/LICENSE-APACHE.md
-  file 26 1506 license/crates/pxfm-0.1.30/LICENSE.md
-  file 202 11358 license/crates/quick-error-2.0.1/LICENSE-APACHE
-  file 19 1070 license/crates/quick-error-2.0.1/LICENSE-MIT
-  file 23 1082 license/crates/quick-xml-0.41.0/LICENSE-MIT.md
-  file 176 9723 license/crates/quote-1.0.47/LICENSE-APACHE
-  file 23 1023 license/crates/quote-1.0.47/LICENSE-MIT
-  file 76 10417 license/crates/r-efi-6.0.0/SPDX-Apache-2.0.template-fallback.txt
-  file 179 26145 license/crates/r-efi-6.0.0/SPDX-LGPL-2.1-or-later.template-fallback.txt
-  file 21 1208 license/crates/r-efi-6.0.0/SPDX-MIT.template-fallback.txt
-  file 177 10174 license/crates/raw-window-handle-0.6.2/LICENSE-APACHE.md
-  file 21 1064 license/crates/raw-window-handle-0.6.2/LICENSE-MIT.md
-  file 11 836 license/crates/raw-window-handle-0.6.2/LICENSE-ZLIB.md
-  file 22 1076 license/crates/redox_syscall-0.4.1/LICENSE
-  file 22 1076 license/crates/redox_syscall-0.5.18/LICENSE
-  file 22 1076 license/crates/redox_syscall-0.9.5/LICENSE
-  file 201 10847 license/crates/renderdoc-sys-1.1.0/LICENSE-APACHE
-  file 25 1057 license/crates/renderdoc-sys-1.1.0/LICENSE-MIT
-  file 201 10847 license/crates/rustc_version-0.4.1/LICENSE-APACHE
-  file 25 1071 license/crates/rustc_version-0.4.1/LICENSE-MIT
-  file 201 10847 license/crates/rustc-hash-1.1.0/LICENSE-APACHE
-  file 23 1023 license/crates/rustc-hash-1.1.0/LICENSE-MIT
-  file 176 9722 license/crates/rustc-hash-2.1.4/LICENSE-APACHE
-  file 23 1022 license/crates/rustc-hash-2.1.4/LICENSE-MIT
-  file 29 853 license/crates/rustix-0.38.44/COPYRIGHT
-  file 201 10847 license/crates/rustix-0.38.44/LICENSE-APACHE
-  file 220 12243 license/crates/rustix-0.38.44/LICENSE-Apache-2.0_WITH_LLVM-exception
-  file 23 1023 license/crates/rustix-0.38.44/LICENSE-MIT
-  file 29 853 license/crates/rustix-1.1.6/COPYRIGHT
-  file 201 10847 license/crates/rustix-1.1.6/LICENSE-APACHE
-  file 220 12243 license/crates/rustix-1.1.6/LICENSE-Apache-2.0_WITH_LLVM-exception
-  file 23 1023 license/crates/rustix-1.1.6/LICENSE-MIT
-  file 176 9723 license/crates/rustversion-1.0.23/LICENSE-APACHE
-  file 23 1023 license/crates/rustversion-1.0.23/LICENSE-MIT
-  file 3 126 license/crates/same-file-1.0.6/COPYING
-  file 21 1081 license/crates/same-file-1.0.6/LICENSE-MIT
-  file 201 10847 license/crates/scoped-tls-1.0.1/LICENSE-APACHE
-  file 25 1057 license/crates/scoped-tls-1.0.1/LICENSE-MIT
-  file 201 10847 license/crates/scopeguard-1.2.0/LICENSE-APACHE
-  file 25 1097 license/crates/scopeguard-1.2.0/LICENSE-MIT
-  file 176 9723 license/crates/semver-1.0.28/LICENSE-APACHE
-  file 23 1023 license/crates/semver-1.0.28/LICENSE-MIT
-  file 176 9723 license/crates/serde_core-1.0.229/LICENSE-APACHE
-  file 23 1023 license/crates/serde_core-1.0.229/LICENSE-MIT
-  file 176 9723 license/crates/serde_derive-1.0.229/LICENSE-APACHE
-  file 23 1023 license/crates/serde_derive-1.0.229/LICENSE-MIT
-  file 176 9723 license/crates/serde-1.0.229/LICENSE-APACHE
-  file 23 1023 license/crates/serde-1.0.229/LICENSE-MIT
-  file 13 566 license/crates/shlex-2.0.1/LICENSE-APACHE
-  file 21 1092 license/crates/shlex-2.0.1/LICENSE-MIT
-  file 201 10847 license/crates/simd_cesu8-1.2.0/LICENSE-APACHE
-  file 23 1023 license/crates/simd_cesu8-1.2.0/LICENSE-MIT
-  file 21 1078 license/crates/simd-adler32-0.3.10/LICENSE.md
-  file 177 10173 license/crates/simdutf8-0.1.5/LICENSE-Apache
-  file 19 1035 license/crates/simdutf8-0.1.5/LICENSE-MIT
-  file 25 1055 license/crates/slab-0.4.12/LICENSE
-  file 19 884 license/crates/slotmap-1.1.1/LICENSE
-  file 201 10847 license/crates/smallvec-1.16.6/LICENSE-APACHE
-  file 25 1072 license/crates/smallvec-1.16.6/LICENSE-MIT
-  file 19 1056 license/crates/smithay-client-toolkit-0.19.2/LICENSE.txt
-  file 19 1056 license/crates/smithay-client-toolkit-0.20.0/LICENSE.txt
-  file 19 1073 license/crates/smithay-clipboard-0.7.3/LICENSE
-  file 201 10847 license/crates/smol_str-0.2.2/LICENSE-APACHE
-  file 23 1023 license/crates/smol_str-0.2.2/LICENSE-MIT
-  file 202 11358 license/crates/spirv-0.3.0+sdk-1.3.268.0/LICENSE
-  file 201 10847 license/crates/stable_deref_trait-1.2.1/LICENSE-APACHE
-  file 25 1056 license/crates/stable_deref_trait-1.2.1/LICENSE-MIT
-  file 202 11358 license/crates/static_assertions-1.1.0/LICENSE-APACHE
-  file 21 1072 license/crates/static_assertions-1.1.0/LICENSE-MIT
-  file 21 1072 license/crates/strum_macros-0.26.4/LICENSE
-  file 21 1072 license/crates/strum-0.26.3/LICENSE
-  file 176 9723 license/crates/syn-2.0.119/LICENSE-APACHE
-  file 23 1023 license/crates/syn-2.0.119/LICENSE-MIT
-  file 176 9723 license/crates/syn-3.0.10/LICENSE-APACHE
-  file 23 1023 license/crates/syn-3.0.10/LICENSE-MIT
-  file 7 1052 license/crates/synstructure-0.14.0/LICENSE
-  file 3 126 license/crates/termcolor-1.4.1/COPYING
-  file 21 1081 license/crates/termcolor-1.4.1/LICENSE-MIT
-  file 176 9723 license/crates/thiserror-1.0.69/LICENSE-APACHE
-  file 23 1023 license/crates/thiserror-1.0.69/LICENSE-MIT
-  file 176 9723 license/crates/thiserror-2.0.21/LICENSE-APACHE
-  file 23 1023 license/crates/thiserror-2.0.21/LICENSE-MIT
-  file 176 9723 license/crates/thiserror-impl-1.0.69/LICENSE-APACHE
-  file 23 1023 license/crates/thiserror-impl-1.0.69/LICENSE-MIT
-  file 176 9723 license/crates/thiserror-impl-2.0.21/LICENSE-APACHE
-  file 23 1023 license/crates/thiserror-impl-2.0.21/LICENSE-MIT
-  file 21 1073 license/crates/tiff-0.11.3/LICENSE
-  file 46 2195 license/crates/tinystr-0.8.5/LICENSE
-  file 21 1070 license/crates/tokio-1.54.1/LICENSE
-  file 202 11349 license/crates/toml_datetime-1.1.3+spec-1.1.0/LICENSE-APACHE
-  file 19 1062 license/crates/toml_datetime-1.1.3+spec-1.1.0/LICENSE-MIT
-  file 202 11349 license/crates/toml_edit-0.25.21+spec-1.1.0/LICENSE-APACHE
-  file 19 1062 license/crates/toml_edit-0.25.21+spec-1.1.0/LICENSE-MIT
-  file 202 11349 license/crates/toml_parser-1.1.7+spec-1.1.0/LICENSE-APACHE
-  file 19 1062 license/crates/toml_parser-1.1.7+spec-1.1.0/LICENSE-MIT
-  file 25 1062 license/crates/tracing-0.1.44/LICENSE
-  file 25 1062 license/crates/tracing-core-0.1.36/LICENSE
-  file 201 10847 license/crates/ttf-parser-0.25.1/LICENSE-APACHE
-  file 20 1061 license/crates/ttf-parser-0.25.1/LICENSE-MIT
-  file 405 22196 license/crates/type-map-0.5.1/LICENSE-APACHE
-  file 79 3147 license/crates/type-map-0.5.1/LICENSE-MIT
-  file 176 9723 license/crates/unicode-ident-1.0.27/LICENSE-APACHE
-  file 23 1023 license/crates/unicode-ident-1.0.27/LICENSE-MIT
-  file 39 1995 license/crates/unicode-ident-1.0.27/LICENSE-UNICODE
-  file 7 321 license/crates/unicode-segmentation-1.13.3/COPYRIGHT
-  file 201 10847 license/crates/unicode-segmentation-1.13.3/LICENSE-APACHE
-  file 25 1071 license/crates/unicode-segmentation-1.13.3/LICENSE-MIT
-  file 7 321 license/crates/unicode-width-0.1.14/COPYRIGHT
-  file 201 10847 license/crates/unicode-width-0.1.14/LICENSE-APACHE
-  file 25 1071 license/crates/unicode-width-0.1.14/LICENSE-MIT
-  file 7 321 license/crates/unicode-xid-0.2.6/COPYRIGHT
-  file 201 10847 license/crates/unicode-xid-0.2.6/LICENSE-APACHE
-  file 25 1071 license/crates/unicode-xid-0.2.6/LICENSE-MIT
-  file 201 10847 license/crates/url-2.5.9/LICENSE-APACHE
-  file 25 1072 license/crates/url-2.5.9/LICENSE-MIT
-  file 20 770 license/crates/utf_types-1.0.0/COPYRIGHT
-  file 202 11358 license/crates/utf_types-1.0.0/LICENSE-APACHE
-  file 25 1053 license/crates/utf_types-1.0.0/LICENSE-MIT
-  file 42 1742 license/crates/utf8_iter-1.1.0/COPYRIGHT
-  file 202 11358 license/crates/utf8_iter-1.1.0/LICENSE-APACHE
-  file 25 1053 license/crates/utf8_iter-1.1.0/LICENSE-MIT
-  file 201 10847 license/crates/version_check-0.9.5/LICENSE-APACHE
-  file 19 1085 license/crates/version_check-0.9.5/LICENSE-MIT
-  file 3 126 license/crates/walkdir-2.5.1/COPYING
-  file 21 1081 license/crates/walkdir-2.5.1/LICENSE-MIT
-  file 201 10847 license/crates/wasm-bindgen-0.2.130/LICENSE-APACHE
-  file 25 1057 license/crates/wasm-bindgen-0.2.130/LICENSE-MIT
-  file 201 10847 license/crates/wasm-bindgen-futures-0.4.80/LICENSE-APACHE
-  file 25 1057 license/crates/wasm-bindgen-futures-0.4.80/LICENSE-MIT
-  file 201 10847 license/crates/wasm-bindgen-macro-0.2.130/LICENSE-APACHE
-  file 25 1057 license/crates/wasm-bindgen-macro-0.2.130/LICENSE-MIT
-  file 201 10847 license/crates/wasm-bindgen-macro-support-0.2.130/LICENSE-APACHE
-  file 25 1057 license/crates/wasm-bindgen-macro-support-0.2.130/LICENSE-MIT
-  file 201 10847 license/crates/wasm-bindgen-shared-0.2.130/LICENSE-APACHE
-  file 25 1057 license/crates/wasm-bindgen-shared-0.2.130/LICENSE-MIT
-  file 19 1057 license/crates/wayland-backend-0.3.17/LICENSE.txt
-  file 19 1057 license/crates/wayland-client-0.31.15/LICENSE.txt
-  file 19 1059 license/crates/wayland-csd-frame-0.3.0/LICENSE
-  file 19 1057 license/crates/wayland-cursor-0.31.14/LICENSE.txt
-  file 19 1057 license/crates/wayland-protocols-0.32.13/LICENSE.txt
-  file 19 1057 license/crates/wayland-protocols-experimental-20250721.0.1/LICENSE.txt
-  file 19 1057 license/crates/wayland-protocols-misc-0.3.12/LICENSE.txt
-  file 19 1057 license/crates/wayland-protocols-plasma-0.3.12/LICENSE.txt
-  file 19 1057 license/crates/wayland-protocols-wlr-0.3.12/LICENSE.txt
-  file 19 1057 license/crates/wayland-scanner-0.31.11/LICENSE.txt
-  file 19 1057 license/crates/wayland-sys-0.31.11/LICENSE.txt
-  file 201 10847 license/crates/web-sys-0.3.107/LICENSE-APACHE
-  file 25 1057 license/crates/web-sys-0.3.107/LICENSE-MIT
-  file 201 11338 license/crates/web-time-1.1.0/LICENSE-APACHE
-  file 21 1065 license/crates/web-time-1.1.0/LICENSE-MIT
-  file 190 10283 license/crates/webbrowser-1.2.8/LICENSE-APACHE
-  file 27 1084 license/crates/webbrowser-1.2.8/LICENSE-MIT
-  file 201 10846 license/crates/weezl-0.1.12/LICENSE-APACHE
-  file 22 1080 license/crates/weezl-0.1.12/LICENSE-MIT
-  file 176 10173 license/crates/wgpu-24.0.5/LICENSE.APACHE
-  file 21 1078 license/crates/wgpu-24.0.5/LICENSE.MIT
-  file 176 10173 license/crates/wgpu-core-24.0.5/LICENSE.APACHE
-  file 21 1078 license/crates/wgpu-core-24.0.5/LICENSE.MIT
-  file 1 17 license/crates/wgpu-hal-24.0.4/LICENSE.APACHE
-  file 1 14 license/crates/wgpu-hal-24.0.4/LICENSE.MIT
-  file 176 10173 license/crates/wgpu-types-24.0.0/LICENSE.APACHE
-  file 21 1078 license/crates/wgpu-types-24.0.0/LICENSE.MIT
-  file 201 11357 license/crates/winapi-0.3.9/LICENSE-APACHE
-  file 19 1073 license/crates/winapi-0.3.9/LICENSE-MIT
-  file 201 11357 license/crates/winapi-i686-pc-windows-gnu-0.4.0/LICENSE-APACHE
-  file 19 1073 license/crates/winapi-i686-pc-windows-gnu-0.4.0/LICENSE-MIT
-  file 3 126 license/crates/winapi-util-0.1.11/COPYING
-  file 21 1081 license/crates/winapi-util-0.1.11/LICENSE-MIT
-  file 201 11357 license/crates/winapi-x86_64-pc-windows-gnu-0.4.0/LICENSE-APACHE
-  file 19 1073 license/crates/winapi-x86_64-pc-windows-gnu-0.4.0/LICENSE-MIT
-  file 201 11351 license/crates/windows_aarch64_gnullvm-0.52.6/license-apache-2.0
-  file 21 1141 license/crates/windows_aarch64_gnullvm-0.52.6/license-mit
-  file 201 11351 license/crates/windows_aarch64_msvc-0.52.6/license-apache-2.0
-  file 21 1141 license/crates/windows_aarch64_msvc-0.52.6/license-mit
-  file 201 11351 license/crates/windows_i686_gnu-0.52.6/license-apache-2.0
-  file 21 1141 license/crates/windows_i686_gnu-0.52.6/license-mit
-  file 201 11351 license/crates/windows_i686_gnullvm-0.52.6/license-apache-2.0
-  file 21 1141 license/crates/windows_i686_gnullvm-0.52.6/license-mit
-  file 201 11351 license/crates/windows_i686_msvc-0.52.6/license-apache-2.0
-  file 21 1141 license/crates/windows_i686_msvc-0.52.6/license-mit
-  file 201 11351 license/crates/windows_x86_64_gnu-0.52.6/license-apache-2.0
-  file 21 1141 license/crates/windows_x86_64_gnu-0.52.6/license-mit
-  file 201 11351 license/crates/windows_x86_64_gnullvm-0.52.6/license-apache-2.0
-  file 21 1141 license/crates/windows_x86_64_gnullvm-0.52.6/license-mit
-  file 201 11351 license/crates/windows_x86_64_msvc-0.52.6/license-apache-2.0
-  file 21 1141 license/crates/windows_x86_64_msvc-0.52.6/license-mit
-  file 201 11351 license/crates/windows-0.58.0/license-apache-2.0
-  file 21 1141 license/crates/windows-0.58.0/license-mit
-  file 201 11351 license/crates/windows-core-0.58.0/license-apache-2.0
-  file 21 1141 license/crates/windows-core-0.58.0/license-mit
-  file 201 11351 license/crates/windows-implement-0.58.0/license-apache-2.0
-  file 21 1141 license/crates/windows-implement-0.58.0/license-mit
-  file 201 11351 license/crates/windows-interface-0.58.0/license-apache-2.0
-  file 21 1141 license/crates/windows-interface-0.58.0/license-mit
-  file 201 11351 license/crates/windows-link-0.101.0/license-apache-2.0
-  file 21 1141 license/crates/windows-link-0.101.0/license-mit
-  file 201 11351 license/crates/windows-link-0.2.1/license-apache-2.0
-  file 21 1141 license/crates/windows-link-0.2.1/license-mit
-  file 201 11351 license/crates/windows-result-0.2.0/license-apache-2.0
-  file 21 1141 license/crates/windows-result-0.2.0/license-mit
-  file 201 11351 license/crates/windows-strings-0.1.0/license-apache-2.0
-  file 21 1141 license/crates/windows-strings-0.1.0/license-mit
-  file 201 11351 license/crates/windows-sys-0.101.0/license-apache-2.0
-  file 21 1141 license/crates/windows-sys-0.101.0/license-mit
-  file 201 11351 license/crates/windows-sys-0.52.0/license-apache-2.0
-  file 21 1141 license/crates/windows-sys-0.52.0/license-mit
-  file 201 11351 license/crates/windows-sys-0.59.0/license-apache-2.0
-  file 21 1141 license/crates/windows-sys-0.59.0/license-mit
-  file 201 11351 license/crates/windows-sys-0.61.2/license-apache-2.0
-  file 21 1141 license/crates/windows-sys-0.61.2/license-mit
-  file 201 11351 license/crates/windows-targets-0.52.6/license-apache-2.0
-  file 21 1141 license/crates/windows-targets-0.52.6/license-mit
-  file 201 11323 license/crates/winit-0.30.13/LICENSE
-  file 18 1023 license/crates/winnow-1.0.5/LICENSE-MIT
-  file 46 2195 license/crates/writeable-0.6.4/LICENSE
-  file 23 1023 license/crates/x11-dl-2.21.0/LICENSE-MIT
-  file 202 11358 license/crates/x11rb-0.13.2/LICENSE-APACHE
-  file 25 1058 license/crates/x11rb-0.13.2/LICENSE-MIT
-  file 202 11358 license/crates/x11rb-protocol-0.13.2/LICENSE-APACHE
-  file 25 1058 license/crates/x11rb-protocol-0.13.2/LICENSE-MIT
-  file 21 1073 license/crates/xcursor-0.3.12/LICENSE
-  file 21 1082 license/crates/xkbcommon-dl-0.4.2/LICENSE
-  file 202 11347 license/crates/xkeysym-0.2.1/LICENSE-APACHE
-  file 19 1060 license/crates/xkeysym-0.2.1/LICENSE-MIT
-  file 11 845 license/crates/xkeysym-0.2.1/LICENSE-ZLIB
-  file 21 1083 license/crates/xml-rs-0.8.29/LICENSE
-  file 46 2195 license/crates/yoke-0.8.4/LICENSE
-  file 46 2195 license/crates/yoke-derive-0.8.4/LICENSE
-  file 202 11350 license/crates/zerocopy-0.8.66/LICENSE-APACHE
-  file 24 1275 license/crates/zerocopy-0.8.66/LICENSE-BSD
-  file 26 1060 license/crates/zerocopy-0.8.66/LICENSE-MIT
-  file 202 11350 license/crates/zerocopy-derive-0.8.66/LICENSE-APACHE
-  file 24 1275 license/crates/zerocopy-derive-0.8.66/LICENSE-BSD
-  file 26 1060 license/crates/zerocopy-derive-0.8.66/LICENSE-MIT
-  file 46 2195 license/crates/zerofrom-0.1.8/LICENSE
-  file 46 2195 license/crates/zerofrom-derive-0.1.8/LICENSE
-  file 46 2195 license/crates/zerotrie-0.2.5/LICENSE
-  file 46 2195 license/crates/zerovec-0.11.9/LICENSE
-  file 46 2195 license/crates/zerovec-derive-0.11.7/LICENSE
-  file 19 856 license/crates/zlib-rs-0.6.9/LICENSE
-  file 201 11357 license/crates/zune-core-0.5.4/LICENSE-APACHE
-  file 21 1073 license/crates/zune-core-0.5.4/LICENSE-MIT
-  file 19 859 license/crates/zune-core-0.5.4/LICENSE-ZLIB
-  file 201 11357 license/crates/zune-jpeg-0.5.15/LICENSE-APACHE
-  file 21 1073 license/crates/zune-jpeg-0.5.15/LICENSE-MIT
-  file 19 859 license/crates/zune-jpeg-0.5.15/LICENSE-ZLIB
-  file 355 58750 license/INDEX.md
-  file 27 1190 license/README.md
-  file 676 29873 license/tools/generate_licenses.py
-  file 28 1066 plugin.json
-  file 99 4494 README.md
-  file 3 67 rust-toolchain.toml
-  file 154 5016 src/acp.rs
-  file 392 15973 src/app.rs
-    import crate::glass
-    import crate::model::Element
-    import crate::state::state
-  file 129 4860 src/crystal.wgsl
-  file 184 5361 src/ffi.rs
-    import crate::model
-    import crate::state::state
-  file 192 6617 src/glass.rs
-    import crate::Rgba
-  file 161 5362 src/lib.rs
-    import crate::app::ui_run
-    import crate::widgets
-    import crate::ffi
-    import crate::model::Rgba
-    import crate::state::state
-    import self::acp
-    import self::app
-    import self::ffi
-    import self::glass
-    import self::model
-    import self::state
-    import self::widgets
-  file 8 142 src/main.rs
-  file 200 5117 src/model.rs
-  file 58 1863 src/state.rs
-    import crate::acp
-    import crate::model
-  file 237 6591 src/widgets.rs
-    import crate::acp
-    import crate::ffi
-    import crate::model
-    import crate::state::state
+  file 29 1108 plugin.json
+  file 226 10220 pressSRC/main.pressl
+  file 95 3644 pressui_state.c
+  file 123 5195 README.md
+  file 15 5118 rho.list
+  file 47 1786 scripts/check_plugin.py
+  file 47 1486 scripts/embed_state.py
 
 district project-metropolis
   description my project/work displayed as a city
   language HTML
   stars 1
   forks 0
-  size 459
+  size 460
   branch main
-  pushed 2026-12-26T06:21:04Z
+  pushed 2026-12-26T13:34:11Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
-  lines 8058
+  lines 8060
   file 15 859 .github/FUNDING.yml
   file 32 1107 .github/workflows/city-layout.yml
   file 26 679 .github/workflows/deploy.yml
   file 7 60 .gitignore
   file 19 726 index.html
   file 25 675 package.json
-  file 7837 311092 public/city-layout.txt
+  file 7839 311147 public/city-layout.txt
   file 12 484 public/favicon.svg
   file 57 2858 README.md
   file 3 100 src/main.tsx
