@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-26T22:29:39Z
+updated 2026-12-27T13:01:09Z
 districts 16
-buildings 2804
+buildings 2827
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 106
+  size 109
   branch main
-  pushed 2026-12-26T22:29:39Z
+  pushed 2026-12-27T07:52:59Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 194 tamagotchi-state.json
-  file 61 5169 tamagotchi.svg
+  file 12 195 tamagotchi-state.json
+  file 57 4908 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5243,13 +5243,14 @@ district particle-game
   forks 0
   size 33
   branch main
-  pushed 2026-11-25T18:38:29Z
+  pushed 2026-12-27T13:01:09Z
   fork false
   url https://github.com/jason1015-coder/particle-game
-  files 3
-  lines 1243
+  files 4
+  lines 1264
   file 48 899 .github/workflows/pages.yml
   file 1153 44409 index.html
+  file 21 1064 LICENSE
   file 42 2045 README.md
 
 district press
@@ -5257,24 +5258,24 @@ district press
   language Rust
   stars 1
   forks 0
-  size 89130
+  size 89224
   branch master
-  pushed 2026-12-26T15:43:34Z
+  pushed 2026-12-27T12:07:07Z
   fork false
   url https://github.com/press-lang/press
-  files 401
-  lines 88335
+  files 423
+  lines 92664
   file 106 3008 .github/scripts/build-deb.sh
   file 73 1765 .github/scripts/build-pacman.sh
   file 85 2044 .github/scripts/build-rpm.sh
-  file 127 4576 .github/scripts/check-no-c.sh
+  file 130 4821 .github/scripts/check-no-c.sh
   file 30 863 .github/scripts/install-llvm21.sh
   file 305 10112 .github/workflows/build-compiler-rho.yml
   file 285 8928 .github/workflows/build.yml
   file 71 2085 .github/workflows/ci-images.yml
   file 91 3739 .github/workflows/sanitizers.yml
-  file 354 12116 .github/workflows/test.yml
-  file 142 3236 .gitignore
+  file 370 12774 .github/workflows/test.yml
+  file 143 3250 .gitignore
   file 440 21327 BENCH.md
   file 20 728 bench/compile_helper.rs
   file 8 512 bench/fixtures/alloc_loop.pressl
@@ -5287,13 +5288,14 @@ district press
   file 2 56 bench/fixtures/startup.pressl
   file 117 3447 bench/run.sh
   file 222 9230 build.rs
-  file 67 1721 Cargo.toml
+  file 67 1741 Cargo.toml
   file 17 625 dist-workspace.toml
-  file 19 700 docker/ci/arch.Dockerfile
-  file 23 905 docker/ci/fedora.Dockerfile
+  file 20 778 docker/ci/arch.Dockerfile
+  file 24 983 docker/ci/fedora.Dockerfile
   file 31 1124 docker/ci/ubuntu-32bit.Dockerfile
-  file 68 3382 docker/ci/ubuntu.Dockerfile
-  file 85 4686 docs/GUEST-ABI-V1.md
+  file 69 3460 docker/ci/ubuntu.Dockerfile
+  file 41 2028 docs/dependency-licence-review.md
+  file 209 10618 docs/GUEST-ABI-V1.md
   file 304 19536 docs/SUPPORT-MATRIX.md
   file 18 1148 ecosystems/c.toml
   file 18 1155 ecosystems/cpp.toml
@@ -5312,6 +5314,15 @@ district press
   file 22 934 ecosystems/swift.toml
   file 25 999 ecosystems/typescript.toml
   file 15 650 ecosystems/wasm-aot.toml
+  file 20 666 examples/egui_demo/guest/Cargo.toml
+  file 452 16588 examples/egui_demo/guest/src/lib.rs
+  file 12 23722 examples/egui_demo/pressSRC/main.pressl
+  file 85 3422 examples/egui_demo/README.md
+  file 14 23293 examples/egui_demo/rho.list
+  file 64 2269 examples/egui_demo/scripts/embed_guest.py
+  file 17 398 examples/window_demo/Cargo.toml
+  file 19 757 examples/window_demo/README.md
+  file 74 2285 examples/window_demo/src/lib.rs
   file 952 30654 install.sh
   file 21 1072 LICENSE
   file 4 105 license/.gitignore
@@ -5394,6 +5405,8 @@ district press
   file 25 1071 license/crates/parking_lot-0.12.5/LICENSE-MIT
   file 176 9723 license/crates/paste-1.0.15/LICENSE-APACHE
   file 23 1023 license/crates/paste-1.0.15/LICENSE-MIT
+  file 201 10847 license/crates/pollster-0.4.0/LICENSE-APACHE
+  file 25 1064 license/crates/pollster-0.4.0/LICENSE-MIT
   file 176 9723 license/crates/proc-macro2-1.0.107/LICENSE-APACHE
   file 23 1023 license/crates/proc-macro2-1.0.107/LICENSE-MIT
   file 176 9723 license/crates/quote-1.0.47/LICENSE-APACHE
@@ -5474,6 +5487,8 @@ district press
   file 201 10847 license/crates/wasmparser-0.264.0/LICENSE-APACHE
   file 220 12243 license/crates/wasmparser-0.264.0/LICENSE-Apache-2.0_WITH_LLVM-exception
   file 23 1023 license/crates/wasmparser-0.264.0/LICENSE-MIT
+  file 176 10173 license/crates/wgpu-24.0.5/LICENSE.APACHE
+  file 21 1078 license/crates/wgpu-24.0.5/LICENSE.MIT
   file 201 11357 license/crates/winapi-0.3.9/LICENSE-APACHE
   file 19 1073 license/crates/winapi-0.3.9/LICENSE-MIT
   file 201 11357 license/crates/winapi-i686-pc-windows-gnu-0.4.0/LICENSE-APACHE
@@ -5504,8 +5519,9 @@ district press
   file 21 1141 license/crates/windows-sys-0.61.2/license-mit
   file 201 11351 license/crates/windows-targets-0.52.6/license-apache-2.0
   file 21 1141 license/crates/windows-targets-0.52.6/license-mit
+  file 201 11323 license/crates/winit-0.30.13/LICENSE
   file 23 1023 license/crates/zmij-1.0.23/LICENSE-MIT
-  file 138 20263 license/INDEX.md
+  file 142 20765 license/INDEX.md
   file 34 1550 license/README.md
   file 202 11358 license/system/llvm-21/Apache-2.0
   file 126 5990 license/system/llvm-21/Debian-copyright
@@ -5516,7 +5532,7 @@ district press
   file 30 1549 license/system/zstd/LICENSE
   file 568 26572 license/tools/generate_licenses.py
   file 270 8476 llvm.sh
-  file 74 4069 README.md
+  file 76 4781 README.md
   file 6 75 rho.list
   file 3 67 rust-toolchain.toml
   file 232 7908 src/abi.rs
@@ -5551,6 +5567,7 @@ district press
   file 473 18758 src/bin/press_frontends/php_driver.rs
   file 497 17856 src/bin/press_frontends/swift_driver.rs
   file 4640 175291 src/bin/press_wasm_compiler.rs
+  file 29 1113 src/bin/press-window-demo.rs
   file 136 4336 src/bin/wasm_frontend_default.rs
   file 599 24121 src/codegen/analysis.rs
   file 447 19031 src/codegen/arc.rs
@@ -5590,7 +5607,7 @@ district press
     import crate::value
   file 300 9392 src/expr.rs
   file 542 19527 src/guest_abi.rs
-  file 137 4496 src/lib.rs
+  file 138 4517 src/lib.rs
     import self::abi
     import self::auto_steal
     import self::guest_abi
@@ -5610,6 +5627,7 @@ district press
     import self::types
     import self::value
     import self::wasm_compilers
+    import self::window_demo
     import self::wasm_lower
     import self::wasm_runtime
   file 1008 35664 src/linker.rs
@@ -5641,6 +5659,8 @@ district press
     import self::wire
   file 180 6276 src/plugins/store.rs
   file 259 9218 src/plugins/wire.rs
+  file 16 332 src/press-guest/Cargo.toml
+  file 240 7460 src/press-guest/src/lib.rs
   file 25 1032 src/press-rt/build.rs
   file 37 1219 src/press-rt/Cargo.toml
   file 8 274 src/press-rt/empty_plugins_gen.rs
@@ -5650,10 +5670,10 @@ district press
   file 92 2570 src/press-rt/src/arc/leak.rs
   file 494 18198 src/press-rt/src/arc/tests.rs
     import crate::value
-  file 549 18673 src/press-rt/src/guest_abi.rs
+  file 712 22539 src/press-rt/src/guest_abi.rs
     import crate::arc
     import crate::value
-  file 297 10978 src/press-rt/src/lib.rs
+  file 298 10990 src/press-rt/src/lib.rs
     import crate::value
     import crate::wire
     import self::arc
@@ -5662,6 +5682,7 @@ district press
     import self::plugin_server
     import self::sys
     import self::value
+    import self::window
     import self::wire
   file 366 12864 src/press-rt/src/plugin_server.rs
     import crate::sys::c_str
@@ -5676,9 +5697,12 @@ district press
     import crate::PressPluginFn
   file 109 3869 src/press-rt/src/sys.rs
   file 48 1627 src/press-rt/src/value.rs
+  file 529 14337 src/press-rt/src/window.rs
   file 368 12881 src/press-rt/src/wire.rs
     import crate::arc
     import crate::value
+  file 16 322 src/press-window/Cargo.toml
+  file 1140 39542 src/press-window/src/main.rs
   file 8 431 src/probe_main.rs
   file 8 426 src/probe.rs
   file 543 19359 src/resolve.rs
@@ -5744,14 +5768,15 @@ district press
   file 174 5612 src/value.rs
   file 2621 99784 src/wasm_compilers.rs
     import crate::environment::EnvironmentStore
-  file 12989 551215 src/wasm_lower.rs
+  file 13100 554585 src/wasm_lower.rs
   file 446 20692 src/wasm_runtime.rs
+  file 188 6584 src/window_demo.rs
   file 12 365 tests_ptest/main.rs
   file 277 10326 tests/arc_test.rs
   file 579 18497 tests/codegen_test.rs
   file 285 9543 tests/fixtures/plugin_fixture.py
   file 320 8983 tests/go_lane_test.rs
-  file 335 11652 tests/guest_abi_test.rs
+  file 655 23057 tests/guest_abi_test.rs
   file 276 9747 tests/import_all_languages_test.rs
   file 251 6846 tests/lua_lane_test.rs
   file 554 17837 tests/m5_coverage_test.rs
@@ -5827,7 +5852,7 @@ district project-metropolis
   forks 0
   size 462
   branch main
-  pushed 2026-12-26T22:10:28Z
+  pushed 2026-12-27T06:08:25Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
