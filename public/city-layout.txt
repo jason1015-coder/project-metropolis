@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-29T03:42:49Z
-districts 16
-buildings 2829
+updated 2026-12-29T19:12:59Z
+districts 15
+buildings 2816
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 115
+  size 118
   branch main
-  pushed 2026-12-29T03:42:49Z
+  pushed 2026-12-29T19:12:59Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 194 tamagotchi-state.json
-  file 61 5169 tamagotchi.svg
+  file 12 195 tamagotchi-state.json
+  file 57 4908 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5258,13 +5258,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 89367
+  size 89390
   branch master
-  pushed 2026-12-28T20:14:57Z
+  pushed 2026-12-29T08:42:29Z
   fork false
   url https://github.com/press-lang/press
   files 426
-  lines 93179
+  lines 93169
   file 154 5228 .github/scripts/build-deb.sh
   file 117 3268 .github/scripts/build-pacman.sh
   file 129 4282 .github/scripts/build-rpm.sh
@@ -5299,7 +5299,7 @@ district press
   file 31 1124 docker/ci/ubuntu-32bit.Dockerfile
   file 69 3460 docker/ci/ubuntu.Dockerfile
   file 41 2028 docs/dependency-licence-review.md
-  file 220 11317 docs/GUEST-ABI-V1.md
+  file 220 11268 docs/GUEST-ABI-V1.md
   file 304 19536 docs/SUPPORT-MATRIX.md
   file 18 1148 ecosystems/c.toml
   file 18 1155 ecosystems/cpp.toml
@@ -5524,7 +5524,7 @@ district press
   file 21 1141 license/crates/windows-targets-0.52.6/license-mit
   file 201 11323 license/crates/winit-0.30.13/LICENSE
   file 23 1023 license/crates/zmij-1.0.23/LICENSE-MIT
-  file 142 20765 license/INDEX.md
+  file 138 20493 license/INDEX.md
   file 34 1550 license/README.md
   file 202 11358 license/system/llvm-21/Apache-2.0
   file 126 5990 license/system/llvm-21/Debian-copyright
@@ -5533,9 +5533,9 @@ district press
   file 220 12243 license/system/wasmtime/LICENSE
   file 121 5332 license/system/zstd/Debian-copyright
   file 30 1549 license/system/zstd/LICENSE
-  file 568 26572 license/tools/generate_licenses.py
+  file 562 26127 license/tools/generate_licenses.py
   file 270 8476 llvm.sh
-  file 96 6198 README.md
+  file 96 6156 README.md
   file 6 75 rho.list
   file 3 67 rust-toolchain.toml
   file 232 7908 src/abi.rs
@@ -5713,7 +5713,7 @@ district press
   file 505 14770 src/rho_agent.rs
   file 524 19917 src/rho_bridge.rs
     import crate::rho_permissions
-  file 422 16702 src/rho_dictionary.rs
+  file 422 16688 src/rho_dictionary.rs
   file 376 12585 src/rho_permissions.rs
   file 30 941 src/rho_plugin.rs
   file 606 21443 src/rho_scan.rs
@@ -5821,32 +5821,6 @@ district press
   file 226 8786 tests/wasm_lane_m1_test.rs
   file 1593 70708 tests/wasm_lower_test.rs
 
-district pressUI
-  description 
-  language Rust
-  stars 1
-  forks 0
-  size 238
-  branch main
-  pushed 2026-12-28T16:40:50Z
-  fork false
-  url https://github.com/press-lang/pressUI
-  files 13
-  lines 1899
-  file 36 1431 .github/workflows/test.yml
-  file 85 1063 .gitignore
-  file 8 155 demo/press-plugins.json
-  file 37 2468 demo/pressSRC/main.pressl
-  file 42 1607 demo/README.md
-  file 7 103 demo/rho.list
-  file 16 378 guest/Cargo.toml
-  file 1229 34566 guest/src/lib.rs
-  file 21 1072 LICENSE
-  file 29 1108 plugin.json
-  file 232 5709 pressSRC/main.pressl
-  file 142 6320 README.md
-  file 15 230 rho.list
-
 district project-metropolis
   description my project/work displayed as a city
   language HTML
@@ -5854,7 +5828,7 @@ district project-metropolis
   forks 0
   size 467
   branch main
-  pushed 2026-12-28T22:48:36Z
+  pushed 2026-12-29T07:29:39Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
@@ -5899,7 +5873,7 @@ district scriptura
   description A open sourced code editor(proposing to integrate with AI) using Qt/C++ and Rust, no trackers, no big companies, 100% pure IDE
   language C++
   stars 7
-  forks 2
+  forks 1
   size 66854
   branch main
   pushed 2026-12-21T10:07:51Z
