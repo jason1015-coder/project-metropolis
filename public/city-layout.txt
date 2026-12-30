@@ -11,9 +11,9 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-30T00:43:38Z
+updated 2026-12-30T15:23:10Z
 districts 15
-buildings 2816
+buildings 2797
 
 district audio-pitch-converter
   description a simple chrome extension to convert all pitches to others
@@ -398,23 +398,23 @@ district docs
   file 35 686 tsconfig.json
 
 district jason1015-coder
-  description 
+  description a profile that contains a star tamagotchi
   language JavaScript
   stars 1
   forks 0
-  size 120
+  size 121
   branch main
-  pushed 2026-12-30T00:43:38Z
+  pushed 2026-12-30T15:23:10Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
   file 91 3957 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 194 tamagotchi-state.json
-  file 61 5169 tamagotchi.svg
+  file 12 196 tamagotchi-state.json
+  file 57 4909 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5258,13 +5258,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 89390
+  size 89497
   branch master
-  pushed 2026-12-29T08:42:29Z
+  pushed 2026-12-30T10:47:30Z
   fork false
   url https://github.com/press-lang/press
   files 426
-  lines 93169
+  lines 92465
   file 154 5228 .github/scripts/build-deb.sh
   file 117 3268 .github/scripts/build-pacman.sh
   file 129 4282 .github/scripts/build-rpm.sh
@@ -5275,7 +5275,7 @@ district press
   file 71 2085 .github/workflows/ci-images.yml
   file 91 3739 .github/workflows/sanitizers.yml
   file 370 12774 .github/workflows/test.yml
-  file 143 3250 .gitignore
+  file 148 3360 .gitignore
   file 31 1076 assets/press.svg
   file 22 813 assets/press.xml
   file 41 1882 assets/rho-list.svg
@@ -5292,7 +5292,7 @@ district press
   file 2 56 bench/fixtures/startup.pressl
   file 117 3447 bench/run.sh
   file 222 9230 build.rs
-  file 67 1741 Cargo.toml
+  file 64 1551 Cargo.toml
   file 17 625 dist-workspace.toml
   file 20 778 docker/ci/arch.Dockerfile
   file 24 983 docker/ci/fedora.Dockerfile
@@ -5301,22 +5301,22 @@ district press
   file 41 2028 docs/dependency-licence-review.md
   file 220 11268 docs/GUEST-ABI-V1.md
   file 304 19536 docs/SUPPORT-MATRIX.md
-  file 18 1148 ecosystems/c.toml
-  file 18 1155 ecosystems/cpp.toml
-  file 19 789 ecosystems/csharp.toml
-  file 21 765 ecosystems/go.toml
-  file 26 1170 ecosystems/java.toml
-  file 26 1029 ecosystems/javascript.toml
-  file 25 1122 ecosystems/kotlin.toml
-  file 26 1055 ecosystems/lua.toml
-  file 21 903 ecosystems/php.toml
-  file 19 663 ecosystems/python-binary.toml
-  file 19 654 ecosystems/python-wheel.toml
-  file 30 1157 ecosystems/python.toml
-  file 32 1360 ecosystems/ruby.toml
-  file 19 719 ecosystems/rust.toml
-  file 22 934 ecosystems/swift.toml
-  file 25 999 ecosystems/typescript.toml
+  file 17 1077 ecosystems/c.toml
+  file 17 1084 ecosystems/cpp.toml
+  file 18 714 ecosystems/csharp.toml
+  file 20 706 ecosystems/go.toml
+  file 25 1065 ecosystems/java.toml
+  file 25 920 ecosystems/javascript.toml
+  file 24 1017 ecosystems/kotlin.toml
+  file 25 972 ecosystems/lua.toml
+  file 20 806 ecosystems/php.toml
+  file 18 607 ecosystems/python-binary.toml
+  file 18 598 ecosystems/python-wheel.toml
+  file 29 1101 ecosystems/python.toml
+  file 31 1304 ecosystems/ruby.toml
+  file 18 645 ecosystems/rust.toml
+  file 21 852 ecosystems/swift.toml
+  file 24 890 ecosystems/typescript.toml
   file 15 650 ecosystems/wasm-aot.toml
   file 20 646 examples/egui_demo/guest/Cargo.toml
   file 452 16588 examples/egui_demo/guest/src/lib.rs
@@ -5535,14 +5535,12 @@ district press
   file 30 1549 license/system/zstd/LICENSE
   file 562 26127 license/tools/generate_licenses.py
   file 270 8476 llvm.sh
-  file 96 6156 README.md
+  file 99 6763 README.md
   file 6 75 rho.list
   file 3 67 rust-toolchain.toml
   file 232 7908 src/abi.rs
     import crate::ecosystem
     import crate::value
-  file 477 18978 src/auto_steal.rs
-    import crate::expr::Expr
   file 7 395 src/backends/java/teavm/README.md
   file 40 3781 src/backends/java/teavm/SHA256SUMS
   file 6 151 src/backends/lua/LICENSE-Lua
@@ -5569,15 +5567,15 @@ district press
   file 939 32523 src/bin/press_frontends/jvm_driver.rs
   file 473 18758 src/bin/press_frontends/php_driver.rs
   file 497 17856 src/bin/press_frontends/swift_driver.rs
-  file 4640 175291 src/bin/press_wasm_compiler.rs
+  file 4654 175898 src/bin/press_wasm_compiler.rs
   file 29 1113 src/bin/press-window-demo.rs
   file 136 4336 src/bin/wasm_frontend_default.rs
-  file 602 24208 src/codegen/analysis.rs
+  file 598 24088 src/codegen/analysis.rs
   file 447 19031 src/codegen/arc.rs
   file 933 38453 src/codegen/arr.rs
-  file 948 41202 src/codegen/calls.rs
+  file 1094 46987 src/codegen/calls.rs
   file 590 25303 src/codegen/core.rs
-  file 302 12195 src/codegen/expr_calls.rs
+  file 316 12610 src/codegen/expr_calls.rs
   file 367 15405 src/codegen/expr_control.rs
   file 381 15893 src/codegen/exprs.rs
   file 238 10301 src/codegen/mod.rs
@@ -5601,18 +5599,18 @@ district press
   file 111 4667 src/codegen/runtime.rs
   file 511 19186 src/codegen/shim_runtime.rs
   file 241 8991 src/codegen/util.rs
-  file 635 25208 src/ecosystem.rs
+  file 610 24106 src/ecosystem.rs
   file 164 6065 src/emit.rs
   file 509 18621 src/environment.rs
-  file 972 39085 src/eval.rs
+  file 1071 42771 src/eval.rs
     import crate::expr
     import crate::parser::Environment
     import crate::value
-  file 300 9392 src/expr.rs
+  file 297 9226 src/expr.rs
   file 542 19527 src/guest_abi.rs
-  file 138 4517 src/lib.rs
+  file 138 4514 src/lib.rs
     import self::abi
-    import self::auto_steal
+    import self::modules
     import self::guest_abi
     import self::codegen
     import self::ecosystem
@@ -5635,10 +5633,11 @@ district press
     import self::wasm_runtime
   file 1008 35664 src/linker.rs
   file 232 8723 src/main.rs
+  file 226 10506 src/modules.rs
   file 300 10076 src/parser/control.rs
   file 267 9006 src/parser/decls.rs
   file 524 17991 src/parser/exprs.rs
-  file 203 7449 src/parser/lang.rs
+  file 199 7266 src/parser/lang.rs
   file 89 2937 src/parser/lines.rs
   file 277 8967 src/parser/literals.rs
   file 17 267 src/parser/mod.rs
@@ -5667,7 +5666,7 @@ district press
   file 25 1032 src/press-rt/build.rs
   file 37 1219 src/press-rt/Cargo.toml
   file 8 274 src/press-rt/empty_plugins_gen.rs
-  file 825 29211 src/press-rt/src/arc.rs
+  file 935 32531 src/press-rt/src/arc.rs
     import self::leak
     import self::tests
   file 92 2570 src/press-rt/src/arc/leak.rs
@@ -5708,26 +5707,24 @@ district press
   file 1140 39542 src/press-window/src/main.rs
   file 8 431 src/probe_main.rs
   file 8 426 src/probe.rs
-  file 543 19376 src/resolve.rs
+  file 527 18790 src/resolve.rs
     import crate::expr::Expr
-  file 505 14770 src/rho_agent.rs
-  file 524 19917 src/rho_bridge.rs
-    import crate::rho_permissions
-  file 422 16688 src/rho_dictionary.rs
-  file 376 12585 src/rho_permissions.rs
+  file 503 14616 src/rho_agent.rs
+  file 435 17563 src/rho_dictionary.rs
   file 30 941 src/rho_plugin.rs
-  file 606 21443 src/rho_scan.rs
-    import crate::auto_steal
+  file 481 16615 src/rho_scan.rs
     import crate::ecosystem::RhoEntry
     import crate::expr::Expr
   file 74 2830 src/rho_ui/agent_browser.rs
+  file 136 4492 src/rho_ui/confirm.rs
   file 222 7679 src/rho_ui/environment.rs
   file 79 2863 src/rho_ui/manage.rs
-  file 514 16149 src/rho_ui/menu.rs
-  file 177 5853 src/rho_ui/mod.rs
+  file 569 18149 src/rho_ui/menu.rs
+  file 179 5899 src/rho_ui/mod.rs
     import crate::rho_agent::AgentEntry
     import crate::rho_plugin::pin_hint
     import self::agent_browser
+    import self::confirm
     import self::environment
     import self::manage
     import self::menu
@@ -5737,46 +5734,46 @@ district press
     import self::prompt
   file 192 6258 src/rho_ui/pager.rs
   file 197 6566 src/rho_ui/plugin_manager.rs
-  file 524 17066 src/rho_ui/progress.rs
+  file 587 19577 src/rho_ui/progress.rs
   file 252 7879 src/rho_ui/prompt.rs
     import crate::rho_dictionary::AgentOption
-  file 380 13715 src/rho.rs
+  file 381 13774 src/rho.rs
     import self::rho_agent
-    import self::rho_bridge
     import self::rho_dictionary
-    import self::rho_permissions
     import self::rho_plugin
     import self::rho_ui
     import self::agent
+    import self::update
     import self::build
     import self::code
     import self::manage
     import self::project
     import self::toolchains
     import self::wiki
-  file 410 17317 src/rho/agent.rs
+  file 57 2239 src/rho/agent.rs
   file 79 3003 src/rho/code.rs
     import crate::rho_dictionary
     import crate::rho_ui::PromptRequest
-  file 26 880 src/rho/manage.rs
-  file 270 11014 src/rho/project.rs
-  file 684 23907 src/rho/toolchains.rs
+  file 15 560 src/rho/manage.rs
+  file 242 9710 src/rho/project.rs
+  file 697 24253 src/rho/toolchains.rs
+  file 303 9902 src/rho/update.rs
   file 231 7841 src/rho/wiki.rs
   file 515 18869 src/runtime.rs
     import crate::ecosystem::RuntimePin
     import crate::environment::EnvironmentStore
   file 200 6874 src/sha256.rs
-  file 632 21670 src/types.rs
+  file 667 23385 src/types.rs
     import crate::expr
   file 174 5612 src/value.rs
-  file 2640 100753 src/wasm_compilers.rs
+  file 2640 100801 src/wasm_compilers.rs
     import crate::environment::EnvironmentStore
   file 13112 554887 src/wasm_lower.rs
   file 446 20692 src/wasm_runtime.rs
   file 188 6584 src/window_demo.rs
   file 12 365 tests_ptest/main.rs
   file 277 10326 tests/arc_test.rs
-  file 579 18497 tests/codegen_test.rs
+  file 597 19313 tests/codegen_test.rs
   file 285 9543 tests/fixtures/plugin_fixture.py
   file 320 8983 tests/go_lane_test.rs
   file 655 23057 tests/guest_abi_test.rs
@@ -5784,11 +5781,11 @@ district press
   file 251 6846 tests/lua_lane_test.rs
   file 554 17837 tests/m5_coverage_test.rs
   file 309 9721 tests/managed_lane_test.rs
-  file 736 23663 tests/parser_eval_test/eval.rs
+  file 773 24663 tests/parser_eval_test/eval.rs
     import super::helpers
   file 68 2142 tests/parser_eval_test/foreign.rs
     import super::helpers
-  file 50 1557 tests/parser_eval_test/helpers.rs
+  file 57 1824 tests/parser_eval_test/helpers.rs
   file 10 247 tests/parser_eval_test/main.rs
     import self::eval
     import self::foreign
@@ -5810,8 +5807,8 @@ district press
   file 202 6671 tests/registry_wasm_frontend_build_test.rs
   file 228 5753 tests/repl_test.rs
   file 152 5797 tests/reproducibility_test.rs
-  file 355 12405 tests/resolve_test.rs
-  file 98 2812 tests/rho_test.rs
+  file 346 12066 tests/resolve_test.rs
+  file 70 1967 tests/rho_test.rs
   file 236 6557 tests/ruby_lane_test.rs
   file 220 6957 tests/swift_lane_test.rs
   file 115 4251 tests/target32_test.rs
@@ -5826,9 +5823,9 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 468
+  size 469
   branch main
-  pushed 2026-12-29T20:14:45Z
+  pushed 2026-12-30T06:55:18Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
@@ -7163,73 +7160,26 @@ district weather-ext
 
 district website
   description My personal website — profile, selected work and contact.
-  language TypeScript
+  language C
   stars 1
   forks 0
-  size 1818
+  size 1982
   branch main
-  pushed 2026-12-23T06:36:53Z
+  pushed 2026-12-30T11:31:03Z
   fork false
   url https://github.com/jason1015-coder/website
-  files 32
-  lines 3730
+  files 13
+  lines 759
   file 15 859 .github/FUNDING.yml
-  file 63 1381 .github/workflows/deploy.yml
-  file 8 85 .gitignore
-  file 7 212 deploy.json
-  file 19 734 index.html
-  file 38 1083 package.json
+  file 67 2130 .github/workflows/deploy.yml
+  file 15 160 .gitignore
+  file 5 93 deploy.json
+  file 111 3902 guest/sitegen.c
+  file 11 251 package.json
+  file 285 49958 pressSRC/main.pressl
   file 6 463 public/favicon.svg
-  file 58 2988 README.md
+  file 103 5238 README.md
+  file 14 243 rho.list
+  file 32 996 scripts/build.sh
   file 17 572 scripts/postbuild.mjs
-  file 59 1697 src/app/App.tsx
-    import ./components/Footer
-    import ./components/Nav
-    import ./components/Preloader
-    import ./pages/Home
-  file 433 18774 src/app/components/city/CitySection.tsx
-    import ../../lib/githubCity
-    import ../motion
-    import ./scene
-  file 702 23631 src/app/components/city/scene.ts
-    import ../../lib/cityLayout
-    import ../../lib/githubCity
-    import ./tamagotchi
-    import ./textures
-  file 279 9662 src/app/components/city/tamagotchi.ts
-  file 145 4865 src/app/components/city/textures.ts
-  file 83 3936 src/app/components/Footer.tsx
-    import ../../data/site
-    import ./motion
-    import ./Nav
-  file 79 3131 src/app/components/motion.tsx
-    import ../lib/cx
-  file 69 2460 src/app/components/Nav.tsx
-    import ../../data/site
-    import ../lib/cx
-  file 53 2037 src/app/components/Preloader.tsx
-    import ../../data/site
-  file 190 5822 src/app/lib/cityLayout.ts
-    import ./githubCity
-  file 3 124 src/app/lib/cx.ts
-  file 435 15135 src/app/lib/githubCity.ts
-    import ../../data/cityRepos
-  file 148 4652 src/app/lib/useGitHubStats.ts
-    import ./githubCity
-  file 169 7643 src/app/pages/Home.tsx
-    import ../../data/site
-    import ../lib/useGitHubStats
-    import ../components/motion
-  file 130 3601 src/data/cityRepos.ts
-    import ../app/lib/githubCity
-  file 251 11626 src/data/site.ts
-  file 11 236 src/main.tsx
-    import ./app/App
-    import ./styles.css
-  file 158 4204 src/styles.css
-  file 25 1106 src/worker/index.ts
-  file 30 1089 tests/api.test.ts
-    import ../src/worker/index
-  file 22 603 tsconfig.json
-  file 13 553 vite.config.ts
-  file 12 320 wrangler.jsonc
+  file 78 2973 tests/test_site.py
