@@ -11,7 +11,7 @@
 #       import <specifier>          a relative import, drawn as a city line
 
 owner jason1015-coder
-updated 2026-12-31T01:54:05Z
+updated 2026-12-31T16:56:17Z
 districts 15
 buildings 2797
 
@@ -402,19 +402,19 @@ district jason1015-coder
   language JavaScript
   stars 1
   forks 0
-  size 124
+  size 131
   branch main
-  pushed 2026-12-31T01:54:05Z
+  pushed 2026-12-31T16:56:17Z
   fork false
   url https://github.com/jason1015-coder/jason1015-coder
   files 6
-  lines 674
+  lines 670
   file 15 859 .github/FUNDING.yml
   file 52 1544 .github/workflows/tamagotchi.yml
-  file 91 3957 README.md
+  file 91 4079 README.md
   file 443 19923 scripts/tamagotchi.mjs
-  file 12 195 tamagotchi-state.json
-  file 61 5170 tamagotchi.svg
+  file 12 196 tamagotchi-state.json
+  file 57 4909 tamagotchi.svg
 
 district manager-ext
   description 
@@ -5258,13 +5258,13 @@ district press
   language Rust
   stars 1
   forks 0
-  size 89497
+  size 89576
   branch master
-  pushed 2026-12-30T10:47:30Z
+  pushed 2026-12-31T12:39:41Z
   fork false
   url https://github.com/press-lang/press
   files 426
-  lines 92465
+  lines 92626
   file 154 5228 .github/scripts/build-deb.sh
   file 117 3268 .github/scripts/build-pacman.sh
   file 129 4282 .github/scripts/build-rpm.sh
@@ -5292,7 +5292,7 @@ district press
   file 2 56 bench/fixtures/startup.pressl
   file 117 3447 bench/run.sh
   file 222 9230 build.rs
-  file 64 1551 Cargo.toml
+  file 64 1556 Cargo.toml
   file 17 625 dist-workspace.toml
   file 20 778 docker/ci/arch.Dockerfile
   file 24 983 docker/ci/fedora.Dockerfile
@@ -5535,7 +5535,7 @@ district press
   file 30 1549 license/system/zstd/LICENSE
   file 562 26127 license/tools/generate_licenses.py
   file 270 8476 llvm.sh
-  file 99 6763 README.md
+  file 99 6790 README.md
   file 6 75 rho.list
   file 3 67 rust-toolchain.toml
   file 232 7908 src/abi.rs
@@ -5602,7 +5602,7 @@ district press
   file 610 24106 src/ecosystem.rs
   file 164 6065 src/emit.rs
   file 509 18621 src/environment.rs
-  file 1071 42771 src/eval.rs
+  file 1070 42789 src/eval.rs
     import crate::expr
     import crate::parser::Environment
     import crate::value
@@ -5632,14 +5632,14 @@ district press
     import self::wasm_lower
     import self::wasm_runtime
   file 1008 35664 src/linker.rs
-  file 232 8723 src/main.rs
+  file 235 8826 src/main.rs
   file 226 10506 src/modules.rs
-  file 300 10076 src/parser/control.rs
-  file 267 9006 src/parser/decls.rs
-  file 524 17991 src/parser/exprs.rs
-  file 199 7266 src/parser/lang.rs
-  file 89 2937 src/parser/lines.rs
-  file 277 8967 src/parser/literals.rs
+  file 308 10356 src/parser/control.rs
+  file 273 9216 src/parser/decls.rs
+  file 528 18131 src/parser/exprs.rs
+  file 203 7406 src/parser/lang.rs
+  file 165 5307 src/parser/lines.rs
+  file 281 9107 src/parser/literals.rs
   file 17 267 src/parser/mod.rs
     import crate::expr
     import self::lines
@@ -5772,15 +5772,15 @@ district press
   file 446 20692 src/wasm_runtime.rs
   file 188 6584 src/window_demo.rs
   file 12 365 tests_ptest/main.rs
-  file 277 10326 tests/arc_test.rs
-  file 597 19313 tests/codegen_test.rs
+  file 277 10350 tests/arc_test.rs
+  file 603 19524 tests/codegen_test.rs
   file 285 9543 tests/fixtures/plugin_fixture.py
-  file 320 8983 tests/go_lane_test.rs
-  file 655 23057 tests/guest_abi_test.rs
+  file 320 9007 tests/go_lane_test.rs
+  file 655 23105 tests/guest_abi_test.rs
   file 276 9747 tests/import_all_languages_test.rs
-  file 251 6846 tests/lua_lane_test.rs
-  file 554 17837 tests/m5_coverage_test.rs
-  file 309 9721 tests/managed_lane_test.rs
+  file 251 6870 tests/lua_lane_test.rs
+  file 554 17861 tests/m5_coverage_test.rs
+  file 309 9745 tests/managed_lane_test.rs
   file 773 24663 tests/parser_eval_test/eval.rs
     import super::helpers
   file 68 2142 tests/parser_eval_test/foreign.rs
@@ -5795,27 +5795,27 @@ district press
     import self::truthy
   file 68 2137 tests/parser_eval_test/misc.rs
     import super::helpers
-  file 377 11947 tests/parser_eval_test/parse.rs
+  file 427 13592 tests/parser_eval_test/parse.rs
     import super::helpers
   file 35 841 tests/parser_eval_test/truthy.rs
     import super::helpers
-  file 255 7076 tests/php_lane_test.rs
+  file 255 7100 tests/php_lane_test.rs
   file 116 4166 tests/pressui_test.rs
-  file 273 7566 tests/python_lane_test.rs
-  file 280 9164 tests/quickjs_lane_test.rs
-  file 223 7129 tests/registry_wasm_frontend_all_test.rs
-  file 202 6671 tests/registry_wasm_frontend_build_test.rs
+  file 273 7590 tests/python_lane_test.rs
+  file 280 9188 tests/quickjs_lane_test.rs
+  file 223 7153 tests/registry_wasm_frontend_all_test.rs
+  file 202 6695 tests/registry_wasm_frontend_build_test.rs
   file 228 5753 tests/repl_test.rs
-  file 152 5797 tests/reproducibility_test.rs
+  file 153 5861 tests/reproducibility_test.rs
   file 346 12066 tests/resolve_test.rs
   file 70 1967 tests/rho_test.rs
-  file 236 6557 tests/ruby_lane_test.rs
-  file 220 6957 tests/swift_lane_test.rs
-  file 115 4251 tests/target32_test.rs
+  file 236 6581 tests/ruby_lane_test.rs
+  file 220 6981 tests/swift_lane_test.rs
+  file 115 4275 tests/target32_test.rs
   file 283 8603 tests/wasm_eh_test.rs
   file 219 7448 tests/wasm_funcref_test.rs
   file 555 20059 tests/wasm_gc_test.rs
-  file 226 8786 tests/wasm_lane_m1_test.rs
+  file 226 8810 tests/wasm_lane_m1_test.rs
   file 1593 70708 tests/wasm_lower_test.rs
 
 district project-metropolis
@@ -5823,9 +5823,9 @@ district project-metropolis
   language HTML
   stars 1
   forks 0
-  size 471
+  size 472
   branch main
-  pushed 2026-12-30T19:47:18Z
+  pushed 2026-12-31T06:57:24Z
   fork false
   url https://github.com/jason1015-coder/project-metropolis
   files 12
